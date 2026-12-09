@@ -209,7 +209,7 @@
                             <div class="bg-slate-50/70 p-4 rounded-xl border border-slate-200 flex flex-col justify-between">
                                 <div class="flex justify-between items-center mb-2">
                                     <h5 id="donutChartTitle" class="text-xs font-bold text-[#0a7c6e] uppercase tracking-wider">
-                                        <i class="fa-solid fa-chart-pie mr-1.5"></i> Proporsi Keseluruhan
+                                        <i class="fa-solid fa-chart-pie mr-1.5"></i> Proporsi Kader Marhalah
                                     </h5>
                                     <span class="text-[10px] text-gray-400 font-medium">Persentase (%)</span>
                                 </div>
@@ -405,7 +405,7 @@
         </main>
     </div>
 
-    <!-- JAVASCRIPT UTAMA (TEROPTIMASI + EDIT LANGSUNG PER PERTANYAAN + TOTAL PENGURUS + PROPORSI MWC KOTA PALU DI PDF) -->
+    <!-- JAVASCRIPT UTAMA (PERSENTASE PROPORSI KHUSUS KADER TA'RIF, TAKWIN & TANFIDZ - TANPA DAIYAH) -->
     <script>
         const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzkZXThlR3qsTIGAIUj4CmXa83F8lJaVSbxwBQTAW4hEv-v8lztLI8Q4xLe1PE9FkA6tA/exec";
         const CACHE_KEY = "mwc_ucr_palu_data_v1";
@@ -488,7 +488,7 @@
             return ((part / total) * 100).toFixed(1) + "%";
         }
 
-        // HELPER EKSTRAKSI DATA MARHALAH & PENGURUS PER MWC & KESELURUHAN
+        // HELPER EKSTRAKSI DATA MARHALAH (TA'RIF, TAKWIN, TANFIDZ) & PENGURUS PER MWC & KESELURUHAN
         function extractKaderMarhalahMetrics(data) {
             let latestPerMWC = {};
             if (Array.isArray(data)) {
@@ -507,8 +507,7 @@
                 tarif: 0,
                 takwin: 0,
                 tanfidz: 0,
-                totalMarhalah: 0,
-                totalGabungan: 0
+                totalMarhalah: 0
             };
 
             MWC_LIST.forEach(mwcName => {
@@ -521,8 +520,7 @@
                     tarif: 0,
                     takwin: 0,
                     tanfidz: 0,
-                    totalMarhalah: 0,
-                    totalGabungan: 0
+                    totalMarhalah: 0
                 };
 
                 for (const [key, value] of Object.entries(row)) {
@@ -543,8 +541,8 @@
                     }
                 }
                 metrics.totalPengurus = metrics.pengurusAktif + metrics.pengurusKurangAktif;
+                // Total Kader Marhalah = Ta'rif + Takwin + Tanfidz (Tanpa Daiyah)
                 metrics.totalMarhalah = metrics.tarif + metrics.takwin + metrics.tanfidz;
-                metrics.totalGabungan = metrics.totalMarhalah + metrics.daiyah;
                 perMWC[mwcName] = metrics;
 
                 totals.pengurusAktif += metrics.pengurusAktif;
@@ -555,7 +553,6 @@
                 totals.takwin += metrics.takwin;
                 totals.tanfidz += metrics.tanfidz;
                 totals.totalMarhalah += metrics.totalMarhalah;
-                totals.totalGabungan += metrics.totalGabungan;
             });
 
             return { perMWC, totals, latestPerMWC };
@@ -704,7 +701,7 @@
             };
         }
 
-        // RENDER GRAFIK LEVELISASI KADER & MARHALAH (INTERAKTIF & SIAP EKSPOR PDF)
+        // RENDER GRAFIK LEVELISASI KADER & MARHALAH (DONUT PROPORSI HANYA TA'RIF, TAKWIN, TANFIDZ)
         function renderKaderMarhalahCharts(data, filterMWC = "ALL") {
             if (typeof Chart === 'undefined') {
                 setTimeout(() => renderKaderMarhalahCharts(data, filterMWC), 150);
@@ -734,7 +731,7 @@
                 document.getElementById('chartMainHeading').innerText = "Distribusi Kader Berdasarkan Marhalah per MWC & Keseluruhan";
                 document.getElementById('chartSubHeading').innerText = "Perbandingan kader Ta'rif, Takwin, Tanfidz, dan Daiyah di seluruh wilayah MWD Palu.";
                 document.getElementById('barChartTitle').innerHTML = `<i class="fa-solid fa-chart-column mr-1.5"></i> Komparasi Marhalah Antar MWC`;
-                document.getElementById('donutChartTitle').innerHTML = `<i class="fa-solid fa-chart-pie mr-1.5"></i> Proporsi Keseluruhan Kota Palu`;
+                document.getElementById('donutChartTitle').innerHTML = `<i class="fa-solid fa-chart-pie mr-1.5"></i> Proporsi Kader Marhalah`;
                 document.getElementById('totalKaderBadge').innerText = `Total Marhalah: ${totals.totalMarhalah.toLocaleString('id-ID')} Kader`;
 
                 const labels = MWC_LIST.map(m => m.replace("MWC ", ""));
@@ -776,14 +773,14 @@
                     }
                 });
 
-                const totalAllFour = totals.tarif + totals.takwin + totals.tanfidz + totals.daiyah;
+                // Proporsi Donut: Hanya Kader Ta'rif, Takwin, dan Tanfidz (Tanpa Daiyah)
                 overallDonutChartInstance = new Chart(donutCtx, {
                     type: 'doughnut',
                     data: {
-                        labels: ["Ta'rif", "Takwin", "Tanfidz", "Daiyah"],
+                        labels: ["Ta'rif", "Takwin", "Tanfidz"],
                         datasets: [{
-                            data: [totals.tarif, totals.takwin, totals.tanfidz, totals.daiyah],
-                            backgroundColor: [palette.tarif, palette.takwin, palette.tanfidz, palette.daiyah],
+                            data: [totals.tarif, totals.takwin, totals.tanfidz],
+                            backgroundColor: [palette.tarif, palette.takwin, palette.tanfidz],
                             borderWidth: 2,
                             borderColor: '#ffffff'
                         }]
@@ -799,9 +796,9 @@
                                 color: '#ffffff',
                                 font: { size: 10, weight: 'bold' },
                                 formatter: (val) => {
-                                    if (!val || totalAllFour === 0) return '';
-                                    let pct = Math.round((val / totalAllFour) * 100);
-                                    return pct >= 5 ? `${pct}%` : '';
+                                    if (!val || totals.totalMarhalah === 0) return '';
+                                    let pct = (val / totals.totalMarhalah) * 100;
+                                    return pct >= 4 ? `${pct.toFixed(1)}%` : '';
                                 }
                             }
                         }
@@ -812,7 +809,7 @@
                 document.getElementById('chartMainHeading').innerText = `Profil Kader & Marhalah Wilayah: ${filterMWC}`;
                 document.getElementById('chartSubHeading').innerText = `Rincian jumlah kader per jenjang marhalah dan daiyah khusus wilayah ${filterMWC}.`;
                 document.getElementById('barChartTitle').innerHTML = `<i class="fa-solid fa-chart-column mr-1.5"></i> Komposisi Marhalah (${filterMWC})`;
-                document.getElementById('donutChartTitle').innerHTML = `<i class="fa-solid fa-chart-pie mr-1.5"></i> Rasio Jenjang (${filterMWC})`;
+                document.getElementById('donutChartTitle').innerHTML = `<i class="fa-solid fa-chart-pie mr-1.5"></i> Rasio Marhalah (${filterMWC})`;
                 document.getElementById('totalKaderBadge').innerText = `Total Marhalah ${filterMWC.replace("MWC ", "")}: ${m.totalMarhalah.toLocaleString('id-ID')} Kader`;
 
                 mwcBarChartInstance = new Chart(barCtx, {
@@ -848,14 +845,14 @@
                     }
                 });
 
-                const totalMwcFour = m.tarif + m.takwin + m.tanfidz + m.daiyah;
+                // Proporsi Donut MWC Terpilih: Hanya Ta'rif, Takwin, Tanfidz (Tanpa Daiyah)
                 overallDonutChartInstance = new Chart(donutCtx, {
                     type: 'doughnut',
                     data: {
-                        labels: ["Ta'rif", "Takwin", "Tanfidz", "Daiyah"],
+                        labels: ["Ta'rif", "Takwin", "Tanfidz"],
                         datasets: [{
-                            data: [m.tarif, m.takwin, m.tanfidz, m.daiyah],
-                            backgroundColor: [palette.tarif, palette.takwin, palette.tanfidz, palette.daiyah],
+                            data: [m.tarif, m.takwin, m.tanfidz],
+                            backgroundColor: [palette.tarif, palette.takwin, palette.tanfidz],
                             borderWidth: 2,
                             borderColor: '#ffffff'
                         }]
@@ -871,9 +868,9 @@
                                 color: '#ffffff',
                                 font: { size: 10, weight: 'bold' },
                                 formatter: (val) => {
-                                    if (!val || totalMwcFour === 0) return '';
-                                    let pct = Math.round((val / totalMwcFour) * 100);
-                                    return pct >= 5 ? `${pct}%` : '';
+                                    if (!val || m.totalMarhalah === 0) return '';
+                                    let pct = (val / m.totalMarhalah) * 100;
+                                    return pct >= 4 ? `${pct.toFixed(1)}%` : '';
                                 }
                             }
                         }
@@ -984,19 +981,19 @@
             return imgDataUrl;
         }
 
-        // MEMBUAT GAMBAR GRAFIK DONUT PROPORSI KESELURUHAN MWC KOTA PALU UNTUK PDF
-        function generateProportionChartForPDF(highlightMWC = "") {
+        // MEMBUAT GAMBAR GRAFIK DONUT PROPORSI KADER MARHALAH (TA'RIF + TAKWIN + TANFIDZ, TANPA DAIYAH) PER MWC KOTA PALU UNTUK PDF
+        function generateProportionChartForPDF() {
             const { perMWC, totals } = extractKaderMarhalahMetrics(cachedSpreadsheetData);
             const offCanvas = document.createElement('canvas');
-            offCanvas.width = 420;
+            offCanvas.width = 430;
             offCanvas.height = 290;
             const ctx = offCanvas.getContext('2d');
 
             const mwcColors = ['#0a7c6e', '#4f46e5', '#0d9488', '#ea580c', '#d97706'];
-            const values = MWC_LIST.map(m => perMWC[m].totalGabungan);
+            const values = MWC_LIST.map(m => perMWC[m].totalMarhalah);
             const labels = MWC_LIST.map(m => {
                 const shortName = m.replace("MWC ", "");
-                const pct = formatPct(perMWC[m].totalGabungan, totals.totalGabungan);
+                const pct = formatPct(perMWC[m].totalMarhalah, totals.totalMarhalah);
                 return `${shortName} (${pct})`;
             });
 
@@ -1018,8 +1015,8 @@
                     plugins: {
                         title: {
                             display: true,
-                            text: 'PROPORSI KADER & DAIYAH PER MWC (KOTA PALU)',
-                            font: { size: 11, weight: 'bold' },
+                            text: "PROPORSI KADER (TA'RIF, TAKWIN, TANFIDZ) PER MWC",
+                            font: { size: 10.5, weight: 'bold' },
                             color: '#086358'
                         },
                         legend: {
@@ -1030,8 +1027,8 @@
                             color: '#ffffff',
                             font: { size: 10, weight: 'bold' },
                             formatter: (val) => {
-                                if (!val || totals.totalGabungan <= 0) return '';
-                                const pct = (val / totals.totalGabungan) * 100;
+                                if (!val || totals.totalMarhalah <= 0) return '';
+                                const pct = (val / totals.totalMarhalah) * 100;
                                 return pct >= 4 ? `${pct.toFixed(1)}%` : '';
                             }
                         }
@@ -1044,35 +1041,39 @@
             return imgUrl;
         }
 
-        // HELPER BLOK PERSENTASE PROPORSI KESELURUHAN MWC KOTA PALU UNTUK PDF
+        // HELPER BLOK PERSENTASE PROPORSI KESELURUHAN MWC KOTA PALU UNTUK PDF (KHUSUS KADER TA'RIF, TAKWIN & TANFIDZ - TANPA DAIYAH)
         function buildMWCProportionSectionHTML(perMWC, totals, highlightMWC = "") {
-            const propChartImg = generateProportionChartForPDF(highlightMWC);
+            const propChartImg = generateProportionChartForPDF();
 
             const rowsHtml = MWC_LIST.map(mwc => {
                 const m = perMWC[mwc];
-                const pctPengurus = formatPct(m.totalPengurus, totals.totalPengurus);
+                const pctTarif = formatPct(m.tarif, totals.tarif);
+                const pctTakwin = formatPct(m.takwin, totals.takwin);
+                const pctTanfidz = formatPct(m.tanfidz, totals.tanfidz);
                 const pctMarhalah = formatPct(m.totalMarhalah, totals.totalMarhalah);
-                const pctGabungan = formatPct(m.totalGabungan, totals.totalGabungan);
-                const barWidth = totals.totalGabungan > 0 ? Math.min(100, (m.totalGabungan / totals.totalGabungan) * 100) : 0;
+                const barWidth = totals.totalMarhalah > 0 ? Math.min(100, (m.totalMarhalah / totals.totalMarhalah) * 100) : 0;
                 const isSelected = highlightMWC && mwc === highlightMWC;
 
                 return `
                     <tr style="${isSelected ? 'background: #ecfdf5;' : ''}">
-                        <td style="padding: 5px 7px; border: 1px solid #cbd5e1; font-weight: bold; color: #086358;">
-                            ${mwc} ${isSelected ? '<span style="background:#0a7c6e;color:#fff;font-size:7px;padding:1px 4px;border-radius:3px;margin-left:3px;">TERPILIH</span>' : ''}
+                        <td style="padding: 5px 6px; border: 1px solid #cbd5e1; font-weight: bold; color: #086358;">
+                            ${mwc} ${isSelected ? '<span style="background:#0a7c6e;color:#fff;font-size:6.5px;padding:1px 4px;border-radius:3px;margin-left:2px;">TERPILIH</span>' : ''}
                         </td>
-                        <td style="padding: 5px 7px; border: 1px solid #cbd5e1; text-align: right; font-weight: bold; color: #b45309;">
-                            ${m.totalPengurus} <span style="color:#64748b;font-weight:normal;">(${pctPengurus})</span>
+                        <td style="padding: 5px 6px; border: 1px solid #cbd5e1; text-align: right; font-weight: bold; color: #4338ca;">
+                            ${m.tarif} <span style="color:#64748b;font-weight:normal;">(${pctTarif})</span>
                         </td>
-                        <td style="padding: 5px 7px; border: 1px solid #cbd5e1; text-align: right; font-weight: bold; color: #0f766e;">
-                            ${m.totalMarhalah} <span style="color:#64748b;font-weight:normal;">(${pctMarhalah})</span>
+                        <td style="padding: 5px 6px; border: 1px solid #cbd5e1; text-align: right; font-weight: bold; color: #0f766e;">
+                            ${m.takwin} <span style="color:#64748b;font-weight:normal;">(${pctTakwin})</span>
                         </td>
-                        <td style="padding: 5px 7px; border: 1px solid #cbd5e1;">
-                            <div style="display: flex; align-items: center; justify-content: space-between; gap: 6px;">
+                        <td style="padding: 5px 6px; border: 1px solid #cbd5e1; text-align: right; font-weight: bold; color: #c2410c;">
+                            ${m.tanfidz} <span style="color:#64748b;font-weight:normal;">(${pctTanfidz})</span>
+                        </td>
+                        <td style="padding: 5px 6px; border: 1px solid #cbd5e1;">
+                            <div style="display: flex; align-items: center; justify-content: space-between; gap: 5px;">
                                 <div style="flex: 1; height: 7px; background: #e2e8f0; border-radius: 99px; overflow: hidden;">
                                     <div style="width: ${barWidth.toFixed(1)}%; height: 100%; background: ${isSelected ? '#f59e0b' : '#0a7c6e'};"></div>
                                 </div>
-                                <span style="font-weight: 900; color: #064e3b; min-width: 78px; text-align: right;">${m.totalGabungan} (${pctGabungan})</span>
+                                <span style="font-weight: 900; color: #064e3b; min-width: 72px; text-align: right;">${m.totalMarhalah} (${pctMarhalah})</span>
                             </div>
                         </td>
                     </tr>
@@ -1080,37 +1081,39 @@
             }).join('');
 
             return `
-                <div style="margin-top: 10px; margin-bottom: 12px; border: 1px solid #cbd5e1; border-radius: 7px; padding: 9px; background: #f8fafc;">
-                    <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #cbd5e1; padding-bottom: 5px; margin-bottom: 8px;">
-                        <h3 style="font-size: 10.5px; font-weight: 900; color: #086358; text-transform: uppercase; margin: 0;">
-                            Persentase Proporsi Keseluruhan MWC Kota Palu
+                <div style="margin-top: 8px; margin-bottom: 10px; border: 1px solid #cbd5e1; border-radius: 7px; padding: 8px; background: #f8fafc;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #cbd5e1; padding-bottom: 5px; margin-bottom: 7px;">
+                        <h3 style="font-size: 10px; font-weight: 900; color: #086358; text-transform: uppercase; margin: 0;">
+                            Persentase Proporsi Kader Marhalah Keseluruhan MWC Kota Palu
                         </h3>
-                        <span style="font-size: 8px; font-weight: bold; color: #0a7c6e; background: #d1fae5; padding: 2px 7px; border-radius: 99px;">
-                            Basis Total Kota Palu: Pengurus (${totals.totalPengurus}) | Marhalah (${totals.totalMarhalah}) | Kader+Daiyah (${totals.totalGabungan})
+                        <span style="font-size: 7.5px; font-weight: bold; color: #0a7c6e; background: #d1fae5; padding: 2px 7px; border-radius: 99px;">
+                            Basis Hitung: Kader Ta'rif + Takwin + Tanfidz = ${totals.totalMarhalah} Kader (Tanpa Daiyah)
                         </span>
                     </div>
-                    <div style="display: grid; grid-template-columns: 1.85fr 1fr; gap: 10px; align-items: center;">
-                        <table style="width: 100%; border-collapse: collapse; font-size: 8.5px; background: #ffffff;">
+                    <div style="display: grid; grid-template-columns: 1.95fr 1fr; gap: 9px; align-items: center;">
+                        <table style="width: 100%; border-collapse: collapse; font-size: 8px; background: #ffffff;">
                             <thead>
                                 <tr style="background: #086358; color: #ffffff;">
-                                    <th style="padding: 5px 7px; border: 1px solid #064f45; text-align: left;">Wilayah MWC</th>
-                                    <th style="padding: 5px 7px; border: 1px solid #064f45; text-align: right;">Pengurus (%)</th>
-                                    <th style="padding: 5px 7px; border: 1px solid #064f45; text-align: right;">Marhalah (%)</th>
-                                    <th style="padding: 5px 7px; border: 1px solid #064f45; text-align: left;">Proporsi Kader + Daiyah (%)</th>
+                                    <th style="padding: 5px 6px; border: 1px solid #064f45; text-align: left;">Wilayah MWC</th>
+                                    <th style="padding: 5px 6px; border: 1px solid #064f45; text-align: right;">Ta'rif (%)</th>
+                                    <th style="padding: 5px 6px; border: 1px solid #064f45; text-align: right;">Takwin (%)</th>
+                                    <th style="padding: 5px 6px; border: 1px solid #064f45; text-align: right;">Tanfidz (%)</th>
+                                    <th style="padding: 5px 6px; border: 1px solid #064f45; text-align: left;">Proporsi Kader MWC (%)</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 ${rowsHtml}
                                 <tr style="background: #fef3c7; font-weight: 900;">
-                                    <td style="padding: 5px 7px; border: 1px solid #cbd5e1; color: #78350f;">TOTAL MWD PALU</td>
-                                    <td style="padding: 5px 7px; border: 1px solid #cbd5e1; text-align: right; color: #78350f;">${totals.totalPengurus} (100%)</td>
-                                    <td style="padding: 5px 7px; border: 1px solid #cbd5e1; text-align: right; color: #78350f;">${totals.totalMarhalah} (100%)</td>
-                                    <td style="padding: 5px 7px; border: 1px solid #cbd5e1; text-align: right; color: #78350f;">${totals.totalGabungan} (100%)</td>
+                                    <td style="padding: 5px 6px; border: 1px solid #cbd5e1; color: #78350f;">TOTAL MWD PALU</td>
+                                    <td style="padding: 5px 6px; border: 1px solid #cbd5e1; text-align: right; color: #312e81;">${totals.tarif} (100%)</td>
+                                    <td style="padding: 5px 6px; border: 1px solid #cbd5e1; text-align: right; color: #134e4a;">${totals.takwin} (100%)</td>
+                                    <td style="padding: 5px 6px; border: 1px solid #cbd5e1; text-align: right; color: #7c2d12;">${totals.tanfidz} (100%)</td>
+                                    <td style="padding: 5px 6px; border: 1px solid #cbd5e1; text-align: right; color: #78350f;">${totals.totalMarhalah} (100%)</td>
                                 </tr>
                             </tbody>
                         </table>
                         <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 6px; padding: 4px; text-align: center;">
-                            <img src="${propChartImg}" style="width: 100%; height: 155px; object-fit: contain; display: block;" />
+                            <img src="${propChartImg}" style="width: 100%; height: 152px; object-fit: contain; display: block;" />
                         </div>
                     </div>
                 </div>
@@ -1473,7 +1476,7 @@
             grid.innerHTML = cardsHtml.join('');
         }
 
-        // EKSPOR PDF PER MWC + GRAFIK PROFIL + PERSENTASE PROPORSI KESELURUHAN MWC KOTA PALU
+        // EKSPOR PDF PER MWC + GRAFIK PROFIL + PERSENTASE PROPORSI KADER (TA'RIF, TAKWIN, TANFIDZ) MWC KOTA PALU
         function downloadMWCPDF(mwcName) {
             const cards = document.querySelectorAll('.mwc-vertical-card');
             let targetCard = null;
@@ -1485,7 +1488,7 @@
             targetCard.querySelectorAll('button').forEach(btn => btn.remove());
 
             const { perMWC, totals } = extractKaderMarhalahMetrics(cachedSpreadsheetData);
-            const mStats = perMWC[mwcName] || { totalPengurus: 0, tarif: 0, takwin: 0, tanfidz: 0, daiyah: 0, totalMarhalah: 0, totalGabungan: 0 };
+            const mStats = perMWC[mwcName] || { totalPengurus: 0, tarif: 0, takwin: 0, tanfidz: 0, daiyah: 0, totalMarhalah: 0 };
             const chartImgUrl = generateChartImageForPDF("SINGLE", mwcName);
             const proportionSectionHtml = buildMWCProportionSectionHTML(perMWC, totals, mwcName);
 
@@ -1504,19 +1507,19 @@
                     <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin-bottom: 5px; text-align: center;">
                         <div style="background: #fffbeb; border: 1px solid #fde68a; border-radius: 4px; padding: 3px;">
                             <div style="font-size: 6.5px; font-weight: bold; color: #b45309; text-transform: uppercase;">Total Pengurus</div>
-                            <div style="font-size: 10px; font-weight: 900; color: #78350f;">${mStats.totalPengurus} <span style="font-size:7px;">(${formatPct(mStats.totalPengurus, totals.totalPengurus)})</span></div>
+                            <div style="font-size: 10px; font-weight: 900; color: #78350f;">${mStats.totalPengurus}</div>
                         </div>
                         <div style="background: #eef2ff; border: 1px solid #c7d2fe; border-radius: 4px; padding: 3px;">
                             <div style="font-size: 6.5px; font-weight: bold; color: #4338ca; text-transform: uppercase;">Kader Ta'rif</div>
-                            <div style="font-size: 10px; font-weight: 900; color: #312e81;">${mStats.tarif}</div>
+                            <div style="font-size: 10px; font-weight: 900; color: #312e81;">${mStats.tarif} <span style="font-size:7px;">(${formatPct(mStats.tarif, totals.tarif)})</span></div>
                         </div>
                         <div style="background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 4px; padding: 3px;">
                             <div style="font-size: 6.5px; font-weight: bold; color: #0f766e; text-transform: uppercase;">Kader Takwin</div>
-                            <div style="font-size: 10px; font-weight: 900; color: #134e4a;">${mStats.takwin}</div>
+                            <div style="font-size: 10px; font-weight: 900; color: #134e4a;">${mStats.takwin} <span style="font-size:7px;">(${formatPct(mStats.takwin, totals.takwin)})</span></div>
                         </div>
                         <div style="background: #fff7ed; border: 1px solid #fed7aa; border-radius: 4px; padding: 3px;">
                             <div style="font-size: 6.5px; font-weight: bold; color: #c2410c; text-transform: uppercase;">Kader Tanfidz</div>
-                            <div style="font-size: 10px; font-weight: 900; color: #7c2d12;">${mStats.tanfidz}</div>
+                            <div style="font-size: 10px; font-weight: 900; color: #7c2d12;">${mStats.tanfidz} <span style="font-size:7px;">(${formatPct(mStats.tanfidz, totals.tanfidz)})</span></div>
                         </div>
                         <div style="background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 4px; padding: 3px;">
                             <div style="font-size: 6.5px; font-weight: bold; color: #047857; text-transform: uppercase;">Total Daiyah</div>
@@ -1553,17 +1556,17 @@
                 jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
             };
 
-            Swal.fire({ title: 'Memproses PDF & Proporsi MWC...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+            Swal.fire({ title: 'Memproses PDF & Proporsi Kader...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
             html2pdf().from(container).set(opt).save().then(() => {
                 Swal.close();
-                Swal.fire('Berhasil!', 'PDF lengkap dengan grafik dan persentase proporsi MWC Kota Palu berhasil diunduh.', 'success');
+                Swal.fire('Berhasil!', 'PDF lengkap dengan grafik dan persentase proporsi kader marhalah MWC Kota Palu berhasil diunduh.', 'success');
             }).catch(() => {
                 Swal.close();
                 Swal.fire('Gagal', 'Kendala saat merender PDF.', 'error');
             });
         }
 
-        // EKSPOR PDF REKAP GLOBAL GRAFIK, PROPORSI MWC KOTA PALU & TABEL PERBANDINGAN MARHALAH
+        // EKSPOR PDF REKAP GLOBAL GRAFIK, PROPORSI KADER MARHALAH MWC KOTA PALU & TABEL PERBANDINGAN
         function downloadGlobalPDF() {
             const { perMWC, totals } = extractKaderMarhalahMetrics(cachedSpreadsheetData);
             const globalChartImg = generateChartImageForPDF("GLOBAL");
@@ -1571,7 +1574,7 @@
 
             let tableRowsHtml = MWC_LIST.map(mwc => {
                 const m = perMWC[mwc];
-                const pctGabungan = formatPct(m.totalGabungan, totals.totalGabungan);
+                const pctMarhalah = formatPct(m.totalMarhalah, totals.totalMarhalah);
                 return `
                     <tr>
                         <td style="padding: 6px 8px; border: 1px solid #cbd5e1; font-weight: bold; color: #086358;">${mwc}</td>
@@ -1580,8 +1583,8 @@
                         <td style="padding: 6px 8px; border: 1px solid #cbd5e1; text-align: center; font-weight: bold; color: #0f766e;">${m.takwin}</td>
                         <td style="padding: 6px 8px; border: 1px solid #cbd5e1; text-align: center; font-weight: bold; color: #c2410c;">${m.tanfidz}</td>
                         <td style="padding: 6px 8px; border: 1px solid #cbd5e1; text-align: center; font-weight: 900; background: #f8fafc;">${m.totalMarhalah}</td>
+                        <td style="padding: 6px 8px; border: 1px solid #cbd5e1; text-align: center; font-weight: 900; color: #086358; background: #ecfdf5;">${pctMarhalah}</td>
                         <td style="padding: 6px 8px; border: 1px solid #cbd5e1; text-align: center; font-weight: bold; color: #047857;">${m.daiyah}</td>
-                        <td style="padding: 6px 8px; border: 1px solid #cbd5e1; text-align: center; font-weight: 900; color: #086358;">${pctGabungan}</td>
                     </tr>
                 `;
             }).join('');
@@ -1594,7 +1597,7 @@
 
             container.innerHTML = `
                 <div style="text-align: center; margin-bottom: 10px; border-bottom: 2px solid #0a7c6e; padding-bottom: 7px;">
-                    <h2 style="color: #0a7c6e; font-size: 13.5px; font-weight: 900; margin: 0 0 3px 0; text-transform: uppercase;">REKAPITULASI GRAFIK, PROPORSI MWC & DATA KADER PER MARHALAH</h2>
+                    <h2 style="color: #0a7c6e; font-size: 13.5px; font-weight: 900; margin: 0 0 3px 0; text-transform: uppercase;">REKAPITULASI GRAFIK, PROPORSI KADER MARHALAH & DATA MWC</h2>
                     <p style="font-size: 9px; color: #475569; font-weight: bold; margin: 0;">Unit UCR - Muslimah Wahdah Islamiyah Daerah (MWD) Kota Palu</p>
                 </div>
 
@@ -1605,15 +1608,15 @@
                     </div>
                     <div style="background: #eef2ff; border: 1px solid #c7d2fe; border-radius: 6px; padding: 6px;">
                         <div style="font-size: 7.5px; font-weight: bold; color: #4338ca; text-transform: uppercase;">Kader Ta'rif</div>
-                        <div style="font-size: 13px; font-weight: 900; color: #312e81; margin-top: 2px;">${totals.tarif.toLocaleString('id-ID')}</div>
+                        <div style="font-size: 13px; font-weight: 900; color: #312e81; margin-top: 2px;">${totals.tarif.toLocaleString('id-ID')} <span style="font-size:8px;font-weight:bold;">(${formatPct(totals.tarif, totals.totalMarhalah)})</span></div>
                     </div>
                     <div style="background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 6px; padding: 6px;">
                         <div style="font-size: 7.5px; font-weight: bold; color: #0f766e; text-transform: uppercase;">Kader Takwin</div>
-                        <div style="font-size: 13px; font-weight: 900; color: #134e4a; margin-top: 2px;">${totals.takwin.toLocaleString('id-ID')}</div>
+                        <div style="font-size: 13px; font-weight: 900; color: #134e4a; margin-top: 2px;">${totals.takwin.toLocaleString('id-ID')} <span style="font-size:8px;font-weight:bold;">(${formatPct(totals.takwin, totals.totalMarhalah)})</span></div>
                     </div>
                     <div style="background: #fff7ed; border: 1px solid #fed7aa; border-radius: 6px; padding: 6px;">
                         <div style="font-size: 7.5px; font-weight: bold; color: #c2410c; text-transform: uppercase;">Kader Tanfidz</div>
-                        <div style="font-size: 13px; font-weight: 900; color: #7c2d12; margin-top: 2px;">${totals.tanfidz.toLocaleString('id-ID')}</div>
+                        <div style="font-size: 13px; font-weight: 900; color: #7c2d12; margin-top: 2px;">${totals.tanfidz.toLocaleString('id-ID')} <span style="font-size:8px;font-weight:bold;">(${formatPct(totals.tanfidz, totals.totalMarhalah)})</span></div>
                     </div>
                     <div style="background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 6px; padding: 6px;">
                         <div style="font-size: 7.5px; font-weight: bold; color: #047857; text-transform: uppercase;">Total Daiyah</div>
@@ -1627,7 +1630,7 @@
 
                 ${proportionSectionHtml}
 
-                <h3 style="font-size: 10.5px; font-weight: 900; color: #086358; text-transform: uppercase; margin: 8px 0 6px 0;">Tabel Rincian Pengurus & Kader Berdasarkan Marhalah per MWC</h3>
+                <h3 style="font-size: 10.5px; font-weight: 900; color: #086358; text-transform: uppercase; margin: 8px 0 6px 0;">Tabel Rincian Pengurus, Kader Marhalah & Daiyah per MWC</h3>
                 <table style="width: 100%; border-collapse: collapse; font-size: 8.5px;">
                     <thead>
                         <tr style="background: #0a7c6e; color: #ffffff;">
@@ -1637,8 +1640,8 @@
                             <th style="padding: 6px 7px; border: 1px solid #086358; text-align: center;">Kader Takwin</th>
                             <th style="padding: 6px 7px; border: 1px solid #086358; text-align: center;">Kader Tanfidz</th>
                             <th style="padding: 6px 7px; border: 1px solid #086358; text-align: center;">Total Marhalah</th>
+                            <th style="padding: 6px 7px; border: 1px solid #086358; text-align: center;">Proporsi Kader (%)</th>
                             <th style="padding: 6px 7px; border: 1px solid #086358; text-align: center;">Daiyah</th>
-                            <th style="padding: 6px 7px; border: 1px solid #086358; text-align: center;">Proporsi (%)</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -1650,8 +1653,8 @@
                             <td style="padding: 6px 7px; border: 1px solid #cbd5e1; text-align: center; color: #134e4a;">${totals.takwin.toLocaleString('id-ID')}</td>
                             <td style="padding: 6px 7px; border: 1px solid #cbd5e1; text-align: center; color: #7c2d12;">${totals.tanfidz.toLocaleString('id-ID')}</td>
                             <td style="padding: 6px 7px; border: 1px solid #cbd5e1; text-align: center; color: #78350f;">${totals.totalMarhalah.toLocaleString('id-ID')}</td>
+                            <td style="padding: 6px 7px; border: 1px solid #cbd5e1; text-align: center; color: #086358;">100.0%</td>
                             <td style="padding: 6px 7px; border: 1px solid #cbd5e1; text-align: center; color: #064e3b;">${totals.daiyah.toLocaleString('id-ID')}</td>
-                            <td style="padding: 6px 7px; border: 1px solid #cbd5e1; text-align: center; color: #78350f;">100.0%</td>
                         </tr>
                     </tbody>
                 </table>
@@ -1668,7 +1671,7 @@
             Swal.fire({ title: 'Memproses PDF Grafik Global...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
             html2pdf().from(container).set(opt).save().then(() => {
                 Swal.close();
-                Swal.fire('Berhasil!', 'Laporan PDF Grafik, Persentase Proporsi MWC Kota Palu & Tabel Marhalah berhasil diunduh.', 'success');
+                Swal.fire('Berhasil!', 'Laporan PDF Grafik & Persentase Proporsi Kader Marhalah (Ta\'rif, Takwin, Tanfidz) berhasil diunduh.', 'success');
             }).catch(() => {
                 Swal.close();
                 Swal.fire('Gagal', 'Kendala saat merender PDF Global.', 'error');

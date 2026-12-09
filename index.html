@@ -95,7 +95,7 @@
                         <div>
                             <span class="bg-[#f59e0b] text-[#086358] text-[10px] font-black px-2.5 py-1 rounded-full uppercase">Unit UCR MWD Palu</span>
                             <h3 class="text-xl sm:text-2xl font-black mt-2">Matrix Aktivitas Keseluruhan MWC</h3>
-                            <p class="text-emerald-100 text-xs sm:text-sm mt-1">Menampilkan seluruh 26 indikator dari server secara utuh dan terstruktur.</p>
+                            <p class="text-emerald-100 text-xs sm:text-sm mt-1">Menampilkan seluruh 26 indikator dari server secara utuh dan terstruktur. Klik ikon edit pada kartu MWC untuk mengoreksi data secara langsung.</p>
                         </div>
                         <div class="flex flex-wrap gap-2 w-full md:w-auto justify-end items-center">
                             <span id="syncIndicator" class="hidden text-[11px] bg-white/15 px-3 py-1.5 rounded-lg text-emerald-100 items-center gap-1.5">
@@ -136,8 +136,16 @@
                         </div>
                     </div>
 
-                    <!-- KARTU STATISTIK UTAMA -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <!-- KARTU STATISTIK UTAMA (5 KARTU TERMASUK TOTAL PENGURUS) -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
+                        <div class="bg-white p-4 rounded-2xl shadow-sm border border-amber-300 flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-lg font-black flex-shrink-0"><i class="fa-solid fa-user-tie"></i></div>
+                            <div>
+                                <p id="labelStatPengurus" class="text-[10px] font-bold text-amber-700 uppercase tracking-wider">Total Pengurus</p>
+                                <h4 id="statTotalPengurus" class="text-lg font-black text-amber-700 mt-0.5">0</h4>
+                                <p id="subStatPengurus" class="text-[9px] text-gray-500 font-medium">Aktif: 0 | K. Aktif: 0</p>
+                            </div>
+                        </div>
                         <div class="bg-white p-4 rounded-2xl shadow-sm border border-emerald-300 flex items-center gap-3">
                             <div class="w-10 h-10 rounded-xl bg-emerald-100 text-[#0a7c6e] flex items-center justify-center text-lg font-black flex-shrink-0"><i class="fa-solid fa-users"></i></div>
                             <div>
@@ -249,6 +257,9 @@
                         <h3 class="text-lg sm:text-xl font-bold text-[#0a7c6e] flex items-center gap-2">
                             <i class="fa-solid fa-file-pen"></i> Form Pengisian Admin: <span id="formMwcName" class="text-[#ff6b35]"></span>
                         </h3>
+                        <button type="button" onclick="showMatrixDashboard()" class="px-3 py-1.5 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-lg text-xs font-bold">
+                            <i class="fa-solid fa-arrow-left mr-1"></i> Batal / Kembali
+                        </button>
                     </div>
                     <form id="levelisasiForm" class="space-y-6">
                         <input type="hidden" id="input_nama_mwc">
@@ -394,7 +405,7 @@
         </main>
     </div>
 
-    <!-- JAVASCRIPT UTAMA (TEROPTIMASI TINGKAT TINGGI) -->
+    <!-- JAVASCRIPT UTAMA (TEROPTIMASI + EDIT LANGSUNG PER PERTANYAAN + TOTAL PENGURUS) -->
     <script>
         const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzkZXThlR3qsTIGAIUj4CmXa83F8lJaVSbxwBQTAW4hEv-v8lztLI8Q4xLe1PE9FkA6tA/exec";
         const CACHE_KEY = "mwc_ucr_palu_data_v1";
@@ -402,10 +413,43 @@
         const CACHE_TTL = 5 * 60 * 1000; // 5 Menit cache valid
         const MWC_LIST = ["MWC Tawaeli", "MWC Mantikulore", "MWC Palu Selatan", "MWC Tatanga", "MWC Ulujadi"];
 
+        // Pemetaan Kolom Spreadsheet <-> Field Payload Backend GAS
+        const QUESTION_FIELD_MAP = [
+            { field: "p_aktif", type: "number", label: "Jumlah pengurus yg aktif" },
+            { field: "p_kurang_aktif", type: "number", label: "Jumlah pengurus yang kurang aktif" },
+            { field: "layanan_sosial", type: "select", options: ["Tidak", "Ya"], label: "Memiliki Layanan sosial dan Kesehatan (klinik)" },
+            { field: "jml_daiyah", type: "number", label: "Jumlah Daiyah" },
+            { field: "kader_tarif", type: "number", label: "Jumlah kader Ta’rif" },
+            { field: "kader_takwin", type: "number", label: "Jumlah kader Takwin" },
+            { field: "kader_tanfidz", type: "number", label: "Jumlah Kader Tanfidz" },
+            { field: "jml_nakes", type: "number", label: "Jumlah tenaga kesehatan (perawat, dokter, bidan)" },
+            { field: "alumni_stiba", type: "number", label: "Jumlah Alumni Stiba" },
+            { field: "jml_muhaffidzah", type: "number", label: "Jumlah Muhaffidzah" },
+            { field: "jml_mt", type: "number", label: "Jumlah MT" },
+            { field: "jml_dirosa", type: "number", label: "Jumlah dirosa" },
+            { field: "status_kantor", type: "text", label: "Punya kantor/PDM/Sekret (Jika ada, tuliskan jika di sewa / punya sendiri)" },
+            { field: "unit_usaha", type: "text", label: "Memiliki Unit Usaha MWC" },
+            { field: "media_online", type: "select", options: ["Tidak", "Ya"], label: "Memiliki Media dakwah online" },
+            { field: "jenis_media", type: "text", label: "Jenis media dakwah" },
+            { field: "hardware", type: "select", options: ["Tidak", "Ya"], label: "Memiliki hardware yang memadai (laptop/PC, kamera dll)" },
+            { field: "m_tarif", type: "number", label: "Jumlah murabbiyah tarif 1 dan 2" },
+            { field: "m_takwin", type: "number", label: "Jumlah murabbiyah takwin" },
+            { field: "donatur", type: "number", label: "Jumlah donatur" },
+            { field: "trainer_murabbiyah", type: "number", label: "Jumlah trainer Diklat Murabbiyah" },
+            { field: "kader_dirosa", type: "number", label: "Jumlah kader yg mengikuti pelatihan Dirosa" },
+            { field: "mudarrisah", type: "number", label: "Jumlah pengajar qur'an (mudarrisah)" },
+            { field: "diklat_manajemen", type: "number", label: "Jumlah pengurus yang telah mengikuti Diklat Manajemen Pengurus" },
+            { field: "diklat_kepemimpinan", type: "number", label: "Jumlah pengurus yang telah mengikuti Diklat Kepemimpinan" },
+            { field: "tim_sosial", type: "number", label: "Jumlah tim tanggap sosial (Wahdah Peduli, Tim Peny. Jenazah, dll)" }
+        ];
+
         let selectedMWCName = "";
         let currentAdminPin = "";
         let cachedSpreadsheetData = [];
         let lastFetchTime = 0;
+
+        // Simpan PIN admin terverifikasi per MWC selama sesi browser aktif agar edit cepat & praktis
+        let verifiedPinsByMWC = {};
 
         // Instance Grafik Global
         let mwcBarChartInstance = null;
@@ -431,7 +475,15 @@
             document.getElementById('sidebar').classList.toggle('-translate-x-full');
         }
 
-        // HELPER EKSTRAKSI DATA MARHALAH PER MWC & KESELURUHAN
+        function resolveQuestionMeta(columnKey) {
+            const kNorm = columnKey.trim().toLowerCase().replace(/[’']/g, "'");
+            return QUESTION_FIELD_MAP.find(item => {
+                const lNorm = item.label.trim().toLowerCase().replace(/[’']/g, "'");
+                return lNorm === kNorm || kNorm.includes(lNorm) || lNorm.includes(kNorm);
+            }) || { field: "", type: "text", label: columnKey };
+        }
+
+        // HELPER EKSTRAKSI DATA MARHALAH & PENGURUS PER MWC & KESELURUHAN
         function extractKaderMarhalahMetrics(data) {
             let latestPerMWC = {};
             if (Array.isArray(data)) {
@@ -442,16 +494,38 @@
             }
 
             let perMWC = {};
-            let totals = { daiyah: 0, tarif: 0, takwin: 0, tanfidz: 0, totalMarhalah: 0 };
+            let totals = {
+                pengurusAktif: 0,
+                pengurusKurangAktif: 0,
+                totalPengurus: 0,
+                daiyah: 0,
+                tarif: 0,
+                takwin: 0,
+                tanfidz: 0,
+                totalMarhalah: 0
+            };
 
             MWC_LIST.forEach(mwcName => {
                 let row = latestPerMWC[mwcName] || {};
-                let metrics = { daiyah: 0, tarif: 0, takwin: 0, tanfidz: 0, totalMarhalah: 0 };
+                let metrics = {
+                    pengurusAktif: 0,
+                    pengurusKurangAktif: 0,
+                    totalPengurus: 0,
+                    daiyah: 0,
+                    tarif: 0,
+                    takwin: 0,
+                    tanfidz: 0,
+                    totalMarhalah: 0
+                };
 
                 for (const [key, value] of Object.entries(row)) {
                     let vNum = Number(value) || 0;
                     let kLower = key.toLowerCase();
-                    if (kLower.includes("daiyah")) {
+                    if (kLower.includes("pengurus") && kLower.includes("kurang aktif")) {
+                        metrics.pengurusKurangAktif = vNum;
+                    } else if (kLower.includes("pengurus") && kLower.includes("aktif")) {
+                        metrics.pengurusAktif = vNum;
+                    } else if (kLower.includes("daiyah")) {
                         metrics.daiyah = vNum;
                     } else if ((kLower.includes("ta'rif") || kLower.includes("ta’rif")) && kLower.includes("kader")) {
                         metrics.tarif = vNum;
@@ -461,9 +535,13 @@
                         metrics.tanfidz = vNum;
                     }
                 }
+                metrics.totalPengurus = metrics.pengurusAktif + metrics.pengurusKurangAktif;
                 metrics.totalMarhalah = metrics.tarif + metrics.takwin + metrics.tanfidz;
                 perMWC[mwcName] = metrics;
 
+                totals.pengurusAktif += metrics.pengurusAktif;
+                totals.pengurusKurangAktif += metrics.pengurusKurangAktif;
+                totals.totalPengurus += metrics.totalPengurus;
                 totals.daiyah += metrics.daiyah;
                 totals.tarif += metrics.tarif;
                 totals.takwin += metrics.takwin;
@@ -472,6 +550,149 @@
             });
 
             return { perMWC, totals, latestPerMWC };
+        }
+
+        // FITUR EDIT LANGSUNG PADA KOLOM PERTANYAAN (INLINE QUICK EDIT UNTUK ADMIN)
+        async function quickEditQuestion(mwcName, encodedKey) {
+            const columnKey = decodeURIComponent(encodedKey);
+            let mwcRows = cachedSpreadsheetData.filter(item => item["Nama MWC"] === mwcName);
+            let latestRow = mwcRows.length > 0 ? mwcRows[mwcRows.length - 1] : null;
+
+            if (!latestRow) {
+                return Swal.fire('Data Belum Tersedia', `Silakan isi formulir awal untuk ${mwcName} terlebih dahulu melalui menu sidebar.`, 'info');
+            }
+
+            let adminPin = verifiedPinsByMWC[mwcName];
+            if (!adminPin) {
+                const { value: enteredPin } = await Swal.fire({
+                    title: `Autentikasi Edit Admin`,
+                    text: `Masukkan PIN Admin ${mwcName} untuk mengedit data langsung:`,
+                    input: 'password',
+                    inputPlaceholder: 'Masukkan PIN Wilayah',
+                    confirmButtonColor: '#0a7c6e',
+                    showCancelButton: true,
+                    cancelButtonText: 'Batal'
+                });
+                if (!enteredPin) return;
+                adminPin = enteredPin.trim();
+                verifiedPinsByMWC[mwcName] = adminPin;
+            }
+
+            const meta = resolveQuestionMeta(columnKey);
+            const currentVal = latestRow[columnKey] !== undefined && latestRow[columnKey] !== null ? String(latestRow[columnKey]) : (meta.type === "number" ? "0" : "");
+
+            let swalConfig = {
+                title: `<span class="text-[#0a7c6e] text-base font-black">Edit Data ${mwcName}</span>`,
+                html: `<div class="text-left text-xs font-bold text-gray-700 bg-slate-50 p-3 rounded-xl border border-slate-200 mb-2">${columnKey}</div>`,
+                confirmButtonText: '<i class="fa-solid fa-check mr-1"></i> Simpan Perubahan',
+                confirmButtonColor: '#0a7c6e',
+                showCancelButton: true,
+                cancelButtonText: 'Batal'
+            };
+
+            if (meta.type === "select") {
+                swalConfig.input = 'select';
+                swalConfig.inputOptions = { 'Tidak': 'Tidak', 'Ya': 'Ya' };
+                swalConfig.inputValue = currentVal === "Ya" ? "Ya" : "Tidak";
+            } else if (meta.type === "number") {
+                swalConfig.input = 'number';
+                swalConfig.inputValue = currentVal !== "" ? currentVal : "0";
+                swalConfig.inputAttributes = { min: 0, step: 1 };
+            } else {
+                swalConfig.input = 'text';
+                swalConfig.inputValue = currentVal;
+                swalConfig.inputPlaceholder = 'Masukkan koreksi data...';
+            }
+
+            const { value: newValue, isConfirmed } = await Swal.fire(swalConfig);
+            if (!isConfirmed) return;
+
+            const payload = buildPayloadFromRow(latestRow, mwcName, adminPin);
+            if (meta.field) {
+                payload[meta.field] = newValue;
+            }
+
+            const updatedRecord = { ...latestRow };
+            updatedRecord[columnKey] = newValue;
+            updatedRecord["Timestamp"] = new Date().toISOString();
+
+            Swal.fire({
+                title: 'Menyimpan Koreksi...',
+                text: 'Menyinkronkan perubahan ke Google Spreadsheet...',
+                allowOutsideClick: false,
+                didOpen: () => Swal.showLoading()
+            });
+
+            try {
+                await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                cachedSpreadsheetData.push(updatedRecord);
+                localStorage.setItem(CACHE_KEY, JSON.stringify(cachedSpreadsheetData));
+                lastFetchTime = 0;
+
+                const currentFilter = document.getElementById('mwcFilterDropdown').value;
+                renderMatrixCards(cachedSpreadsheetData);
+                if (currentFilter !== "ALL") {
+                    onMWCFilterChange(currentFilter);
+                } else {
+                    renderKaderMarhalahCharts(cachedSpreadsheetData, "ALL");
+                }
+
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Berhasil Diperbarui!',
+                    text: `Kolom "${columnKey}" untuk ${mwcName} telah diperbarui menjadi "${newValue}".`,
+                    timer: 2000,
+                    showConfirmButton: false
+                });
+            } catch (err) {
+                Swal.fire('Gagal', 'Terjadi kendala koneksi saat menyimpan koreksi data.', 'error');
+            }
+        }
+
+        function buildPayloadFromRow(rowData, mwcName, adminPin) {
+            const getVal = (keyName, fallback = 0) => {
+                if (rowData[keyName] !== undefined && rowData[keyName] !== "") return rowData[keyName];
+                const foundKey = Object.keys(rowData).find(k => k.trim().toLowerCase().replace(/[’']/g, "'") === keyName.trim().toLowerCase().replace(/[’']/g, "'"));
+                return (foundKey && rowData[foundKey] !== undefined && rowData[foundKey] !== "") ? rowData[foundKey] : fallback;
+            };
+
+            return {
+                pin: adminPin,
+                rowIndex: rowData["rowIndex"] || "",
+                nama_mwc: mwcName,
+                p_aktif: getVal("Jumlah pengurus yg aktif", 0),
+                p_kurang_aktif: getVal("Jumlah pengurus yang kurang aktif", 0),
+                layanan_sosial: getVal("Memiliki Layanan sosial dan Kesehatan (klinik)", "Tidak"),
+                jml_daiyah: getVal("Jumlah Daiyah", 0),
+                kader_tarif: getVal("Jumlah kader Ta’rif", 0),
+                kader_takwin: getVal("Jumlah kader Takwin", 0),
+                kader_tanfidz: getVal("Jumlah Kader Tanfidz", 0),
+                jml_nakes: getVal("Jumlah tenaga kesehatan (perawat, dokter, bidan)", 0),
+                alumni_stiba: getVal("Jumlah Alumni Stiba", 0),
+                jml_muhaffidzah: getVal("Jumlah Muhaffidzah", 0),
+                jml_mt: getVal("Jumlah MT", 0),
+                jml_dirosa: getVal("Jumlah dirosa", 0),
+                status_kantor: getVal("Punya kantor/PDM/Sekret (Jika ada, tuliskan jika di sewa / punya sendiri)", ""),
+                unit_usaha: getVal("Memiliki Unit Usaha MWC", ""),
+                media_online: getVal("Memiliki Media dakwah online", "Tidak"),
+                jenis_media: getVal("Jenis media dakwah", ""),
+                hardware: getVal("Memiliki hardware yang memadai (laptop/PC, kamera dll)", "Tidak"),
+                m_tarif: getVal("Jumlah murabbiyah tarif 1 dan 2", 0),
+                m_takwin: getVal("Jumlah murabbiyah takwin", 0),
+                donatur: getVal("Jumlah donatur", 0),
+                trainer_murabbiyah: getVal("Jumlah trainer Diklat Murabbiyah", 0),
+                kader_dirosa: getVal("Jumlah kader yg mengikuti pelatihan Dirosa", 0),
+                mudarrisah: getVal("Jumlah pengajar qur'an (mudarrisah)", 0),
+                diklat_manajemen: getVal("Jumlah pengurus yang telah mengikuti Diklat Manajemen Pengurus", 0),
+                diklat_kepemimpinan: getVal("Jumlah pengurus yang telah mengikuti Diklat Kepemimpinan", 0),
+                tim_sosial: getVal("Jumlah tim tanggap sosial (Wahdah Peduli, Tim Peny. Jenazah, dll)", 0)
+            };
         }
 
         // RENDER GRAFIK LEVELISASI KADER & MARHALAH (INTERAKTIF & SIAP EKSPOR PDF)
@@ -494,10 +715,10 @@
             if (overallDonutChartInstance) overallDonutChartInstance.destroy();
 
             const palette = {
-                tarif: '#4f46e5',   // Indigo 600 (Ta'rif)
-                takwin: '#0d9488',  // Teal 600 (Takwin)
-                tanfidz: '#ea580c', // Orange 600 (Tanfidz)
-                daiyah: '#0a7c6e'   // Emerald Brand (Daiyah)
+                tarif: '#4f46e5',
+                takwin: '#0d9488',
+                tanfidz: '#ea580c',
+                daiyah: '#0a7c6e'
             };
 
             if (filterMWC === "ALL") {
@@ -790,6 +1011,7 @@
 
             if (!pin) return;
             currentAdminPin = pin.trim();
+            verifiedPinsByMWC[mwcName] = currentAdminPin;
             selectedMWCName = mwcName;
 
             document.getElementById('matrixSection').classList.add('hidden');
@@ -810,6 +1032,7 @@
 
         function onMWCFilterChange(selectedValue) {
             if (selectedValue === "ALL") {
+                document.getElementById('labelStatPengurus').innerText = "Total Pengurus";
                 document.getElementById('labelStatDaiyah').innerText = "Total Daiyah";
                 document.getElementById('labelStatTarif').innerText = "Total Kader Ta'rif";
                 document.getElementById('labelStatTakwin').innerText = "Total Kader Takwin";
@@ -817,6 +1040,7 @@
                 renderMatrixCards(cachedSpreadsheetData);
                 renderKaderMarhalahCharts(cachedSpreadsheetData, "ALL");
             } else {
+                document.getElementById('labelStatPengurus').innerText = `Pengurus (${selectedValue})`;
                 document.getElementById('labelStatDaiyah').innerText = `Daiyah (${selectedValue})`;
                 document.getElementById('labelStatTarif').innerText = `Kader Ta'rif (${selectedValue})`;
                 document.getElementById('labelStatTakwin').innerText = `Kader Takwin (${selectedValue})`;
@@ -833,11 +1057,16 @@
         }
 
         function updateDashboardCardsForMWC(rowData) {
+            let valPengurusAktif = 0, valPengurusKurangAktif = 0;
             let valDaiyah = 0, valTarif = 0, valTakwin = 0, valTanfidz = 0;
             for (const [key, value] of Object.entries(rowData)) {
                 let vNum = Number(value) || 0;
                 let kLower = key.toLowerCase();
-                if (kLower.includes("daiyah")) {
+                if (kLower.includes("pengurus") && kLower.includes("kurang aktif")) {
+                    valPengurusKurangAktif = vNum;
+                } else if (kLower.includes("pengurus") && kLower.includes("aktif")) {
+                    valPengurusAktif = vNum;
+                } else if (kLower.includes("daiyah")) {
                     valDaiyah = vNum;
                 } else if (kLower.includes("ta'rif") || kLower.includes("ta’rif")) {
                     if (kLower.includes("kader")) valTarif = vNum;
@@ -847,6 +1076,9 @@
                     valTanfidz = vNum;
                 }
             }
+            let totalPengurus = valPengurusAktif + valPengurusKurangAktif;
+            document.getElementById('statTotalPengurus').innerText = totalPengurus.toLocaleString('id-ID');
+            document.getElementById('subStatPengurus').innerText = `Aktif: ${valPengurusAktif.toLocaleString('id-ID')} | K. Aktif: ${valPengurusKurangAktif.toLocaleString('id-ID')}`;
             document.getElementById('statDaiyah').innerText = valDaiyah.toLocaleString('id-ID');
             document.getElementById('statKaderTarif').innerText = valTarif.toLocaleString('id-ID');
             document.getElementById('statKaderTakwin').innerText = valTakwin.toLocaleString('id-ID');
@@ -920,11 +1152,13 @@
             }
         }
 
-        // 3. SINGLE-PASS DOM RENDERING (TANPA REFLOW BERULANG)
+        // 3. SINGLE-PASS DOM RENDERING + TOMBOL EDIT LANGSUNG PADA SETIAP KOLOM PERTANYAAN
         function renderMatrixCards(data) {
             const container = document.getElementById('verticalMatrixContainer');
             if(!data || data.length === 0) {
                 container.innerHTML = `<div class="bg-white p-8 rounded-2xl text-center text-gray-500 text-sm shadow-sm">Belum ada data terekam.</div>`;
+                document.getElementById('statTotalPengurus').innerText = "0";
+                document.getElementById('subStatPengurus').innerText = "Aktif: 0 | K. Aktif: 0";
                 document.getElementById('statDaiyah').innerText = "0";
                 document.getElementById('statKaderTarif').innerText = "0";
                 document.getElementById('statKaderTakwin').innerText = "0";
@@ -938,6 +1172,7 @@
                 if (mwc) latestPerMWC[mwc] = data[i];
             }
 
+            let totalPengurusAktif = 0, totalPengurusKurangAktif = 0;
             let totalDaiyah = 0, totalKaderTarif = 0, totalKaderTakwin = 0, totalKaderTanfidz = 0;
             let allCardsHtml = [];
 
@@ -949,7 +1184,11 @@
                     for (const [key, value] of Object.entries(rowData)) {
                         let valNum = Number(value) || 0;
                         let kLower = key.toLowerCase();
-                        if (kLower.includes("daiyah")) {
+                        if (kLower.includes("pengurus") && kLower.includes("kurang aktif")) {
+                            totalPengurusKurangAktif += valNum;
+                        } else if (kLower.includes("pengurus") && kLower.includes("aktif")) {
+                            totalPengurusAktif += valNum;
+                        } else if (kLower.includes("daiyah")) {
                             totalDaiyah += valNum;
                         } else if (kLower.includes("ta'rif") || kLower.includes("ta’rif")) {
                             if (kLower.includes("kader")) totalKaderTarif += valNum;
@@ -960,9 +1199,16 @@
                         }
 
                         if (key !== "Timestamp" && key !== "Nama MWC" && key !== "rowIndex") {
+                            const encodedKey = encodeURIComponent(key);
                             itemsHtml.push(`
-                                <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between">
-                                    <span class="text-gray-500 font-semibold mb-1 text-[11px]">${key}</span>
+                                <div class="bg-slate-50 hover:bg-emerald-50/50 transition p-3 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between group">
+                                    <div class="flex items-start justify-between gap-2 mb-1">
+                                        <span class="text-gray-500 font-semibold text-[11px] leading-snug">${key}</span>
+                                        <button type="button" onclick="quickEditQuestion('${mwcName}', '${encodedKey}')" class="edit-question-btn flex-shrink-0 text-gray-400 hover:text-[#0a7c6e] bg-white hover:bg-emerald-100 border border-gray-200 hover:border-emerald-300 rounded-lg px-2 py-1 text-[10px] font-bold transition flex items-center gap-1 shadow-xs" title="Edit jawaban kolom ini">
+                                            <i class="fa-solid fa-pen-to-square"></i>
+                                            <span class="hidden sm:inline">Edit</span>
+                                        </button>
+                                    </div>
                                     <span class="font-black text-[#0a7c6e] text-sm">${value !== "" ? value : "-"}</span>
                                 </div>
                             `);
@@ -993,6 +1239,9 @@
             container.innerHTML = allCardsHtml.join('');
 
             if (document.getElementById('mwcFilterDropdown').value === "ALL") {
+                let grandTotalPengurus = totalPengurusAktif + totalPengurusKurangAktif;
+                document.getElementById('statTotalPengurus').innerText = grandTotalPengurus.toLocaleString('id-ID');
+                document.getElementById('subStatPengurus').innerText = `Aktif: ${totalPengurusAktif.toLocaleString('id-ID')} | K. Aktif: ${totalPengurusKurangAktif.toLocaleString('id-ID')}`;
                 document.getElementById('statDaiyah').innerText = totalDaiyah.toLocaleString('id-ID');
                 document.getElementById('statKaderTarif').innerText = totalKaderTarif.toLocaleString('id-ID');
                 document.getElementById('statKaderTakwin').innerText = totalKaderTakwin.toLocaleString('id-ID');
@@ -1082,7 +1331,7 @@
             grid.innerHTML = cardsHtml.join('');
         }
 
-        // EKSPOR PDF PER MWC + GRAFIK PROFIL KADER & MARHALAH
+        // EKSPOR PDF PER MWC + GRAFIK PROFIL KADER & MARHALAH (BERSIH DARI TOMBOL EDIT)
         function downloadMWCPDF(mwcName) {
             const cards = document.querySelectorAll('.mwc-vertical-card');
             let targetCard = null;
@@ -1091,11 +1340,10 @@
             });
             if (!targetCard) return Swal.fire('Gagal', 'Data wilayah tidak ditemukan.', 'error');
 
-            const btnInClone = targetCard.querySelector('button');
-            if (btnInClone) btnInClone.remove();
+            targetCard.querySelectorAll('button').forEach(btn => btn.remove());
 
             const { perMWC } = extractKaderMarhalahMetrics(cachedSpreadsheetData);
-            const mStats = perMWC[mwcName] || { tarif: 0, takwin: 0, tanfidz: 0, daiyah: 0, totalMarhalah: 0 };
+            const mStats = perMWC[mwcName] || { totalPengurus: 0, tarif: 0, takwin: 0, tanfidz: 0, daiyah: 0, totalMarhalah: 0 };
             const chartImgUrl = generateChartImageForPDF("SINGLE", mwcName);
 
             const container = document.createElement('div');
@@ -1110,25 +1358,29 @@
                     <p style="font-size: 8px; color: #445; font-weight: bold; margin: 0;">Unit UCR - Muslimah Wahdah Islamiyah Kota Palu</p>
                 </div>
                 <div style="margin-bottom: 6px; border: 1px solid #cbd5e1; border-radius: 5px; padding: 5px; background: #f8fafc;">
-                    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-bottom: 5px; text-align: center;">
+                    <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin-bottom: 5px; text-align: center;">
+                        <div style="background: #fffbeb; border: 1px solid #fde68a; border-radius: 4px; padding: 3px;">
+                            <div style="font-size: 6.5px; font-weight: bold; color: #b45309; text-transform: uppercase;">Total Pengurus</div>
+                            <div style="font-size: 10px; font-weight: 900; color: #78350f;">${mStats.totalPengurus}</div>
+                        </div>
                         <div style="background: #eef2ff; border: 1px solid #c7d2fe; border-radius: 4px; padding: 3px;">
-                            <div style="font-size: 7px; font-weight: bold; color: #4338ca; text-transform: uppercase;">Kader Ta'rif</div>
+                            <div style="font-size: 6.5px; font-weight: bold; color: #4338ca; text-transform: uppercase;">Kader Ta'rif</div>
                             <div style="font-size: 10px; font-weight: 900; color: #312e81;">${mStats.tarif}</div>
                         </div>
                         <div style="background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 4px; padding: 3px;">
-                            <div style="font-size: 7px; font-weight: bold; color: #0f766e; text-transform: uppercase;">Kader Takwin</div>
+                            <div style="font-size: 6.5px; font-weight: bold; color: #0f766e; text-transform: uppercase;">Kader Takwin</div>
                             <div style="font-size: 10px; font-weight: 900; color: #134e4a;">${mStats.takwin}</div>
                         </div>
                         <div style="background: #fff7ed; border: 1px solid #fed7aa; border-radius: 4px; padding: 3px;">
-                            <div style="font-size: 7px; font-weight: bold; color: #c2410c; text-transform: uppercase;">Kader Tanfidz</div>
+                            <div style="font-size: 6.5px; font-weight: bold; color: #c2410c; text-transform: uppercase;">Kader Tanfidz</div>
                             <div style="font-size: 10px; font-weight: 900; color: #7c2d12;">${mStats.tanfidz}</div>
                         </div>
                         <div style="background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 4px; padding: 3px;">
-                            <div style="font-size: 7px; font-weight: bold; color: #047857; text-transform: uppercase;">Total Daiyah</div>
+                            <div style="font-size: 6.5px; font-weight: bold; color: #047857; text-transform: uppercase;">Total Daiyah</div>
                             <div style="font-size: 10px; font-weight: 900; color: #064e3b;">${mStats.daiyah}</div>
                         </div>
                     </div>
-                    <img src="${chartImgUrl}" style="width: 100%; height: 118px; object-fit: contain; display: block; background: #ffffff; border-radius: 3px;" />
+                    <img src="${chartImgUrl}" style="width: 100%; height: 115px; object-fit: contain; display: block; background: #ffffff; border-radius: 3px;" />
                 </div>
             `;
             container.appendChild(targetCard);
@@ -1177,6 +1429,7 @@
                 return `
                     <tr>
                         <td style="padding: 6px 8px; border: 1px solid #cbd5e1; font-weight: bold; color: #086358;">${mwc}</td>
+                        <td style="padding: 6px 8px; border: 1px solid #cbd5e1; text-align: center; font-weight: bold; color: #b45309;">${m.totalPengurus}</td>
                         <td style="padding: 6px 8px; border: 1px solid #cbd5e1; text-align: center; font-weight: bold; color: #4338ca;">${m.tarif}</td>
                         <td style="padding: 6px 8px; border: 1px solid #cbd5e1; text-align: center; font-weight: bold; color: #0f766e;">${m.takwin}</td>
                         <td style="padding: 6px 8px; border: 1px solid #cbd5e1; text-align: center; font-weight: bold; color: #c2410c;">${m.tanfidz}</td>
@@ -1198,22 +1451,26 @@
                     <p style="font-size: 9.5px; color: #475569; font-weight: bold; margin: 0;">Unit UCR - Muslimah Wahdah Islamiyah Daerah (MWD) Kota Palu</p>
                 </div>
 
-                <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px; text-align: center;">
-                    <div style="background: #eef2ff; border: 1px solid #c7d2fe; border-radius: 6px; padding: 8px;">
-                        <div style="font-size: 8px; font-weight: bold; color: #4338ca; text-transform: uppercase;">Total Kader Ta'rif</div>
-                        <div style="font-size: 15px; font-weight: 900; color: #312e81; margin-top: 2px;">${totals.tarif.toLocaleString('id-ID')}</div>
+                <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 12px; text-align: center;">
+                    <div style="background: #fffbeb; border: 1px solid #fde68a; border-radius: 6px; padding: 7px;">
+                        <div style="font-size: 7.5px; font-weight: bold; color: #b45309; text-transform: uppercase;">Total Pengurus</div>
+                        <div style="font-size: 14px; font-weight: 900; color: #78350f; margin-top: 2px;">${totals.totalPengurus.toLocaleString('id-ID')}</div>
                     </div>
-                    <div style="background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 6px; padding: 8px;">
-                        <div style="font-size: 8px; font-weight: bold; color: #0f766e; text-transform: uppercase;">Total Kader Takwin</div>
-                        <div style="font-size: 15px; font-weight: 900; color: #134e4a; margin-top: 2px;">${totals.takwin.toLocaleString('id-ID')}</div>
+                    <div style="background: #eef2ff; border: 1px solid #c7d2fe; border-radius: 6px; padding: 7px;">
+                        <div style="font-size: 7.5px; font-weight: bold; color: #4338ca; text-transform: uppercase;">Kader Ta'rif</div>
+                        <div style="font-size: 14px; font-weight: 900; color: #312e81; margin-top: 2px;">${totals.tarif.toLocaleString('id-ID')}</div>
                     </div>
-                    <div style="background: #fff7ed; border: 1px solid #fed7aa; border-radius: 6px; padding: 8px;">
-                        <div style="font-size: 8px; font-weight: bold; color: #c2410c; text-transform: uppercase;">Total Kader Tanfidz</div>
-                        <div style="font-size: 15px; font-weight: 900; color: #7c2d12; margin-top: 2px;">${totals.tanfidz.toLocaleString('id-ID')}</div>
+                    <div style="background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 6px; padding: 7px;">
+                        <div style="font-size: 7.5px; font-weight: bold; color: #0f766e; text-transform: uppercase;">Kader Takwin</div>
+                        <div style="font-size: 14px; font-weight: 900; color: #134e4a; margin-top: 2px;">${totals.takwin.toLocaleString('id-ID')}</div>
                     </div>
-                    <div style="background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 6px; padding: 8px;">
-                        <div style="font-size: 8px; font-weight: bold; color: #047857; text-transform: uppercase;">Total Daiyah</div>
-                        <div style="font-size: 15px; font-weight: 900; color: #064e3b; margin-top: 2px;">${totals.daiyah.toLocaleString('id-ID')}</div>
+                    <div style="background: #fff7ed; border: 1px solid #fed7aa; border-radius: 6px; padding: 7px;">
+                        <div style="font-size: 7.5px; font-weight: bold; color: #c2410c; text-transform: uppercase;">Kader Tanfidz</div>
+                        <div style="font-size: 14px; font-weight: 900; color: #7c2d12; margin-top: 2px;">${totals.tanfidz.toLocaleString('id-ID')}</div>
+                    </div>
+                    <div style="background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 6px; padding: 7px;">
+                        <div style="font-size: 7.5px; font-weight: bold; color: #047857; text-transform: uppercase;">Total Daiyah</div>
+                        <div style="font-size: 14px; font-weight: 900; color: #064e3b; margin-top: 2px;">${totals.daiyah.toLocaleString('id-ID')}</div>
                     </div>
                 </div>
 
@@ -1221,11 +1478,12 @@
                     <img src="${globalChartImg}" style="width: 100%; height: 220px; object-fit: contain; display: block;" />
                 </div>
 
-                <h3 style="font-size: 11px; font-weight: 900; color: #086358; text-transform: uppercase; margin: 0 0 6px 0;">Tabel Rincian Kader Berdasarkan Marhalah per MWC</h3>
-                <table style="width: 100%; border-collapse: collapse; font-size: 9.5px;">
+                <h3 style="font-size: 11px; font-weight: 900; color: #086358; text-transform: uppercase; margin: 0 0 6px 0;">Tabel Rincian Pengurus & Kader Berdasarkan Marhalah per MWC</h3>
+                <table style="width: 100%; border-collapse: collapse; font-size: 9px;">
                     <thead>
                         <tr style="background: #0a7c6e; color: #ffffff;">
                             <th style="padding: 7px 8px; border: 1px solid #086358; text-align: left;">Wilayah MWC</th>
+                            <th style="padding: 7px 8px; border: 1px solid #086358; text-align: center;">Total Pengurus</th>
                             <th style="padding: 7px 8px; border: 1px solid #086358; text-align: center;">Kader Ta'rif</th>
                             <th style="padding: 7px 8px; border: 1px solid #086358; text-align: center;">Kader Takwin</th>
                             <th style="padding: 7px 8px; border: 1px solid #086358; text-align: center;">Kader Tanfidz</th>
@@ -1237,6 +1495,7 @@
                         ${tableRowsHtml}
                         <tr style="background: #fef3c7; font-weight: 900;">
                             <td style="padding: 7px 8px; border: 1px solid #cbd5e1; color: #78350f;">TOTAL KESELURUHAN (MWD PALU)</td>
+                            <td style="padding: 7px 8px; border: 1px solid #cbd5e1; text-align: center; color: #78350f;">${totals.totalPengurus.toLocaleString('id-ID')}</td>
                             <td style="padding: 7px 8px; border: 1px solid #cbd5e1; text-align: center; color: #312e81;">${totals.tarif.toLocaleString('id-ID')}</td>
                             <td style="padding: 7px 8px; border: 1px solid #cbd5e1; text-align: center; color: #134e4a;">${totals.takwin.toLocaleString('id-ID')}</td>
                             <td style="padding: 7px 8px; border: 1px solid #cbd5e1; text-align: center; color: #7c2d12;">${totals.tanfidz.toLocaleString('id-ID')}</td>
@@ -1309,7 +1568,10 @@
         function showGuideModal() {
             Swal.fire({
                 title: '<span class="text-[#0a7c6e] font-black text-base uppercase">Petunjuk Penggunaan</span>',
-                html: `<div class="text-left text-xs text-gray-700 space-y-2">Pilih wilayah MWC melalui sidebar, masukkan PIN Admin sah untuk membuka akses, lengkapi data formulir, lalu kirim untuk sinkronisasi aman langsung ke server pusat.</div>`,
+                html: `<div class="text-left text-xs text-gray-700 space-y-2">
+                    <p>1. <b>Isi Data Lengkap:</b> Pilih wilayah MWC melalui sidebar, masukkan PIN Admin sah, lengkapi formulir 26 item, lalu kirim.</p>
+                    <p>2. <b>Edit Cepat per Pertanyaan:</b> Klik tombol <b>Edit</b> pada pojok kanan atas masing-masing kotak pertanyaan di kartu MWC untuk mengoreksi data yang keliru secara langsung.</p>
+                </div>`,
                 confirmButtonText: 'Tutup',
                 confirmButtonColor: '#0a7c6e'
             });

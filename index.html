@@ -25,52 +25,114 @@
 <body class="bg-custom-base font-sans antialiased text-gray-800">
     <div class="flex flex-col md:flex-row h-screen overflow-hidden">
         
-        <!-- SIDEBAR -->
-        <aside id="sidebar" class="w-full md:w-72 bg-[#086358] text-white flex flex-col shadow-2xl z-30 border-r border-[#064f45] absolute md:relative inset-y-0 left-0 transform -translate-x-full md:translate-x-0 transition-transform duration-300">
-            <div class="p-4 bg-[#0a7c6e] border-b border-[#086358] flex items-center justify-between md:justify-start gap-3">
+        <!-- SIDEBAR TERANG & BERSEMANGAT (#303841, #76ABAE, #FF5722, #EFE8DD) -->
+        <aside id="sidebar" class="w-full md:w-72 bg-gradient-to-b from-[#303841] via-[#2b323b] to-[#232930] text-[#EFE8DD] flex flex-col shadow-2xl z-30 border-r-2 border-[#76ABAE]/60 absolute md:relative inset-y-0 left-0 transform -translate-x-full md:translate-x-0 transition-transform duration-300">
+            <!-- Header Sidebar -->
+            <div class="p-4 bg-[#232930] border-b border-[#76ABAE]/40 flex items-center justify-between md:justify-start gap-3">
                 <div class="flex items-center gap-3">
-                    <div class="h-10 px-1 bg-white rounded-lg flex items-center justify-center shadow-md flex-shrink-0 border-2 border-[#f59e0b] overflow-hidden">
+                    <div class="h-11 px-1.5 bg-[#EFE8DD] rounded-xl flex items-center justify-center shadow-md flex-shrink-0 border-2 border-[#FF5722] overflow-hidden">
                         <img src="logo MWD.png" alt="Logo MWD" class="h-full w-auto object-contain" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/e/ec/Logo_Wahdah_Islamiyah.png'">
                     </div>
                     <div>
-                        <h1 class="text-xs font-black tracking-wider text-[#f59e0b] uppercase leading-snug">Unit UCR</h1>
-                        <p class="text-[11px] text-white font-bold flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#ff6b35] inline-block animate-pulse"></span> MWD PALU</p>
+                        <div class="flex items-center gap-1.5">
+                            <h1 class="text-xs font-black tracking-wider text-[#FF5722] uppercase leading-snug">Unit UCR</h1>
+                            <span class="text-[9px] font-extrabold bg-[#76ABAE]/20 text-[#76ABAE] border border-[#76ABAE]/40 px-1.5 py-0.5 rounded">LIVE</span>
+                        </div>
+                        <p class="text-[11px] text-[#EFE8DD] font-bold flex items-center gap-1.5 mt-0.5">
+                            <span class="w-2 h-2 rounded-full bg-[#FF5722] inline-block animate-ping"></span>
+                            MWD PALU
+                        </p>
                     </div>
                 </div>
-                <button onclick="toggleSidebar()" class="md:hidden text-white text-lg px-2"><i class="fa-solid fa-xmark"></i></button>
+                <button onclick="toggleSidebar()" class="md:hidden text-[#EFE8DD] hover:text-[#FF5722] text-lg px-2 transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
             </div>
-            <nav class="flex-1 px-3 py-4 space-y-1.5 overflow-y-auto">
-                <button onclick="showMatrixDashboard(); toggleSidebar();" class="w-full text-left px-4 py-3 rounded-xl transition flex items-center gap-3 bg-[#0a7c6e] hover:bg-[#086358] text-white font-semibold mb-2 border border-[#f59e0b]/40 shadow-sm">
-                    <i class="fa-solid fa-chart-pie text-[#f59e0b]"></i> Matrix Transparansi
+
+            <!-- Navigasi Utama -->
+            <nav class="flex-1 px-3 py-4 space-y-2 overflow-y-auto">
+                <button id="navMatrixBtn" onclick="showMatrixDashboard(); toggleSidebar();" class="w-full text-left px-4 py-3 rounded-xl transition flex items-center justify-between bg-[#76ABAE] hover:bg-[#649b9e] text-[#303841] font-extrabold shadow-md border border-[#EFE8DD]/40">
+                    <span class="flex items-center gap-3">
+                        <i class="fa-solid fa-chart-pie text-[#303841] text-base"></i>
+                        <span>Matrix Transparansi</span>
+                    </span>
+                    <span class="text-[10px] bg-[#303841] text-[#EFE8DD] px-2 py-0.5 rounded-full font-black">26</span>
                 </button>
-                <button onclick="showTotalKaderView(); toggleSidebar();" class="w-full text-left px-4 py-3 rounded-xl transition flex items-center gap-3 bg-[#075249] hover:bg-[#0a7c6e] text-white font-semibold mb-2 border border-[#f59e0b]/30 shadow-sm">
-                    <i class="fa-solid fa-users-rectangle text-[#f59e0b]"></i> Total Kader & Agregat
+
+                <button id="navTotalBtn" onclick="showTotalKaderView(); toggleSidebar();" class="w-full text-left px-4 py-3 rounded-xl transition flex items-center justify-between bg-[#38424d] hover:bg-[#76ABAE] hover:text-[#303841] text-[#EFE8DD] font-bold border border-[#76ABAE]/35 shadow-sm group">
+                    <span class="flex items-center gap-3">
+                        <i class="fa-solid fa-users-rectangle text-[#FF5722] group-hover:text-[#303841] text-base transition"></i>
+                        <span>Total Kader & Agregat</span>
+                    </span>
+                    <i class="fa-solid fa-arrow-trend-up text-xs text-[#76ABAE] group-hover:text-[#303841]"></i>
                 </button>
-                <button onclick="showGuideModal(); toggleSidebar();" class="w-full text-left px-4 py-3 rounded-xl transition flex items-center gap-3 bg-[#f59e0b] hover:bg-[#d98b04] text-[#086358] font-bold mb-4 shadow-sm">
-                    <i class="fa-solid fa-book-open"></i> Petunjuk Pengisian Data
+
+                <button onclick="showGuideModal(); toggleSidebar();" class="w-full text-left px-4 py-3 rounded-xl transition flex items-center gap-3 bg-gradient-to-r from-[#FF5722] to-[#e64a19] hover:from-[#ff6636] hover:to-[#FF5722] text-white font-extrabold mb-3 shadow-lg shadow-[#FF5722]/25">
+                    <i class="fa-solid fa-book-open text-base"></i>
+                    <span>Petunjuk Pengisian Data</span>
                 </button>
-                <p class="text-[10px] font-bold text-[#f59e0b] uppercase tracking-wider px-3 mb-2">Pilih Wilayah MWC (Admin):</p>
-                <button onclick="selectMWCWithAuth('MWC Tawaeli'); toggleSidebar();" class="w-full text-left px-4 py-2.5 rounded-xl transition flex items-center justify-between text-sm font-medium text-gray-200 hover:bg-[#0a7c6e]">
-                    <span class="flex items-center gap-2.5"><i class="fa-solid fa-location-dot text-[#f59e0b] text-xs"></i> Tawaeli</span>
-                    <i class="fa-solid fa-chevron-right text-[10px] text-[#f59e0b]"></i>
-                </button>
-                <button onclick="selectMWCWithAuth('MWC Mantikulore'); toggleSidebar();" class="w-full text-left px-4 py-2.5 rounded-xl transition flex items-center justify-between text-sm font-medium text-gray-200 hover:bg-[#0a7c6e]">
-                    <span class="flex items-center gap-2.5"><i class="fa-solid fa-location-dot text-[#f59e0b] text-xs"></i> Mantikulore</span>
-                    <i class="fa-solid fa-chevron-right text-[10px] text-[#f59e0b]"></i>
-                </button>
-                <button onclick="selectMWCWithAuth('MWC Palu Selatan'); toggleSidebar();" class="w-full text-left px-4 py-2.5 rounded-xl transition flex items-center justify-between text-sm font-medium text-gray-200 hover:bg-[#0a7c6e]">
-                    <span class="flex items-center gap-2.5"><i class="fa-solid fa-location-dot text-[#f59e0b] text-xs"></i> Palu Selatan</span>
-                    <i class="fa-solid fa-chevron-right text-[10px] text-[#f59e0b]"></i>
-                </button>
-                <button onclick="selectMWCWithAuth('MWC Tatanga'); toggleSidebar();" class="w-full text-left px-4 py-2.5 rounded-xl transition flex items-center justify-between text-sm font-medium text-gray-200 hover:bg-[#0a7c6e]">
-                    <span class="flex items-center gap-2.5"><i class="fa-solid fa-location-dot text-[#f59e0b] text-xs"></i> Tatanga</span>
-                    <i class="fa-solid fa-chevron-right text-[10px] text-[#f59e0b]"></i>
-                </button>
-                <button onclick="selectMWCWithAuth('MWC Ulujadi'); toggleSidebar();" class="w-full text-left px-4 py-2.5 rounded-xl transition flex items-center justify-between text-sm font-medium text-gray-200 hover:bg-[#0a7c6e]">
-                    <span class="flex items-center gap-2.5"><i class="fa-solid fa-location-dot text-[#f59e0b] text-xs"></i> Ulujadi</span>
-                    <i class="fa-solid fa-chevron-right text-[10px] text-[#f59e0b]"></i>
-                </button>
+
+                <!-- Daftar Wilayah MWC -->
+                <div class="pt-2 border-t border-[#76ABAE]/25">
+                    <div class="flex items-center justify-between px-3 mb-2">
+                        <p class="text-[10px] font-extrabold text-[#76ABAE] uppercase tracking-wider">Pilih Wilayah MWC (Admin)</p>
+                        <span class="text-[9px] text-[#EFE8DD]/70 font-semibold">5 Wilayah</span>
+                    </div>
+
+                    <div class="space-y-1">
+                        <button data-mwc-nav="MWC Tawaeli" onclick="selectMWCWithAuth('MWC Tawaeli'); toggleSidebar();" class="w-full text-left px-3.5 py-2.5 rounded-xl transition flex items-center justify-between text-sm font-semibold text-[#EFE8DD] hover:bg-[#38424d] hover:translate-x-0.5 border border-transparent hover:border-[#76ABAE]/40 group">
+                            <span class="flex items-center gap-2.5">
+                                <span id="mwcDot-MWC Tawaeli" class="w-2.5 h-2.5 rounded-full bg-[#FF5722] ring-2 ring-[#FF5722]/30"></span>
+                                <i class="fa-solid fa-location-dot text-[#76ABAE] group-hover:text-[#FF5722] text-xs transition"></i>
+                                <span>Tawaeli</span>
+                            </span>
+                            <i class="fa-solid fa-chevron-right text-[10px] text-[#76ABAE] group-hover:text-[#FF5722]"></i>
+                        </button>
+
+                        <button data-mwc-nav="MWC Mantikulore" onclick="selectMWCWithAuth('MWC Mantikulore'); toggleSidebar();" class="w-full text-left px-3.5 py-2.5 rounded-xl transition flex items-center justify-between text-sm font-semibold text-[#EFE8DD] hover:bg-[#38424d] hover:translate-x-0.5 border border-transparent hover:border-[#76ABAE]/40 group">
+                            <span class="flex items-center gap-2.5">
+                                <span id="mwcDot-MWC Mantikulore" class="w-2.5 h-2.5 rounded-full bg-[#FF5722] ring-2 ring-[#FF5722]/30"></span>
+                                <i class="fa-solid fa-location-dot text-[#76ABAE] group-hover:text-[#FF5722] text-xs transition"></i>
+                                <span>Mantikulore</span>
+                            </span>
+                            <i class="fa-solid fa-chevron-right text-[10px] text-[#76ABAE] group-hover:text-[#FF5722]"></i>
+                        </button>
+
+                        <button data-mwc-nav="MWC Palu Selatan" onclick="selectMWCWithAuth('MWC Palu Selatan'); toggleSidebar();" class="w-full text-left px-3.5 py-2.5 rounded-xl transition flex items-center justify-between text-sm font-semibold text-[#EFE8DD] hover:bg-[#38424d] hover:translate-x-0.5 border border-transparent hover:border-[#76ABAE]/40 group">
+                            <span class="flex items-center gap-2.5">
+                                <span id="mwcDot-MWC Palu Selatan" class="w-2.5 h-2.5 rounded-full bg-[#FF5722] ring-2 ring-[#FF5722]/30"></span>
+                                <i class="fa-solid fa-location-dot text-[#76ABAE] group-hover:text-[#FF5722] text-xs transition"></i>
+                                <span>Palu Selatan</span>
+                            </span>
+                            <i class="fa-solid fa-chevron-right text-[10px] text-[#76ABAE] group-hover:text-[#FF5722]"></i>
+                        </button>
+
+                        <button data-mwc-nav="MWC Tatanga" onclick="selectMWCWithAuth('MWC Tatanga'); toggleSidebar();" class="w-full text-left px-3.5 py-2.5 rounded-xl transition flex items-center justify-between text-sm font-semibold text-[#EFE8DD] hover:bg-[#38424d] hover:translate-x-0.5 border border-transparent hover:border-[#76ABAE]/40 group">
+                            <span class="flex items-center gap-2.5">
+                                <span id="mwcDot-MWC Tatanga" class="w-2.5 h-2.5 rounded-full bg-[#FF5722] ring-2 ring-[#FF5722]/30"></span>
+                                <i class="fa-solid fa-location-dot text-[#76ABAE] group-hover:text-[#FF5722] text-xs transition"></i>
+                                <span>Tatanga</span>
+                            </span>
+                            <i class="fa-solid fa-chevron-right text-[10px] text-[#76ABAE] group-hover:text-[#FF5722]"></i>
+                        </button>
+
+                        <button data-mwc-nav="MWC Ulujadi" onclick="selectMWCWithAuth('MWC Ulujadi'); toggleSidebar();" class="w-full text-left px-3.5 py-2.5 rounded-xl transition flex items-center justify-between text-sm font-semibold text-[#EFE8DD] hover:bg-[#38424d] hover:translate-x-0.5 border border-transparent hover:border-[#76ABAE]/40 group">
+                            <span class="flex items-center gap-2.5">
+                                <span id="mwcDot-MWC Ulujadi" class="w-2.5 h-2.5 rounded-full bg-[#FF5722] ring-2 ring-[#FF5722]/30"></span>
+                                <i class="fa-solid fa-location-dot text-[#76ABAE] group-hover:text-[#FF5722] text-xs transition"></i>
+                                <span>Ulujadi</span>
+                            </span>
+                            <i class="fa-solid fa-chevron-right text-[10px] text-[#76ABAE] group-hover:text-[#FF5722]"></i>
+                        </button>
+                    </div>
+                </div>
             </nav>
+
+            <!-- Footer Kecil Sidebar -->
+            <div class="p-3 bg-[#232930] border-t border-[#76ABAE]/30 text-[10px] text-[#EFE8DD]/75 flex items-center justify-between">
+                <span><i class="fa-solid fa-table text-[#76ABAE] mr-1"></i> Sheet1 Sinkron</span>
+                <span class="text-[#FF5722] font-bold">v2.4</span>
+            </div>
         </aside>
 
         <!-- KONTEN UTAMA -->
@@ -406,7 +468,7 @@
         </main>
     </div>
 
-    <!-- JAVASCRIPT UTAMA (PROPORSI KADER TA'RIF, TAKWIN, TANFIDZ PER MWC PADA SAVE PDF HALAMAN 2) -->
+    <!-- JAVASCRIPT UTAMA (SIDEBAR INDIKATOR + SAVE PDF MULTI-HALAMAN RAPI & RINCIAN AKUMULASI MWC) -->
     <script>
         const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyfsLoph0p05qDLAut029mrEMr_Ma4J9Ztwv2OfpWP6EeGHcoKpqYoIZiCOTWSmSh68hw/exec";
         const CACHE_KEY = "mwc_ucr_palu_data_v1";
@@ -469,11 +531,29 @@
                     localStorage.removeItem(CACHE_KEY);
                 }
             }
+            updateSidebarMWCIndicators(cachedSpreadsheetData);
             showMatrixDashboard();
         });
 
         function toggleSidebar() {
             document.getElementById('sidebar').classList.toggle('-translate-x-full');
+        }
+
+        function updateSidebarMWCIndicators(data = cachedSpreadsheetData) {
+            const { latestPerMWC } = extractKaderMarhalahMetrics(data);
+            MWC_LIST.forEach(mwc => {
+                const dot = document.getElementById(`mwcDot-${mwc}`);
+                if (!dot) return;
+                const row = latestPerMWC[mwc];
+                const hasData = row && Object.keys(row).some(k =>
+                    !["rowIndex", "Timestamp", "Nama MWC"].includes(k) && String(row[k] ?? "").trim() !== ""
+                );
+                if (hasData) {
+                    dot.className = "w-2.5 h-2.5 rounded-full bg-[#76ABAE] ring-2 ring-[#76ABAE]/35";
+                } else {
+                    dot.className = "w-2.5 h-2.5 rounded-full bg-[#FF5722] ring-2 ring-[#FF5722]/35";
+                }
+            });
         }
 
         function resolveQuestionMeta(columnKey) {
@@ -482,6 +562,23 @@
                 const lNorm = item.label.trim().toLowerCase().replace(/[’']/g, "'");
                 return lNorm === kNorm || kNorm.includes(lNorm) || lNorm.includes(kNorm);
             }) || { field: "", type: "text", label: columnKey };
+        }
+
+        function getRowItemValue(rowData, itemMeta, fallback = "-") {
+            if (!rowData) return fallback;
+            if (rowData[itemMeta.label] !== undefined && rowData[itemMeta.label] !== "") {
+                return rowData[itemMeta.label];
+            }
+            const targetNorm = itemMeta.label.trim().toLowerCase().replace(/[’']/g, "'");
+            const matchedKey = Object.keys(rowData).find(k => {
+                if (["Timestamp", "Nama MWC", "rowIndex"].includes(k)) return false;
+                const kNorm = k.trim().toLowerCase().replace(/[’']/g, "'");
+                return kNorm === targetNorm || kNorm.includes(targetNorm) || targetNorm.includes(kNorm);
+            });
+            if (matchedKey && rowData[matchedKey] !== undefined && rowData[matchedKey] !== "") {
+                return rowData[matchedKey];
+            }
+            return fallback;
         }
 
         function formatPct(part, total) {
@@ -542,7 +639,6 @@
                     }
                 }
                 metrics.totalPengurus = metrics.pengurusAktif + metrics.pengurusKurangAktif;
-                // Total Kader Marhalah = Ta'rif + Takwin + Tanfidz (Tanpa Daiyah)
                 metrics.totalMarhalah = metrics.tarif + metrics.takwin + metrics.tanfidz;
                 perMWC[mwcName] = metrics;
 
@@ -557,6 +653,82 @@
             });
 
             return { perMWC, totals, latestPerMWC };
+        }
+
+        // HELPER RINCIAN AKUMULASI MASING-MASING MWC & SELURUH 26 ITEM
+        function computeDetailedMWCAccumulations(data) {
+            const { perMWC, totals, latestPerMWC } = extractKaderMarhalahMetrics(data);
+
+            const perMWCDetail = {};
+            MWC_LIST.forEach((mwcName, mIdx) => {
+                const row = latestPerMWC[mwcName] || {};
+                let numericTotalAll26 = 0;
+                let filledCount = 0;
+                const itemValues = {};
+
+                QUESTION_FIELD_MAP.forEach((item, idx) => {
+                    const num = idx + 1;
+                    const rawVal = getRowItemValue(row, item, "");
+                    const strVal = String(rawVal ?? "").trim();
+                    itemValues[num] = strVal !== "" ? strVal : "-";
+
+                    if (strVal !== "" && strVal !== "-") {
+                        filledCount++;
+                    }
+                    if (item.type === "number") {
+                        const numVal = Number(strVal);
+                        if (strVal !== "" && !isNaN(numVal)) {
+                            numericTotalAll26 += numVal;
+                        }
+                    }
+                });
+
+                perMWCDetail[mwcName] = {
+                    ...(perMWC[mwcName] || { totalPengurus: 0, pengurusAktif: 0, tarif: 0, takwin: 0, tanfidz: 0, daiyah: 0, totalMarhalah: 0 }),
+                    numericTotalAll26,
+                    filledCount,
+                    totalItems: QUESTION_FIELD_MAP.length,
+                    itemValues,
+                    mIdx
+                };
+            });
+
+            const perIndicatorAccumulation = QUESTION_FIELD_MAP.map((item, idx) => {
+                const num = idx + 1;
+                let sumNumber = 0;
+                const textCounts = {};
+                const byMWC = {};
+
+                MWC_LIST.forEach(mwcName => {
+                    const val = perMWCDetail[mwcName].itemValues[num];
+                    byMWC[mwcName] = val;
+
+                    if (item.type === "number") {
+                        const n = Number(val);
+                        if (val !== "-" && !isNaN(n)) sumNumber += n;
+                    } else {
+                        const low = String(val).toLowerCase().trim();
+                        if (val !== "-" && low !== "" && low !== "tidak" && low !== "tidak ada" && low !== "belum ada" && low !== "0") {
+                            textCounts[val] = (textCounts[val] || 0) + 1;
+                        }
+                    }
+                });
+
+                const summaryText = (item.type === "number")
+                    ? `${sumNumber.toLocaleString('id-ID')} (Akumulasi)`
+                    : (Object.entries(textCounts).map(([k, cnt]) => `${k} (${cnt} MWC)`).join(', ') || "Belum ada data aktif");
+
+                return {
+                    num,
+                    label: `${num}. ${item.label}`,
+                    type: item.type,
+                    sumNumber,
+                    summaryText,
+                    byMWC
+                };
+            });
+
+            return { perMWC, perMWCDetail, perIndicatorAccumulation, totals, latestPerMWC };
         }
 
         // FITUR EDIT LANGSUNG PADA KOLOM PERTANYAAN (INLINE QUICK EDIT UNTUK ADMIN)
@@ -643,6 +815,7 @@
                 lastFetchTime = 0;
 
                 const currentFilter = document.getElementById('mwcFilterDropdown').value;
+                updateSidebarMWCIndicators(cachedSpreadsheetData);
                 renderMatrixCards(cachedSpreadsheetData);
                 if (currentFilter !== "ALL") {
                     onMWCFilterChange(currentFilter);
@@ -1040,8 +1213,8 @@
             return imgUrl;
         }
 
-        // HELPER BLOK PROPORSI KADER (TA'RIF, TAKWIN, TANFIDZ) PER MWC UNTUK HALAMAN 2 PDF
-        function buildMWCProportionPage2HTML(perMWC, totals, highlightMWC = "", pageTitle = "HALAMAN 2 - PROPORSI KADER (TA'RIF, TAKWIN, TANFIDZ) PER MWC") {
+        // HELPER BLOK PROPORSI KADER (TA'RIF, TAKWIN, TANFIDZ) PER MWC (HURUF JELAS & RAPI DI PRINT / HP)
+        function buildMWCProportionPage2HTML(perMWC, totals, highlightMWC = "", pageTitle = "PROPORSI KADER (TA'RIF, TAKWIN, TANFIDZ) PER MWC") {
             const propChartImg = generateProportionChartForPDF();
 
             const rowsHtml = MWC_LIST.map(mwc => {
@@ -1054,25 +1227,25 @@
                 const isSelected = highlightMWC && mwc === highlightMWC;
 
                 return `
-                    <tr style="${isSelected ? 'background: #ecfdf5;' : ''}">
-                        <td style="padding: 8px 9px; border: 1px solid #cbd5e1; font-weight: bold; color: #086358;">
-                            ${mwc} ${isSelected ? '<span style="background:#0a7c6e;color:#fff;font-size:7.5px;padding:2px 6px;border-radius:4px;margin-left:4px;">TERPILIH</span>' : ''}
+                    <tr style="break-inside: avoid; page-break-inside: avoid; ${isSelected ? 'background: #ecfdf5;' : ''}">
+                        <td style="padding: 8px 10px; border: 1px solid #cbd5e1; font-weight: 800; color: #086358; font-size: 9.5px;">
+                            ${mwc} ${isSelected ? '<span style="background:#0a7c6e;color:#fff;font-size:8px;padding:2px 6px;border-radius:4px;margin-left:4px;">TERPILIH</span>' : ''}
                         </td>
-                        <td style="padding: 8px 9px; border: 1px solid #cbd5e1; text-align: right; font-weight: bold; color: #4338ca;">
-                            ${m.tarif} <span style="color:#64748b;font-weight:normal;">(${pctTarif})</span>
+                        <td style="padding: 8px 10px; border: 1px solid #cbd5e1; text-align: right; font-weight: 700; color: #4338ca; font-size: 9.5px;">
+                            ${m.tarif} <span style="color:#64748b;font-weight:600;">(${pctTarif})</span>
                         </td>
-                        <td style="padding: 8px 9px; border: 1px solid #cbd5e1; text-align: right; font-weight: bold; color: #0f766e;">
-                            ${m.takwin} <span style="color:#64748b;font-weight:normal;">(${pctTakwin})</span>
+                        <td style="padding: 8px 10px; border: 1px solid #cbd5e1; text-align: right; font-weight: 700; color: #0f766e; font-size: 9.5px;">
+                            ${m.takwin} <span style="color:#64748b;font-weight:600;">(${pctTakwin})</span>
                         </td>
-                        <td style="padding: 8px 9px; border: 1px solid #cbd5e1; text-align: right; font-weight: bold; color: #c2410c;">
-                            ${m.tanfidz} <span style="color:#64748b;font-weight:normal;">(${pctTanfidz})</span>
+                        <td style="padding: 8px 10px; border: 1px solid #cbd5e1; text-align: right; font-weight: 700; color: #c2410c; font-size: 9.5px;">
+                            ${m.tanfidz} <span style="color:#64748b;font-weight:600;">(${pctTanfidz})</span>
                         </td>
-                        <td style="padding: 8px 9px; border: 1px solid #cbd5e1;">
-                            <div style="display: flex; align-items: center; justify-content: space-between; gap: 6px;">
-                                <div style="flex: 1; height: 9px; background: #e2e8f0; border-radius: 99px; overflow: hidden;">
+                        <td style="padding: 8px 10px; border: 1px solid #cbd5e1; font-size: 9.5px;">
+                            <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+                                <div style="flex: 1; height: 10px; background: #e2e8f0; border-radius: 99px; overflow: hidden;">
                                     <div style="width: ${barWidth.toFixed(1)}%; height: 100%; background: ${isSelected ? '#f59e0b' : '#0a7c6e'};"></div>
                                 </div>
-                                <span style="font-weight: 900; color: #064e3b; min-width: 84px; text-align: right;">${m.totalMarhalah} (${pctMarhalah})</span>
+                                <span style="font-weight: 900; color: #064e3b; min-width: 92px; text-align: right;">${m.totalMarhalah} (${pctMarhalah})</span>
                             </div>
                         </td>
                     </tr>
@@ -1081,47 +1254,146 @@
 
             return `
                 <div class="pdf-page-break" style="padding-top: 4px;">
-                    <div style="text-align: center; margin-bottom: 12px; border-bottom: 2px solid #0a7c6e; padding-bottom: 7px;">
-                        <h2 style="color: #0a7c6e; font-size: 13px; font-weight: 900; margin: 0 0 3px 0; text-transform: uppercase;">${pageTitle}</h2>
-                        <p style="font-size: 9px; color: #475569; font-weight: bold; margin: 0;">Unit UCR - Muslimah Wahdah Islamiyah Daerah (MWD) Kota Palu</p>
+                    <div style="text-align: center; margin-bottom: 12px; border-bottom: 2.5px solid #0a7c6e; padding-bottom: 8px;">
+                        <h2 style="color: #0a7c6e; font-size: 14px; font-weight: 900; margin: 0 0 4px 0; text-transform: uppercase; letter-spacing: 0.4px;">${pageTitle}</h2>
+                        <p style="font-size: 9.5px; color: #475569; font-weight: 700; margin: 0;">Unit UCR - Muslimah Wahdah Islamiyah Daerah (MWD) Kota Palu</p>
                     </div>
 
-                    <div style="border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px; background: #f8fafc;">
-                        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #cbd5e1; padding-bottom: 7px; margin-bottom: 10px;">
+                    <div style="border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px; background: #f8fafc;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #cbd5e1; padding-bottom: 8px; margin-bottom: 12px;">
                             <h3 style="font-size: 11px; font-weight: 900; color: #086358; text-transform: uppercase; margin: 0;">
                                 PROPORSI KADER (TA'RIF, TAKWIN, TANFIDZ) PER MWC
                             </h3>
-                            <span style="font-size: 8.5px; font-weight: bold; color: #0a7c6e; background: #d1fae5; padding: 3px 9px; border-radius: 99px;">
+                            <span style="font-size: 9px; font-weight: 800; color: #0a7c6e; background: #d1fae5; padding: 4px 10px; border-radius: 99px;">
                                 Total Kader Marhalah: ${totals.totalMarhalah} Kader
                             </span>
                         </div>
 
-                        <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px; margin-bottom: 12px; text-align: center;">
-                            <img src="${propChartImg}" style="width: 100%; max-width: 460px; height: 225px; object-fit: contain; display: inline-block;" />
+                        <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px; margin-bottom: 12px; text-align: center; break-inside: avoid;">
+                            <img src="${propChartImg}" style="width: 100%; max-width: 480px; height: 230px; object-fit: contain; display: inline-block;" />
                         </div>
 
-                        <table style="width: 100%; border-collapse: collapse; font-size: 9px; background: #ffffff;">
+                        <table style="width: 100%; border-collapse: collapse; background: #ffffff; line-height: 1.35;">
                             <thead>
                                 <tr style="background: #086358; color: #ffffff;">
-                                    <th style="padding: 7px 8px; border: 1px solid #064f45; text-align: left;">Wilayah MWC</th>
-                                    <th style="padding: 7px 8px; border: 1px solid #064f45; text-align: right;">Kader Ta'rif</th>
-                                    <th style="padding: 7px 8px; border: 1px solid #064f45; text-align: right;">Kader Takwin</th>
-                                    <th style="padding: 7px 8px; border: 1px solid #064f45; text-align: right;">Kader Tanfidz</th>
-                                    <th style="padding: 7px 8px; border: 1px solid #064f45; text-align: left;">Proporsi Kader per MWC</th>
+                                    <th style="padding: 8px 10px; border: 1px solid #064f45; text-align: left; font-size: 9.5px;">Wilayah MWC</th>
+                                    <th style="padding: 8px 10px; border: 1px solid #064f45; text-align: right; font-size: 9.5px;">Kader Ta'rif</th>
+                                    <th style="padding: 8px 10px; border: 1px solid #064f45; text-align: right; font-size: 9.5px;">Kader Takwin</th>
+                                    <th style="padding: 8px 10px; border: 1px solid #064f45; text-align: right; font-size: 9.5px;">Kader Tanfidz</th>
+                                    <th style="padding: 8px 10px; border: 1px solid #064f45; text-align: left; font-size: 9.5px;">Proporsi Kader per MWC</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 ${rowsHtml}
-                                <tr style="background: #fef3c7; font-weight: 900;">
-                                    <td style="padding: 7px 8px; border: 1px solid #cbd5e1; color: #78350f;">TOTAL MWD PALU</td>
-                                    <td style="padding: 7px 8px; border: 1px solid #cbd5e1; text-align: right; color: #312e81;">${totals.tarif} (100%)</td>
-                                    <td style="padding: 7px 8px; border: 1px solid #cbd5e1; text-align: right; color: #134e4a;">${totals.takwin} (100%)</td>
-                                    <td style="padding: 7px 8px; border: 1px solid #cbd5e1; text-align: right; color: #7c2d12;">${totals.tanfidz} (100%)</td>
-                                    <td style="padding: 7px 8px; border: 1px solid #cbd5e1; text-align: right; color: #78350f;">${totals.totalMarhalah} (100%)</td>
+                                <tr style="background: #fef3c7; font-weight: 900; break-inside: avoid;">
+                                    <td style="padding: 8px 10px; border: 1px solid #cbd5e1; color: #78350f; font-size: 9.5px;">TOTAL MWD PALU</td>
+                                    <td style="padding: 8px 10px; border: 1px solid #cbd5e1; text-align: right; color: #312e81; font-size: 9.5px;">${totals.tarif} (100%)</td>
+                                    <td style="padding: 8px 10px; border: 1px solid #cbd5e1; text-align: right; color: #134e4a; font-size: 9.5px;">${totals.takwin} (100%)</td>
+                                    <td style="padding: 8px 10px; border: 1px solid #cbd5e1; text-align: right; color: #7c2d12; font-size: 9.5px;">${totals.tanfidz} (100%)</td>
+                                    <td style="padding: 8px 10px; border: 1px solid #cbd5e1; text-align: right; color: #78350f; font-size: 9.5px;">${totals.totalMarhalah} (100%)</td>
                                 </tr>
                             </tbody>
                         </table>
                     </div>
+                </div>
+            `;
+        }
+
+        // HALAMAN RINCIAN AKUMULASI MASING-MASING MWC & 26 ITEM (TERTATA RAPI MULTI-HALAMAN)
+        function buildMWCAccumulationPagesHTML(detailObj, focusMWC = "") {
+            const { perMWCDetail, perIndicatorAccumulation, totals } = detailObj;
+
+            const mwcSummaryCards = MWC_LIST.map(mwcName => {
+                const d = perMWCDetail[mwcName];
+                const isFocus = focusMWC && focusMWC === mwcName;
+                return `
+                    <div style="border: ${isFocus ? '2px solid #0a7c6e' : '1px solid #cbd5e1'}; background: ${isFocus ? '#ecfdf5' : '#ffffff'}; border-radius: 8px; padding: 9px 11px; margin-bottom: 8px; break-inside: avoid; page-break-inside: avoid;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
+                            <span style="font-size: 10.5px; font-weight: 900; color: #086358;">
+                                ${mwcName} ${isFocus ? '<span style="background:#f59e0b;color:#086358;font-size:8px;padding:2px 6px;border-radius:4px;margin-left:5px;">WILAYAH ANDA</span>' : ''}
+                            </span>
+                            <span style="font-size: 9px; font-weight: 800; color: #0a7c6e; background: #d1fae5; padding: 2px 8px; border-radius: 99px;">
+                                Terisi: ${d.filledCount}/${d.totalItems} Item
+                            </span>
+                        </div>
+                        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; font-size: 9px;">
+                            <div style="background: #fffbeb; padding: 5px 7px; border-radius: 5px; border: 1px solid #fde68a;">
+                                <div style="color: #b45309; font-weight: 700;">Pengurus</div>
+                                <div style="font-weight: 900; color: #78350f; font-size: 10px;">${d.totalPengurus} <span style="font-size:8px;color:#475569;">(Aktif: ${d.pengurusAktif})</span></div>
+                            </div>
+                            <div style="background: #f8fafc; padding: 5px 7px; border-radius: 5px; border: 1px solid #e2e8f0;">
+                                <div style="color: #475569; font-weight: 700;">Kader Marhalah</div>
+                                <div style="font-weight: 900; color: #086358; font-size: 10px;">${d.totalMarhalah} <span style="font-size:8px;color:#0f766e;">(${formatPct(d.totalMarhalah, totals.totalMarhalah)})</span></div>
+                            </div>
+                            <div style="background: #f0fdf4; padding: 5px 7px; border-radius: 5px; border: 1px solid #bbf7d0;">
+                                <div style="color: #047857; font-weight: 700;">Daiyah</div>
+                                <div style="font-weight: 900; color: #064e3b; font-size: 10px;">${d.daiyah} Orang</div>
+                            </div>
+                            <div style="background: #eef2ff; padding: 5px 7px; border-radius: 5px; border: 1px solid #c7d2fe;">
+                                <div style="color: #4338ca; font-weight: 700;">Akumulasi Skor Angka</div>
+                                <div style="font-weight: 900; color: #312e81; font-size: 10px;">${d.numericTotalAll26.toLocaleString('id-ID')}</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            const indicatorRows = perIndicatorAccumulation.map(ind => {
+                const perMwcChips = MWC_LIST.map(mwcName => {
+                    const shortMwc = mwcName.replace("MWC ", "");
+                    const val = ind.byMWC[mwcName];
+                    const highlightStyle = (focusMWC === mwcName)
+                        ? "background: #0a7c6e; color: #ffffff; font-weight: 800;"
+                        : "background: #f8fafc; color: #1e293b; font-weight: 700;";
+                    return `<span style="display: inline-block; ${highlightStyle} padding: 2px 6px; border-radius: 4px; margin: 1.5px 3px 1.5px 0; font-size: 8.5px; border: 1px solid #cbd5e1;">${shortMwc}: <b>${val}</b></span>`;
+                }).join('');
+
+                return `
+                    <tr style="break-inside: avoid; page-break-inside: avoid;">
+                        <td style="padding: 7px 8px; border: 1px solid #cbd5e1; font-weight: 800; color: #1e293b; font-size: 9px; width: 28%; vertical-align: top;">
+                            ${ind.label}
+                        </td>
+                        <td style="padding: 7px 8px; border: 1px solid #cbd5e1; font-weight: 900; color: #b45309; font-size: 9px; width: 22%; vertical-align: top; background: #fffbeb;">
+                            ${ind.summaryText}
+                        </td>
+                        <td style="padding: 7px 8px; border: 1px solid #cbd5e1; font-size: 8.5px; width: 50%; vertical-align: top; line-height: 1.45;">
+                            ${perMwcChips}
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+
+            return `
+                <div class="pdf-page-break" style="padding-top: 4px;">
+                    <div style="text-align: center; margin-bottom: 10px; border-bottom: 2.5px solid #0a7c6e; padding-bottom: 7px;">
+                        <h2 style="color: #0a7c6e; font-size: 13.5px; font-weight: 900; margin: 0 0 3px 0; text-transform: uppercase;">RINCIAN AKUMULASI MASING-MASING MWC (26 INDIKATOR)</h2>
+                        <p style="font-size: 9px; color: #475569; font-weight: 700; margin: 0;">Rekapitulasi Akumulasi Per Wilayah & Per Butir Indikator - MWD Kota Palu</p>
+                    </div>
+
+                    <h3 style="font-size: 10.5px; font-weight: 900; color: #086358; text-transform: uppercase; margin: 0 0 7px 0;">A. Ringkasan Akumulasi Per Wilayah MWC</h3>
+                    <div style="margin-bottom: 12px;">
+                        ${mwcSummaryCards}
+                    </div>
+                </div>
+
+                <div class="pdf-page-break" style="padding-top: 4px;">
+                    <div style="text-align: center; margin-bottom: 10px; border-bottom: 2.5px solid #0a7c6e; padding-bottom: 7px;">
+                        <h2 style="color: #0a7c6e; font-size: 13.5px; font-weight: 900; margin: 0 0 3px 0; text-transform: uppercase;">AKUMULASI DETAIL 26 ITEM & PEROLEHAN PER MWC</h2>
+                        <p style="font-size: 9px; color: #475569; font-weight: 700; margin: 0;">Total Akumulasi & Rincian Tiap MWC (Tawaeli, Mantikulore, Palu Selatan, Tatanga, Ulujadi)</p>
+                    </div>
+
+                    <table style="width: 100%; border-collapse: collapse; background: #ffffff; line-height: 1.35;">
+                        <thead>
+                            <tr style="background: #0a7c6e; color: #ffffff;">
+                                <th style="padding: 7px 8px; border: 1px solid #086358; text-align: left; font-size: 9px;">Indikator Levelisasi (1 - 26)</th>
+                                <th style="padding: 7px 8px; border: 1px solid #086358; text-align: left; font-size: 9px;">Akumulasi Total</th>
+                                <th style="padding: 7px 8px; border: 1px solid #086358; text-align: left; font-size: 9px;">Rincian Masing-Masing MWC</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${indicatorRows}
+                        </tbody>
+                    </table>
                 </div>
             `;
         }
@@ -1264,6 +1536,7 @@
                 lastFetchTime = Date.now();
                 localStorage.setItem(CACHE_KEY, JSON.stringify(freshData));
                 localStorage.setItem(CACHE_TIME_KEY, String(lastFetchTime));
+                updateSidebarMWCIndicators(freshData);
                 return freshData;
             } finally {
                 if (syncEl) syncEl.classList.replace('inline-flex', 'hidden');
@@ -1276,6 +1549,7 @@
             const currentFilter = document.getElementById('mwcFilterDropdown').value;
 
             if (cachedSpreadsheetData.length > 0) {
+                updateSidebarMWCIndicators(cachedSpreadsheetData);
                 renderMatrixCards(cachedSpreadsheetData);
                 renderKaderMarhalahCharts(cachedSpreadsheetData, currentFilter);
                 if (!forceRefresh && (now - lastFetchTime < CACHE_TTL)) {
@@ -1482,7 +1756,7 @@
             grid.innerHTML = cardsHtml.join('');
         }
 
-        // EKSPOR PDF PER MWC (HALAMAN 1: RINGKASAN & 26 ITEM MWC; HALAMAN 2: PROPORSI KADER TA'RIF, TAKWIN, TANFIDZ PER MWC)
+        // EKSPOR PDF PER MWC (MULTI-HALAMAN RAPI, HURUF JELAS DI PRINT & HP + RINCIAN AKUMULASI MWC)
         function downloadMWCPDF(mwcName) {
             const cards = document.querySelectorAll('.mwc-vertical-card');
             let targetCard = null;
@@ -1493,47 +1767,50 @@
 
             targetCard.querySelectorAll('button').forEach(btn => btn.remove());
 
-            const { perMWC, totals } = extractKaderMarhalahMetrics(cachedSpreadsheetData);
+            const detailObj = computeDetailedMWCAccumulations(cachedSpreadsheetData);
+            const { perMWC, totals } = detailObj;
             const mStats = perMWC[mwcName] || { totalPengurus: 0, tarif: 0, takwin: 0, tanfidz: 0, daiyah: 0, totalMarhalah: 0 };
             const chartImgUrl = generateChartImageForPDF("SINGLE", mwcName);
-            const page2ProportionHtml = buildMWCProportionPage2HTML(perMWC, totals, mwcName);
+            const page2ProportionHtml = buildMWCProportionPage2HTML(perMWC, totals, mwcName, `PROPORSI KADER MARHALAH - ${mwcName.toUpperCase()}`);
+            const pages3And4AccumulationHtml = buildMWCAccumulationPagesHTML(detailObj, mwcName);
 
             const container = document.createElement('div');
-            container.style.padding = '8px 10px 8px 10px';
+            container.style.padding = '12px 14px';
             container.style.background = '#ffffff';
             container.style.fontFamily = 'Helvetica, Arial, sans-serif';
-            container.style.color = '#111';
+            container.style.color = '#111827';
+            container.style.lineHeight = '1.4';
 
             const page1Wrapper = document.createElement('div');
             page1Wrapper.innerHTML = `
-                <div style="text-align: center; margin-bottom: 6px; border-bottom: 2px solid #0a7c6e; padding-bottom: 4px;">
-                    <h2 style="color: #0a7c6e; font-size: 11.5px; font-weight: 900; margin: 0 0 2px 0; text-transform: uppercase;">LAPORAN LEVELISASI & GRAFIK MARHALAH - ${mwcName.toUpperCase()}</h2>
-                    <p style="font-size: 8px; color: #445; font-weight: bold; margin: 0;">Unit UCR - Muslimah Wahdah Islamiyah Kota Palu</p>
+                <div style="text-align: center; margin-bottom: 10px; border-bottom: 2.5px solid #0a7c6e; padding-bottom: 7px;">
+                    <h2 style="color: #0a7c6e; font-size: 14px; font-weight: 900; margin: 0 0 3px 0; text-transform: uppercase;">LAPORAN LEVELISASI & GRAFIK MARHALAH - ${mwcName.toUpperCase()}</h2>
+                    <p style="font-size: 9.5px; color: #475569; font-weight: 700; margin: 0;">Unit UCR - Muslimah Wahdah Islamiyah Kota Palu</p>
                 </div>
-                <div style="margin-bottom: 6px; border: 1px solid #cbd5e1; border-radius: 5px; padding: 5px; background: #f8fafc;">
-                    <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin-bottom: 5px; text-align: center;">
-                        <div style="background: #fffbeb; border: 1px solid #fde68a; border-radius: 4px; padding: 3px;">
-                            <div style="font-size: 6.5px; font-weight: bold; color: #b45309; text-transform: uppercase;">Total Pengurus</div>
-                            <div style="font-size: 10px; font-weight: 900; color: #78350f;">${mStats.totalPengurus}</div>
+                <div style="margin-bottom: 10px; border: 1px solid #cbd5e1; border-radius: 8px; padding: 9px; background: #f8fafc; break-inside: avoid;">
+                    <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 8px; text-align: center;">
+                        <div style="background: #fffbeb; border: 1px solid #fde68a; border-radius: 6px; padding: 6px 4px;">
+                            <div style="font-size: 8px; font-weight: 800; color: #b45309; text-transform: uppercase;">Total Pengurus</div>
+                            <div style="font-size: 12.5px; font-weight: 900; color: #78350f; margin-top: 2px;">${mStats.totalPengurus}</div>
                         </div>
-                        <div style="background: #eef2ff; border: 1px solid #c7d2fe; border-radius: 4px; padding: 3px;">
-                            <div style="font-size: 6.5px; font-weight: bold; color: #4338ca; text-transform: uppercase;">Kader Ta'rif</div>
-                            <div style="font-size: 10px; font-weight: 900; color: #312e81;">${mStats.tarif} <span style="font-size:7px;">(${formatPct(mStats.tarif, totals.tarif)})</span></div>
+                        <div style="background: #eef2ff; border: 1px solid #c7d2fe; border-radius: 6px; padding: 6px 4px;">
+                            <div style="font-size: 8px; font-weight: 800; color: #4338ca; text-transform: uppercase;">Kader Ta'rif</div>
+                            <div style="font-size: 12.5px; font-weight: 900; color: #312e81; margin-top: 2px;">${mStats.tarif} <span style="font-size:8.5px;">(${formatPct(mStats.tarif, totals.tarif)})</span></div>
                         </div>
-                        <div style="background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 4px; padding: 3px;">
-                            <div style="font-size: 6.5px; font-weight: bold; color: #0f766e; text-transform: uppercase;">Kader Takwin</div>
-                            <div style="font-size: 10px; font-weight: 900; color: #134e4a;">${mStats.takwin} <span style="font-size:7px;">(${formatPct(mStats.takwin, totals.takwin)})</span></div>
+                        <div style="background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 6px; padding: 6px 4px;">
+                            <div style="font-size: 8px; font-weight: 800; color: #0f766e; text-transform: uppercase;">Kader Takwin</div>
+                            <div style="font-size: 12.5px; font-weight: 900; color: #134e4a; margin-top: 2px;">${mStats.takwin} <span style="font-size:8.5px;">(${formatPct(mStats.takwin, totals.takwin)})</span></div>
                         </div>
-                        <div style="background: #fff7ed; border: 1px solid #fed7aa; border-radius: 4px; padding: 3px;">
-                            <div style="font-size: 6.5px; font-weight: bold; color: #c2410c; text-transform: uppercase;">Kader Tanfidz</div>
-                            <div style="font-size: 10px; font-weight: 900; color: #7c2d12;">${mStats.tanfidz} <span style="font-size:7px;">(${formatPct(mStats.tanfidz, totals.tanfidz)})</span></div>
+                        <div style="background: #fff7ed; border: 1px solid #fed7aa; border-radius: 6px; padding: 6px 4px;">
+                            <div style="font-size: 8px; font-weight: 800; color: #c2410c; text-transform: uppercase;">Kader Tanfidz</div>
+                            <div style="font-size: 12.5px; font-weight: 900; color: #7c2d12; margin-top: 2px;">${mStats.tanfidz} <span style="font-size:8.5px;">(${formatPct(mStats.tanfidz, totals.tanfidz)})</span></div>
                         </div>
-                        <div style="background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 4px; padding: 3px;">
-                            <div style="font-size: 6.5px; font-weight: bold; color: #047857; text-transform: uppercase;">Total Daiyah</div>
-                            <div style="font-size: 10px; font-weight: 900; color: #064e3b;">${mStats.daiyah}</div>
+                        <div style="background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 6px; padding: 6px 4px;">
+                            <div style="font-size: 8px; font-weight: 800; color: #047857; text-transform: uppercase;">Total Daiyah</div>
+                            <div style="font-size: 12.5px; font-weight: 900; color: #064e3b; margin-top: 2px;">${mStats.daiyah}</div>
                         </div>
                     </div>
-                    <img src="${chartImgUrl}" style="width: 100%; height: 112px; object-fit: contain; display: block; background: #ffffff; border-radius: 3px;" />
+                    <img src="${chartImgUrl}" style="width: 100%; height: 155px; object-fit: contain; display: block; background: #ffffff; border-radius: 6px; padding: 4px;" />
                 </div>
             `;
             page1Wrapper.appendChild(targetCard);
@@ -1542,149 +1819,162 @@
             if (gridContainer) {
                 gridContainer.style.display = 'grid';
                 gridContainer.style.gridTemplateColumns = 'repeat(2, minmax(0, 1fr))';
-                gridContainer.style.gap = '2px 6px';
+                gridContainer.style.gap = '6px 8px';
+                gridContainer.style.padding = '10px';
             }
             page1Wrapper.querySelectorAll('.mwc-vertical-card .bg-slate-50').forEach(box => {
-                box.style.padding = '2.5px 5px';
-                box.style.borderRadius = '3px';
+                box.style.padding = '6px 8px';
+                box.style.borderRadius = '6px';
                 box.style.border = '1px solid #cbd5e1';
+                box.style.breakInside = 'avoid';
             });
             page1Wrapper.querySelectorAll('.mwc-vertical-card .bg-slate-50 span').forEach(span => {
-                if (span.classList.contains('font-black')) span.style.fontSize = '8.5px';
-                else { span.style.fontSize = '7px'; span.style.lineHeight = '1.05'; }
+                if (span.classList.contains('font-black')) {
+                    span.style.fontSize = '10px';
+                    span.style.lineHeight = '1.3';
+                } else {
+                    span.style.fontSize = '8.8px';
+                    span.style.lineHeight = '1.3';
+                }
             });
 
             container.appendChild(page1Wrapper);
 
-            const page2Wrapper = document.createElement('div');
-            page2Wrapper.innerHTML = page2ProportionHtml;
-            container.appendChild(page2Wrapper);
+            const extraPagesWrapper = document.createElement('div');
+            extraPagesWrapper.innerHTML = page2ProportionHtml + pages3And4AccumulationHtml;
+            container.appendChild(extraPagesWrapper);
 
             const opt = {
-                margin: [3, 3, 3, 3],
+                margin: [7, 7, 7, 7],
                 filename: `Laporan_Levelisasi_Grafik_${mwcName.replace(/\s+/g, '_')}.pdf`,
                 image: { type: 'jpeg', quality: 0.98 },
-                html2canvas: { scale: 2.5, useCORS: true, logging: false },
-                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+                html2canvas: { scale: 2.2, useCORS: true, logging: false },
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+                pagebreak: { mode: ['css', 'legacy'] }
             };
 
-            Swal.fire({ title: 'Memproses PDF Halaman 1 & 2...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+            Swal.fire({ title: 'Menyusun PDF Rapi (Multi-Halaman)...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
             html2pdf().from(container).set(opt).save().then(() => {
                 Swal.close();
-                Swal.fire('Berhasil!', 'PDF berhasil diunduh dengan Proporsi Kader (Ta\'rif, Takwin, Tanfidz) per MWC di halaman 2.', 'success');
+                Swal.fire('Berhasil!', 'PDF berhasil diunduh dengan rincian akumulasi MWC.', 'success');
             }).catch(() => {
                 Swal.close();
                 Swal.fire('Gagal', 'Kendala saat merender PDF.', 'error');
             });
         }
 
-        // EKSPOR PDF REKAP GLOBAL (HALAMAN 1: GRAFIK & TABEL PERBANDINGAN; HALAMAN 2: PROPORSI KADER TA'RIF, TAKWIN, TANFIDZ PER MWC)
+        // EKSPOR PDF REKAP GLOBAL (MULTI-HALAMAN RAPI, HURUF JELAS DI PRINT & HP + RINCIAN AKUMULASI MWC)
         function downloadGlobalPDF() {
-            const { perMWC, totals } = extractKaderMarhalahMetrics(cachedSpreadsheetData);
+            const detailObj = computeDetailedMWCAccumulations(cachedSpreadsheetData);
+            const { perMWC, totals } = detailObj;
             const globalChartImg = generateChartImageForPDF("GLOBAL");
             const page2ProportionHtml = buildMWCProportionPage2HTML(perMWC, totals, "");
+            const pages3And4AccumulationHtml = buildMWCAccumulationPagesHTML(detailObj, "");
 
             let tableRowsHtml = MWC_LIST.map(mwc => {
                 const m = perMWC[mwc];
                 const pctMarhalah = formatPct(m.totalMarhalah, totals.totalMarhalah);
                 return `
-                    <tr>
-                        <td style="padding: 6px 8px; border: 1px solid #cbd5e1; font-weight: bold; color: #086358;">${mwc}</td>
-                        <td style="padding: 6px 8px; border: 1px solid #cbd5e1; text-align: center; font-weight: bold; color: #b45309;">${m.totalPengurus}</td>
-                        <td style="padding: 6px 8px; border: 1px solid #cbd5e1; text-align: center; font-weight: bold; color: #4338ca;">${m.tarif}</td>
-                        <td style="padding: 6px 8px; border: 1px solid #cbd5e1; text-align: center; font-weight: bold; color: #0f766e;">${m.takwin}</td>
-                        <td style="padding: 6px 8px; border: 1px solid #cbd5e1; text-align: center; font-weight: bold; color: #c2410c;">${m.tanfidz}</td>
-                        <td style="padding: 6px 8px; border: 1px solid #cbd5e1; text-align: center; font-weight: 900; background: #f8fafc;">${m.totalMarhalah}</td>
-                        <td style="padding: 6px 8px; border: 1px solid #cbd5e1; text-align: center; font-weight: 900; color: #086358; background: #ecfdf5;">${pctMarhalah}</td>
-                        <td style="padding: 6px 8px; border: 1px solid #cbd5e1; text-align: center; font-weight: bold; color: #047857;">${m.daiyah}</td>
+                    <tr style="break-inside: avoid; page-break-inside: avoid;">
+                        <td style="padding: 7px 9px; border: 1px solid #cbd5e1; font-weight: 800; color: #086358; font-size: 9.5px;">${mwc}</td>
+                        <td style="padding: 7px 9px; border: 1px solid #cbd5e1; text-align: center; font-weight: 800; color: #b45309; font-size: 9.5px;">${m.totalPengurus}</td>
+                        <td style="padding: 7px 9px; border: 1px solid #cbd5e1; text-align: center; font-weight: 700; color: #4338ca; font-size: 9.5px;">${m.tarif}</td>
+                        <td style="padding: 7px 9px; border: 1px solid #cbd5e1; text-align: center; font-weight: 700; color: #0f766e; font-size: 9.5px;">${m.takwin}</td>
+                        <td style="padding: 7px 9px; border: 1px solid #cbd5e1; text-align: center; font-weight: 700; color: #c2410c; font-size: 9.5px;">${m.tanfidz}</td>
+                        <td style="padding: 7px 9px; border: 1px solid #cbd5e1; text-align: center; font-weight: 900; background: #f8fafc; font-size: 9.5px;">${m.totalMarhalah}</td>
+                        <td style="padding: 7px 9px; border: 1px solid #cbd5e1; text-align: center; font-weight: 900; color: #086358; background: #ecfdf5; font-size: 9.5px;">${pctMarhalah}</td>
+                        <td style="padding: 7px 9px; border: 1px solid #cbd5e1; text-align: center; font-weight: 800; color: #047857; font-size: 9.5px;">${m.daiyah}</td>
                     </tr>
                 `;
             }).join('');
 
             const container = document.createElement('div');
-            container.style.padding = '12px';
+            container.style.padding = '12px 14px';
             container.style.background = '#ffffff';
             container.style.fontFamily = 'Helvetica, Arial, sans-serif';
             container.style.color = '#111827';
+            container.style.lineHeight = '1.4';
 
             container.innerHTML = `
                 <div>
-                    <div style="text-align: center; margin-bottom: 10px; border-bottom: 2px solid #0a7c6e; padding-bottom: 7px;">
-                        <h2 style="color: #0a7c6e; font-size: 13.5px; font-weight: 900; margin: 0 0 3px 0; text-transform: uppercase;">REKAPITULASI GRAFIK & DATA KADER MWC KOTA PALU</h2>
-                        <p style="font-size: 9px; color: #475569; font-weight: bold; margin: 0;">Unit UCR - Muslimah Wahdah Islamiyah Daerah (MWD) Kota Palu</p>
+                    <div style="text-align: center; margin-bottom: 12px; border-bottom: 2.5px solid #0a7c6e; padding-bottom: 8px;">
+                        <h2 style="color: #0a7c6e; font-size: 14.5px; font-weight: 900; margin: 0 0 3px 0; text-transform: uppercase;">REKAPITULASI GRAFIK & DATA KADER MWC KOTA PALU</h2>
+                        <p style="font-size: 9.5px; color: #475569; font-weight: 700; margin: 0;">Unit UCR - Muslimah Wahdah Islamiyah Daerah (MWD) Kota Palu</p>
                     </div>
 
-                    <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 10px; text-align: center;">
-                        <div style="background: #fffbeb; border: 1px solid #fde68a; border-radius: 6px; padding: 6px;">
-                            <div style="font-size: 7.5px; font-weight: bold; color: #b45309; text-transform: uppercase;">Total Pengurus</div>
-                            <div style="font-size: 13px; font-weight: 900; color: #78350f; margin-top: 2px;">${totals.totalPengurus.toLocaleString('id-ID')}</div>
+                    <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; margin-bottom: 12px; text-align: center; break-inside: avoid;">
+                        <div style="background: #fffbeb; border: 1px solid #fde68a; border-radius: 7px; padding: 7px 5px;">
+                            <div style="font-size: 8px; font-weight: 800; color: #b45309; text-transform: uppercase;">Total Pengurus</div>
+                            <div style="font-size: 13.5px; font-weight: 900; color: #78350f; margin-top: 2px;">${totals.totalPengurus.toLocaleString('id-ID')}</div>
                         </div>
-                        <div style="background: #eef2ff; border: 1px solid #c7d2fe; border-radius: 6px; padding: 6px;">
-                            <div style="font-size: 7.5px; font-weight: bold; color: #4338ca; text-transform: uppercase;">Kader Ta'rif</div>
-                            <div style="font-size: 13px; font-weight: 900; color: #312e81; margin-top: 2px;">${totals.tarif.toLocaleString('id-ID')} <span style="font-size:8px;font-weight:bold;">(${formatPct(totals.tarif, totals.totalMarhalah)})</span></div>
+                        <div style="background: #eef2ff; border: 1px solid #c7d2fe; border-radius: 7px; padding: 7px 5px;">
+                            <div style="font-size: 8px; font-weight: 800; color: #4338ca; text-transform: uppercase;">Kader Ta'rif</div>
+                            <div style="font-size: 13.5px; font-weight: 900; color: #312e81; margin-top: 2px;">${totals.tarif.toLocaleString('id-ID')} <span style="font-size:8.5px;font-weight:700;">(${formatPct(totals.tarif, totals.totalMarhalah)})</span></div>
                         </div>
-                        <div style="background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 6px; padding: 6px;">
-                            <div style="font-size: 7.5px; font-weight: bold; color: #0f766e; text-transform: uppercase;">Kader Takwin</div>
-                            <div style="font-size: 13px; font-weight: 900; color: #134e4a; margin-top: 2px;">${totals.takwin.toLocaleString('id-ID')} <span style="font-size:8px;font-weight:bold;">(${formatPct(totals.takwin, totals.totalMarhalah)})</span></div>
+                        <div style="background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 7px; padding: 7px 5px;">
+                            <div style="font-size: 8px; font-weight: 800; color: #0f766e; text-transform: uppercase;">Kader Takwin</div>
+                            <div style="font-size: 13.5px; font-weight: 900; color: #134e4a; margin-top: 2px;">${totals.takwin.toLocaleString('id-ID')} <span style="font-size:8.5px;font-weight:700;">(${formatPct(totals.takwin, totals.totalMarhalah)})</span></div>
                         </div>
-                        <div style="background: #fff7ed; border: 1px solid #fed7aa; border-radius: 6px; padding: 6px;">
-                            <div style="font-size: 7.5px; font-weight: bold; color: #c2410c; text-transform: uppercase;">Kader Tanfidz</div>
-                            <div style="font-size: 13px; font-weight: 900; color: #7c2d12; margin-top: 2px;">${totals.tanfidz.toLocaleString('id-ID')} <span style="font-size:8px;font-weight:bold;">(${formatPct(totals.tanfidz, totals.totalMarhalah)})</span></div>
+                        <div style="background: #fff7ed; border: 1px solid #fed7aa; border-radius: 7px; padding: 7px 5px;">
+                            <div style="font-size: 8px; font-weight: 800; color: #c2410c; text-transform: uppercase;">Kader Tanfidz</div>
+                            <div style="font-size: 13.5px; font-weight: 900; color: #7c2d12; margin-top: 2px;">${totals.tanfidz.toLocaleString('id-ID')} <span style="font-size:8.5px;font-weight:700;">(${formatPct(totals.tanfidz, totals.totalMarhalah)})</span></div>
                         </div>
-                        <div style="background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 6px; padding: 6px;">
-                            <div style="font-size: 7.5px; font-weight: bold; color: #047857; text-transform: uppercase;">Total Daiyah</div>
-                            <div style="font-size: 13px; font-weight: 900; color: #064e3b; margin-top: 2px;">${totals.daiyah.toLocaleString('id-ID')}</div>
+                        <div style="background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 7px; padding: 7px 5px;">
+                            <div style="font-size: 8px; font-weight: 800; color: #047857; text-transform: uppercase;">Total Daiyah</div>
+                            <div style="font-size: 13.5px; font-weight: 900; color: #064e3b; margin-top: 2px;">${totals.daiyah.toLocaleString('id-ID')}</div>
                         </div>
                     </div>
 
-                    <div style="border: 1px solid #cbd5e1; border-radius: 6px; padding: 7px; margin-bottom: 12px; background: #ffffff;">
-                        <img src="${globalChartImg}" style="width: 100%; height: 210px; object-fit: contain; display: block;" />
+                    <div style="border: 1px solid #cbd5e1; border-radius: 8px; padding: 9px; margin-bottom: 12px; background: #ffffff; break-inside: avoid;">
+                        <img src="${globalChartImg}" style="width: 100%; height: 220px; object-fit: contain; display: block;" />
                     </div>
 
-                    <h3 style="font-size: 10.5px; font-weight: 900; color: #086358; text-transform: uppercase; margin: 8px 0 6px 0;">Tabel Rincian Pengurus, Kader Marhalah & Daiyah per MWC</h3>
-                    <table style="width: 100%; border-collapse: collapse; font-size: 8.5px;">
+                    <h3 style="font-size: 11px; font-weight: 900; color: #086358; text-transform: uppercase; margin: 10px 0 7px 0;">Tabel Rincian Pengurus, Kader Marhalah & Daiyah per MWC</h3>
+                    <table style="width: 100%; border-collapse: collapse; line-height: 1.35;">
                         <thead>
                             <tr style="background: #0a7c6e; color: #ffffff;">
-                                <th style="padding: 6px 7px; border: 1px solid #086358; text-align: left;">Wilayah MWC</th>
-                                <th style="padding: 6px 7px; border: 1px solid #086358; text-align: center;">Total Pengurus</th>
-                                <th style="padding: 6px 7px; border: 1px solid #086358; text-align: center;">Kader Ta'rif</th>
-                                <th style="padding: 6px 7px; border: 1px solid #086358; text-align: center;">Kader Takwin</th>
-                                <th style="padding: 6px 7px; border: 1px solid #086358; text-align: center;">Kader Tanfidz</th>
-                                <th style="padding: 6px 7px; border: 1px solid #086358; text-align: center;">Total Marhalah</th>
-                                <th style="padding: 6px 7px; border: 1px solid #086358; text-align: center;">Proporsi Kader (%)</th>
-                                <th style="padding: 6px 7px; border: 1px solid #086358; text-align: center;">Daiyah</th>
+                                <th style="padding: 7px 8px; border: 1px solid #086358; text-align: left; font-size: 9px;">Wilayah MWC</th>
+                                <th style="padding: 7px 8px; border: 1px solid #086358; text-align: center; font-size: 9px;">Pengurus</th>
+                                <th style="padding: 7px 8px; border: 1px solid #086358; text-align: center; font-size: 9px;">Ta'rif</th>
+                                <th style="padding: 7px 8px; border: 1px solid #086358; text-align: center; font-size: 9px;">Takwin</th>
+                                <th style="padding: 7px 8px; border: 1px solid #086358; text-align: center; font-size: 9px;">Tanfidz</th>
+                                <th style="padding: 7px 8px; border: 1px solid #086358; text-align: center; font-size: 9px;">Marhalah</th>
+                                <th style="padding: 7px 8px; border: 1px solid #086358; text-align: center; font-size: 9px;">Proporsi</th>
+                                <th style="padding: 7px 8px; border: 1px solid #086358; text-align: center; font-size: 9px;">Daiyah</th>
                             </tr>
                         </thead>
                         <tbody>
                             ${tableRowsHtml}
-                            <tr style="background: #fef3c7; font-weight: 900;">
-                                <td style="padding: 6px 7px; border: 1px solid #cbd5e1; color: #78350f;">TOTAL KESELURUHAN (MWD PALU)</td>
-                                <td style="padding: 6px 7px; border: 1px solid #cbd5e1; text-align: center; color: #78350f;">${totals.totalPengurus.toLocaleString('id-ID')}</td>
-                                <td style="padding: 6px 7px; border: 1px solid #cbd5e1; text-align: center; color: #312e81;">${totals.tarif.toLocaleString('id-ID')}</td>
-                                <td style="padding: 6px 7px; border: 1px solid #cbd5e1; text-align: center; color: #134e4a;">${totals.takwin.toLocaleString('id-ID')}</td>
-                                <td style="padding: 6px 7px; border: 1px solid #cbd5e1; text-align: center; color: #7c2d12;">${totals.tanfidz.toLocaleString('id-ID')}</td>
-                                <td style="padding: 6px 7px; border: 1px solid #cbd5e1; text-align: center; color: #78350f;">${totals.totalMarhalah.toLocaleString('id-ID')}</td>
-                                <td style="padding: 6px 7px; border: 1px solid #cbd5e1; text-align: center; color: #086358;">100.0%</td>
-                                <td style="padding: 6px 7px; border: 1px solid #cbd5e1; text-align: center; color: #064e3b;">${totals.daiyah.toLocaleString('id-ID')}</td>
+                            <tr style="background: #fef3c7; font-weight: 900; break-inside: avoid;">
+                                <td style="padding: 7px 8px; border: 1px solid #cbd5e1; color: #78350f; font-size: 9.5px;">TOTAL KESELURUHAN (MWD PALU)</td>
+                                <td style="padding: 7px 8px; border: 1px solid #cbd5e1; text-align: center; color: #78350f; font-size: 9.5px;">${totals.totalPengurus.toLocaleString('id-ID')}</td>
+                                <td style="padding: 7px 8px; border: 1px solid #cbd5e1; text-align: center; color: #312e81; font-size: 9.5px;">${totals.tarif.toLocaleString('id-ID')}</td>
+                                <td style="padding: 7px 8px; border: 1px solid #cbd5e1; text-align: center; color: #134e4a; font-size: 9.5px;">${totals.takwin.toLocaleString('id-ID')}</td>
+                                <td style="padding: 7px 8px; border: 1px solid #cbd5e1; text-align: center; color: #7c2d12; font-size: 9.5px;">${totals.tanfidz.toLocaleString('id-ID')}</td>
+                                <td style="padding: 7px 8px; border: 1px solid #cbd5e1; text-align: center; color: #78350f; font-size: 9.5px;">${totals.totalMarhalah.toLocaleString('id-ID')}</td>
+                                <td style="padding: 7px 8px; border: 1px solid #cbd5e1; text-align: center; color: #086358; font-size: 9.5px;">100.0%</td>
+                                <td style="padding: 7px 8px; border: 1px solid #cbd5e1; text-align: center; color: #064e3b; font-size: 9.5px;">${totals.daiyah.toLocaleString('id-ID')}</td>
                             </tr>
                         </tbody>
                     </table>
                 </div>
                 ${page2ProportionHtml}
+                ${pages3And4AccumulationHtml}
             `;
 
             const opt = {
-                margin: [5, 5, 5, 5],
+                margin: [7, 7, 7, 7],
                 filename: `Rekap_Grafik_Kader_Marhalah_MWD_Palu.pdf`,
                 image: { type: 'jpeg', quality: 0.98 },
-                html2canvas: { scale: 2.5, useCORS: true, logging: false },
-                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+                html2canvas: { scale: 2.2, useCORS: true, logging: false },
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+                pagebreak: { mode: ['css', 'legacy'] }
             };
 
-            Swal.fire({ title: 'Memproses PDF Grafik Global...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+            Swal.fire({ title: 'Menyusun PDF Global Rapi (Multi-Halaman)...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
             html2pdf().from(container).set(opt).save().then(() => {
                 Swal.close();
-                Swal.fire('Berhasil!', 'PDF Global berhasil diunduh dengan Proporsi Kader (Ta\'rif, Takwin, Tanfidz) per MWC di halaman 2.', 'success');
+                Swal.fire('Berhasil!', 'PDF Global berhasil diunduh dengan rincian akumulasi MWC.', 'success');
             }).catch(() => {
                 Swal.close();
                 Swal.fire('Gagal', 'Kendala saat merender PDF Global.', 'error');
@@ -1873,6 +2163,7 @@
                 cachedSpreadsheetData.push(optimisticRecord);
                 localStorage.setItem(CACHE_KEY, JSON.stringify(cachedSpreadsheetData));
                 lastFetchTime = 0;
+                updateSidebarMWCIndicators(cachedSpreadsheetData);
 
                 Swal.fire({
                     title: 'Berhasil Disinkronkan!',

@@ -468,7 +468,7 @@
         </main>
     </div>
 
-    <!-- JAVASCRIPT UTAMA (SIDEBAR INDIKATOR + SAVE PDF MULTI-HALAMAN RAPI & RINCIAN AKUMULASI MWC) -->
+    <!-- JAVASCRIPT UTAMA (SAVE PDF HALAMAN 1-3 TETAP ADA; HALAMAN 4-5 DIHAPUS) -->
     <script>
         const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyfsLoph0p05qDLAut029mrEMr_Ma4J9Ztwv2OfpWP6EeGHcoKpqYoIZiCOTWSmSh68hw/exec";
         const CACHE_KEY = "mwc_ucr_palu_data_v1";
@@ -655,7 +655,7 @@
             return { perMWC, totals, latestPerMWC };
         }
 
-        // HELPER RINCIAN AKUMULASI MASING-MASING MWC & SELURUH 26 ITEM
+        // HELPER RINCIAN PER MWC UNTUK HALAMAN 1-3 PDF
         function computeDetailedMWCAccumulations(data) {
             const { perMWC, totals, latestPerMWC } = extractKaderMarhalahMetrics(data);
 
@@ -693,42 +693,7 @@
                 };
             });
 
-            const perIndicatorAccumulation = QUESTION_FIELD_MAP.map((item, idx) => {
-                const num = idx + 1;
-                let sumNumber = 0;
-                const textCounts = {};
-                const byMWC = {};
-
-                MWC_LIST.forEach(mwcName => {
-                    const val = perMWCDetail[mwcName].itemValues[num];
-                    byMWC[mwcName] = val;
-
-                    if (item.type === "number") {
-                        const n = Number(val);
-                        if (val !== "-" && !isNaN(n)) sumNumber += n;
-                    } else {
-                        const low = String(val).toLowerCase().trim();
-                        if (val !== "-" && low !== "" && low !== "tidak" && low !== "tidak ada" && low !== "belum ada" && low !== "0") {
-                            textCounts[val] = (textCounts[val] || 0) + 1;
-                        }
-                    }
-                });
-
-                const summaryText = (item.type === "number")
-                    ? `${sumNumber.toLocaleString('id-ID')} (Akumulasi)`
-                    : (Object.entries(textCounts).map(([k, cnt]) => `${k} (${cnt} MWC)`).join(', ') || "Belum ada data aktif");
-
-                return {
-                    num,
-                    label: `${num}. ${item.label}`,
-                    type: item.type,
-                    sumNumber,
-                    summaryText,
-                    byMWC
-                };
-            });
-
-            return { perMWC, perMWCDetail, perIndicatorAccumulation, totals, latestPerMWC };
+            return { perMWC, perMWCDetail, totals, latestPerMWC };
         }
 
         // FITUR EDIT LANGSUNG PADA KOLOM PERTANYAAN (INLINE QUICK EDIT UNTUK ADMIN)
@@ -1213,7 +1178,7 @@
             return imgUrl;
         }
 
-        // HELPER BLOK PROPORSI KADER (TA'RIF, TAKWIN, TANFIDZ) PER MWC (HURUF JELAS & RAPI DI PRINT / HP)
+        // HELPER BLOK PROPORSI KADER (TA'RIF, TAKWIN, TANFIDZ) PER MWC
         function buildMWCProportionPage2HTML(perMWC, totals, highlightMWC = "", pageTitle = "PROPORSI KADER (TA'RIF, TAKWIN, TANFIDZ) PER MWC") {
             const propChartImg = generateProportionChartForPDF();
 
@@ -1295,105 +1260,6 @@
                             </tbody>
                         </table>
                     </div>
-                </div>
-            `;
-        }
-
-        // HALAMAN RINCIAN AKUMULASI MASING-MASING MWC & 26 ITEM (TERTATA RAPI MULTI-HALAMAN)
-        function buildMWCAccumulationPagesHTML(detailObj, focusMWC = "") {
-            const { perMWCDetail, perIndicatorAccumulation, totals } = detailObj;
-
-            const mwcSummaryCards = MWC_LIST.map(mwcName => {
-                const d = perMWCDetail[mwcName];
-                const isFocus = focusMWC && focusMWC === mwcName;
-                return `
-                    <div style="border: ${isFocus ? '2px solid #0a7c6e' : '1px solid #cbd5e1'}; background: ${isFocus ? '#ecfdf5' : '#ffffff'}; border-radius: 8px; padding: 9px 11px; margin-bottom: 8px; break-inside: avoid; page-break-inside: avoid;">
-                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
-                            <span style="font-size: 10.5px; font-weight: 900; color: #086358;">
-                                ${mwcName} ${isFocus ? '<span style="background:#f59e0b;color:#086358;font-size:8px;padding:2px 6px;border-radius:4px;margin-left:5px;">WILAYAH ANDA</span>' : ''}
-                            </span>
-                            <span style="font-size: 9px; font-weight: 800; color: #0a7c6e; background: #d1fae5; padding: 2px 8px; border-radius: 99px;">
-                                Terisi: ${d.filledCount}/${d.totalItems} Item
-                            </span>
-                        </div>
-                        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; font-size: 9px;">
-                            <div style="background: #fffbeb; padding: 5px 7px; border-radius: 5px; border: 1px solid #fde68a;">
-                                <div style="color: #b45309; font-weight: 700;">Pengurus</div>
-                                <div style="font-weight: 900; color: #78350f; font-size: 10px;">${d.totalPengurus} <span style="font-size:8px;color:#475569;">(Aktif: ${d.pengurusAktif})</span></div>
-                            </div>
-                            <div style="background: #f8fafc; padding: 5px 7px; border-radius: 5px; border: 1px solid #e2e8f0;">
-                                <div style="color: #475569; font-weight: 700;">Kader Marhalah</div>
-                                <div style="font-weight: 900; color: #086358; font-size: 10px;">${d.totalMarhalah} <span style="font-size:8px;color:#0f766e;">(${formatPct(d.totalMarhalah, totals.totalMarhalah)})</span></div>
-                            </div>
-                            <div style="background: #f0fdf4; padding: 5px 7px; border-radius: 5px; border: 1px solid #bbf7d0;">
-                                <div style="color: #047857; font-weight: 700;">Daiyah</div>
-                                <div style="font-weight: 900; color: #064e3b; font-size: 10px;">${d.daiyah} Orang</div>
-                            </div>
-                            <div style="background: #eef2ff; padding: 5px 7px; border-radius: 5px; border: 1px solid #c7d2fe;">
-                                <div style="color: #4338ca; font-weight: 700;">Akumulasi Skor Angka</div>
-                                <div style="font-weight: 900; color: #312e81; font-size: 10px;">${d.numericTotalAll26.toLocaleString('id-ID')}</div>
-                            </div>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-
-            const indicatorRows = perIndicatorAccumulation.map(ind => {
-                const perMwcChips = MWC_LIST.map(mwcName => {
-                    const shortMwc = mwcName.replace("MWC ", "");
-                    const val = ind.byMWC[mwcName];
-                    const highlightStyle = (focusMWC === mwcName)
-                        ? "background: #0a7c6e; color: #ffffff; font-weight: 800;"
-                        : "background: #f8fafc; color: #1e293b; font-weight: 700;";
-                    return `<span style="display: inline-block; ${highlightStyle} padding: 2px 6px; border-radius: 4px; margin: 1.5px 3px 1.5px 0; font-size: 8.5px; border: 1px solid #cbd5e1;">${shortMwc}: <b>${val}</b></span>`;
-                }).join('');
-
-                return `
-                    <tr style="break-inside: avoid; page-break-inside: avoid;">
-                        <td style="padding: 7px 8px; border: 1px solid #cbd5e1; font-weight: 800; color: #1e293b; font-size: 9px; width: 28%; vertical-align: top;">
-                            ${ind.label}
-                        </td>
-                        <td style="padding: 7px 8px; border: 1px solid #cbd5e1; font-weight: 900; color: #b45309; font-size: 9px; width: 22%; vertical-align: top; background: #fffbeb;">
-                            ${ind.summaryText}
-                        </td>
-                        <td style="padding: 7px 8px; border: 1px solid #cbd5e1; font-size: 8.5px; width: 50%; vertical-align: top; line-height: 1.45;">
-                            ${perMwcChips}
-                        </td>
-                    </tr>
-                `;
-            }).join('');
-
-            return `
-                <div class="pdf-page-break" style="padding-top: 4px;">
-                    <div style="text-align: center; margin-bottom: 10px; border-bottom: 2.5px solid #0a7c6e; padding-bottom: 7px;">
-                        <h2 style="color: #0a7c6e; font-size: 13.5px; font-weight: 900; margin: 0 0 3px 0; text-transform: uppercase;">RINCIAN AKUMULASI MASING-MASING MWC (26 INDIKATOR)</h2>
-                        <p style="font-size: 9px; color: #475569; font-weight: 700; margin: 0;">Rekapitulasi Akumulasi Per Wilayah & Indikator Levelisasi - MWC Kota Palu</p>
-                    </div>
-
-                    <h3 style="font-size: 10.5px; font-weight: 900; color: #086358; text-transform: uppercase; margin: 0 0 7px 0;">A. Ringkasan Akumulasi Per Wilayah MWC</h3>
-                    <div style="margin-bottom: 12px;">
-                        ${mwcSummaryCards}
-                    </div>
-                </div>
-
-                <div class="pdf-page-break" style="padding-top: 4px;">
-                    <div style="text-align: center; margin-bottom: 10px; border-bottom: 2.5px solid #0a7c6e; padding-bottom: 7px;">
-                        <h2 style="color: #0a7c6e; font-size: 13.5px; font-weight: 900; margin: 0 0 3px 0; text-transform: uppercase;">AKUMULASI DETAIL 26 ITEM & PEROLEHAN PER MWC</h2>
-                        <p style="font-size: 9px; color: #475569; font-weight: 700; margin: 0;">Total Akumulasi & Rincian Tiap MWC (Tawaeli, Mantikulore, Palu Selatan, Tatanga, Ulujadi)</p>
-                    </div>
-
-                    <table style="width: 100%; border-collapse: collapse; background: #ffffff; line-height: 1.35;">
-                        <thead>
-                            <tr style="background: #0a7c6e; color: #ffffff;">
-                                <th style="padding: 7px 8px; border: 1px solid #086358; text-align: left; font-size: 9px;">Indikator Levelisasi (1 - 26)</th>
-                                <th style="padding: 7px 8px; border: 1px solid #086358; text-align: left; font-size: 9px;">Akumulasi Total</th>
-                                <th style="padding: 7px 8px; border: 1px solid #086358; text-align: left; font-size: 9px;">Rincian Masing-Masing MWC</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            ${indicatorRows}
-                        </tbody>
-                    </table>
                 </div>
             `;
         }
@@ -1756,7 +1622,7 @@
             grid.innerHTML = cardsHtml.join('');
         }
 
-        // EKSPOR PDF PER MWC (MULTI-HALAMAN RAPI, HURUF JELAS DI PRINT & HP + RINCIAN AKUMULASI MWC)
+        // EKSPOR PDF PER MWC (HALAMAN 1-3 TETAP ADA; HALAMAN 4-5 DIHAPUS)
         function downloadMWCPDF(mwcName) {
             const cards = document.querySelectorAll('.mwc-vertical-card');
             let targetCard = null;
@@ -1772,7 +1638,6 @@
             const mStats = perMWC[mwcName] || { totalPengurus: 0, tarif: 0, takwin: 0, tanfidz: 0, daiyah: 0, totalMarhalah: 0 };
             const chartImgUrl = generateChartImageForPDF("SINGLE", mwcName);
             const page2ProportionHtml = buildMWCProportionPage2HTML(perMWC, totals, mwcName, `PROPORSI KADER MARHALAH - ${mwcName.toUpperCase()}`);
-            const pages3And4AccumulationHtml = buildMWCAccumulationPagesHTML(detailObj, mwcName);
 
             const container = document.createElement('div');
             container.style.padding = '12px 14px';
@@ -1841,7 +1706,7 @@
             container.appendChild(page1Wrapper);
 
             const extraPagesWrapper = document.createElement('div');
-            extraPagesWrapper.innerHTML = page2ProportionHtml + pages3And4AccumulationHtml;
+            extraPagesWrapper.innerHTML = page2ProportionHtml;
             container.appendChild(extraPagesWrapper);
 
             const opt = {
@@ -1853,23 +1718,22 @@
                 pagebreak: { mode: ['css', 'legacy'] }
             };
 
-            Swal.fire({ title: 'Menyusun PDF Rapi (Multi-Halaman)...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+            Swal.fire({ title: 'Menyusun PDF Rapi...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
             html2pdf().from(container).set(opt).save().then(() => {
                 Swal.close();
-                Swal.fire('Berhasil!', 'PDF berhasil diunduh dengan rincian akumulasi MWC.', 'success');
+                Swal.fire('Berhasil!', 'PDF berhasil diunduh.', 'success');
             }).catch(() => {
                 Swal.close();
                 Swal.fire('Gagal', 'Kendala saat merender PDF.', 'error');
             });
         }
 
-        // EKSPOR PDF REKAP GLOBAL (MULTI-HALAMAN RAPI, HURUF JELAS DI PRINT & HP + RINCIAN AKUMULASI MWC)
+        // EKSPOR PDF REKAP GLOBAL (HALAMAN 1-3 TETAP ADA; HALAMAN 4-5 DIHAPUS)
         function downloadGlobalPDF() {
             const detailObj = computeDetailedMWCAccumulations(cachedSpreadsheetData);
             const { perMWC, totals } = detailObj;
             const globalChartImg = generateChartImageForPDF("GLOBAL");
             const page2ProportionHtml = buildMWCProportionPage2HTML(perMWC, totals, "");
-            const pages3And4AccumulationHtml = buildMWCAccumulationPagesHTML(detailObj, "");
 
             let tableRowsHtml = MWC_LIST.map(mwc => {
                 const m = perMWC[mwc];
@@ -1959,7 +1823,6 @@
                     </table>
                 </div>
                 ${page2ProportionHtml}
-                ${pages3And4AccumulationHtml}
             `;
 
             const opt = {
@@ -1971,10 +1834,10 @@
                 pagebreak: { mode: ['css', 'legacy'] }
             };
 
-            Swal.fire({ title: 'Menyusun PDF Global Rapi (Multi-Halaman)...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+            Swal.fire({ title: 'Menyusun PDF Global Rapi...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
             html2pdf().from(container).set(opt).save().then(() => {
                 Swal.close();
-                Swal.fire('Berhasil!', 'PDF Global berhasil diunduh dengan rincian akumulasi MWC.', 'success');
+                Swal.fire('Berhasil!', 'PDF Global berhasil diunduh.', 'success');
             }).catch(() => {
                 Swal.close();
                 Swal.fire('Gagal', 'Kendala saat merender PDF Global.', 'error');
@@ -2185,3 +2048,6 @@
     </script>
 </body>
 </html>
+```[cite: 1]
+
+Silakan salin kode di atas ke file `index.html` Anda dan uji tombol **Save PDF Grafik Global** maupun **Save PDF MWC** untuk memastikan halaman 4 dan 5 tidak lagi muncul[cite: 1].

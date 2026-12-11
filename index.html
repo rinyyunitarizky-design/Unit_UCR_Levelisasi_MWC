@@ -16,137 +16,145 @@
     <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js" defer></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        .bg-custom-teal { background-color: #0a7c6e; }
-        .bg-custom-amber { background-color: #f59e0b; }
-        .bg-custom-base { background-color: #fafafa; }
+        :root {
+            --pal-forest: #1B4332;
+            --pal-forest-dark: #122e22;
+            --pal-leaf: #40916C;
+            --pal-amber: #F4A261;
+            --pal-amber-dark: #d9823c;
+            --pal-cream: #FFF8EC;
+        }
+        .bg-custom-teal { background-color: var(--pal-forest); }
+        .bg-custom-amber { background-color: var(--pal-amber); }
+        .bg-custom-base { background-color: var(--pal-cream); }
         .pdf-page-break { page-break-before: always; break-before: page; }
     </style>
 </head>
-<body class="bg-custom-base font-sans antialiased text-gray-800">
+<body class="bg-[#FFF8EC] font-sans antialiased text-slate-800">
     <div class="flex flex-col md:flex-row h-screen overflow-hidden">
         
-        <!-- SIDEBAR TERANG & BERSEMANGAT (#303841, #76ABAE, #FF5722, #EFE8DD) -->
-        <aside id="sidebar" class="w-full md:w-72 bg-gradient-to-b from-[#303841] via-[#2b323b] to-[#232930] text-[#EFE8DD] flex flex-col shadow-2xl z-30 border-r-2 border-[#76ABAE]/60 absolute md:relative inset-y-0 left-0 transform -translate-x-full md:translate-x-0 transition-transform duration-300">
+        <!-- SIDEBAR (#1B4332, #40916C, #F4A261, #FFF8EC) -->
+        <aside id="sidebar" class="w-full md:w-72 bg-gradient-to-b from-[#1B4332] via-[#163829] to-[#10291e] text-[#FFF8EC] flex flex-col shadow-2xl z-30 border-r-2 border-[#40916C]/70 absolute md:relative inset-y-0 left-0 transform -translate-x-full md:translate-x-0 transition-transform duration-300">
             <!-- Header Sidebar -->
-            <div class="p-4 bg-[#232930] border-b border-[#76ABAE]/40 flex items-center justify-between md:justify-start gap-3">
+            <div class="p-4 bg-[#122e22] border-b border-[#40916C]/45 flex items-center justify-between md:justify-start gap-3">
                 <div class="flex items-center gap-3">
-                    <div class="h-11 px-1.5 bg-[#EFE8DD] rounded-xl flex items-center justify-center shadow-md flex-shrink-0 border-2 border-[#FF5722] overflow-hidden">
+                    <div class="h-11 px-1.5 bg-[#FFF8EC] rounded-xl flex items-center justify-center shadow-md flex-shrink-0 border-2 border-[#F4A261] overflow-hidden">
                         <img src="logo MWD.png" alt="Logo MWD" class="h-full w-auto object-contain" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/e/ec/Logo_Wahdah_Islamiyah.png'">
                     </div>
                     <div>
                         <div class="flex items-center gap-1.5">
-                            <h1 class="text-xs font-black tracking-wider text-[#FF5722] uppercase leading-snug">Unit UCR</h1>
-                            <span class="text-[9px] font-extrabold bg-[#76ABAE]/20 text-[#76ABAE] border border-[#76ABAE]/40 px-1.5 py-0.5 rounded">LIVE</span>
+                            <h1 class="text-xs font-black tracking-wider text-[#F4A261] uppercase leading-snug">Unit UCR</h1>
+                            <span class="text-[9px] font-extrabold bg-[#40916C]/30 text-[#FFF8EC] border border-[#40916C]/60 px-1.5 py-0.5 rounded">LIVE</span>
                         </div>
-                        <p class="text-[11px] text-[#EFE8DD] font-bold flex items-center gap-1.5 mt-0.5">
-                            <span class="w-2 h-2 rounded-full bg-[#FF5722] inline-block animate-ping"></span>
+                        <p class="text-[11px] text-[#FFF8EC] font-bold flex items-center gap-1.5 mt-0.5">
+                            <span class="w-2 h-2 rounded-full bg-[#F4A261] inline-block animate-ping"></span>
                             MWD PALU
                         </p>
                     </div>
                 </div>
-                <button onclick="toggleSidebar()" class="md:hidden text-[#EFE8DD] hover:text-[#FF5722] text-lg px-2 transition">
+                <button onclick="toggleSidebar()" class="md:hidden text-[#FFF8EC] hover:text-[#F4A261] text-lg px-2 transition">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
 
             <!-- Navigasi Utama -->
             <nav class="flex-1 px-3 py-4 space-y-2 overflow-y-auto">
-                <button id="navMatrixBtn" onclick="showMatrixDashboard(); toggleSidebar();" class="w-full text-left px-4 py-3 rounded-xl transition flex items-center justify-between bg-[#76ABAE] hover:bg-[#649b9e] text-[#303841] font-extrabold shadow-md border border-[#EFE8DD]/40">
+                <button id="navMatrixBtn" onclick="showMatrixDashboard(); toggleSidebar();" class="w-full text-left px-4 py-3 rounded-xl transition flex items-center justify-between bg-[#40916C] hover:bg-[#357a5a] text-white font-extrabold shadow-md border border-[#FFF8EC]/30">
                     <span class="flex items-center gap-3">
-                        <i class="fa-solid fa-chart-pie text-[#303841] text-base"></i>
+                        <i class="fa-solid fa-chart-pie text-[#FFF8EC] text-base"></i>
                         <span>Matrix Transparansi</span>
                     </span>
-                    <span class="text-[10px] bg-[#303841] text-[#EFE8DD] px-2 py-0.5 rounded-full font-black">26</span>
+                    <span class="text-[10px] bg-[#122e22] text-[#FFF8EC] px-2 py-0.5 rounded-full font-black">26</span>
                 </button>
 
-                <button id="navTotalBtn" onclick="showTotalKaderView(); toggleSidebar();" class="w-full text-left px-4 py-3 rounded-xl transition flex items-center justify-between bg-[#38424d] hover:bg-[#76ABAE] hover:text-[#303841] text-[#EFE8DD] font-bold border border-[#76ABAE]/35 shadow-sm group">
+                <button id="navTotalBtn" onclick="showTotalKaderView(); toggleSidebar();" class="w-full text-left px-4 py-3 rounded-xl transition flex items-center justify-between bg-[#234f3c] hover:bg-[#40916C] text-[#FFF8EC] font-bold border border-[#40916C]/40 shadow-sm group">
                     <span class="flex items-center gap-3">
-                        <i class="fa-solid fa-users-rectangle text-[#FF5722] group-hover:text-[#303841] text-base transition"></i>
+                        <i class="fa-solid fa-users-rectangle text-[#F4A261] group-hover:text-[#FFF8EC] text-base transition"></i>
                         <span>Total Kader & Agregat</span>
                     </span>
-                    <i class="fa-solid fa-arrow-trend-up text-xs text-[#76ABAE] group-hover:text-[#303841]"></i>
+                    <i class="fa-solid fa-arrow-trend-up text-xs text-[#F4A261] group-hover:text-[#FFF8EC]"></i>
                 </button>
 
-                <button onclick="showGuideModal(); toggleSidebar();" class="w-full text-left px-4 py-3 rounded-xl transition flex items-center gap-3 bg-gradient-to-r from-[#FF5722] to-[#e64a19] hover:from-[#ff6636] hover:to-[#FF5722] text-white font-extrabold mb-3 shadow-lg shadow-[#FF5722]/25">
+                <button onclick="showGuideModal(); toggleSidebar();" class="w-full text-left px-4 py-3 rounded-xl transition flex items-center gap-3 bg-gradient-to-r from-[#F4A261] to-[#d9823c] hover:from-[#f7b179] hover:to-[#F4A261] text-[#122e22] font-extrabold mb-3 shadow-lg shadow-[#F4A261]/25">
                     <i class="fa-solid fa-book-open text-base"></i>
                     <span>Petunjuk Pengisian Data</span>
                 </button>
 
                 <!-- Daftar Wilayah MWC -->
-                <div class="pt-2 border-t border-[#76ABAE]/25">
+                <div class="pt-2 border-t border-[#40916C]/35">
                     <div class="flex items-center justify-between px-3 mb-2">
-                        <p class="text-[10px] font-extrabold text-[#76ABAE] uppercase tracking-wider">Pilih Wilayah MWC (Admin)</p>
-                        <span class="text-[9px] text-[#EFE8DD]/70 font-semibold">5 Wilayah</span>
+                        <p class="text-[10px] font-extrabold text-[#F4A261] uppercase tracking-wider">Pilih Wilayah MWC (Admin)</p>
+                        <span class="text-[9px] text-[#FFF8EC]/80 font-semibold">5 Wilayah</span>
                     </div>
 
                     <div class="space-y-1">
-                        <button data-mwc-nav="MWC Tawaeli" onclick="selectMWCWithAuth('MWC Tawaeli'); toggleSidebar();" class="w-full text-left px-3.5 py-2.5 rounded-xl transition flex items-center justify-between text-sm font-semibold text-[#EFE8DD] hover:bg-[#38424d] hover:translate-x-0.5 border border-transparent hover:border-[#76ABAE]/40 group">
+                        <button data-mwc-nav="MWC Tawaeli" onclick="selectMWCWithAuth('MWC Tawaeli'); toggleSidebar();" class="w-full text-left px-3.5 py-2.5 rounded-xl transition flex items-center justify-between text-sm font-semibold text-[#FFF8EC] hover:bg-[#234f3c] hover:translate-x-0.5 border border-transparent hover:border-[#40916C]/50 group">
                             <span class="flex items-center gap-2.5">
-                                <span id="mwcDot-MWC Tawaeli" class="w-2.5 h-2.5 rounded-full bg-[#FF5722] ring-2 ring-[#FF5722]/30"></span>
-                                <i class="fa-solid fa-location-dot text-[#76ABAE] group-hover:text-[#FF5722] text-xs transition"></i>
+                                <span id="mwcDot-MWC Tawaeli" class="w-2.5 h-2.5 rounded-full bg-[#F4A261] ring-2 ring-[#F4A261]/35"></span>
+                                <i class="fa-solid fa-location-dot text-[#40916C] group-hover:text-[#F4A261] text-xs transition"></i>
                                 <span>Tawaeli</span>
                             </span>
-                            <i class="fa-solid fa-chevron-right text-[10px] text-[#76ABAE] group-hover:text-[#FF5722]"></i>
+                            <i class="fa-solid fa-chevron-right text-[10px] text-[#40916C] group-hover:text-[#F4A261]"></i>
                         </button>
 
-                        <button data-mwc-nav="MWC Mantikulore" onclick="selectMWCWithAuth('MWC Mantikulore'); toggleSidebar();" class="w-full text-left px-3.5 py-2.5 rounded-xl transition flex items-center justify-between text-sm font-semibold text-[#EFE8DD] hover:bg-[#38424d] hover:translate-x-0.5 border border-transparent hover:border-[#76ABAE]/40 group">
+                        <button data-mwc-nav="MWC Mantikulore" onclick="selectMWCWithAuth('MWC Mantikulore'); toggleSidebar();" class="w-full text-left px-3.5 py-2.5 rounded-xl transition flex items-center justify-between text-sm font-semibold text-[#FFF8EC] hover:bg-[#234f3c] hover:translate-x-0.5 border border-transparent hover:border-[#40916C]/50 group">
                             <span class="flex items-center gap-2.5">
-                                <span id="mwcDot-MWC Mantikulore" class="w-2.5 h-2.5 rounded-full bg-[#FF5722] ring-2 ring-[#FF5722]/30"></span>
-                                <i class="fa-solid fa-location-dot text-[#76ABAE] group-hover:text-[#FF5722] text-xs transition"></i>
+                                <span id="mwcDot-MWC Mantikulore" class="w-2.5 h-2.5 rounded-full bg-[#F4A261] ring-2 ring-[#F4A261]/35"></span>
+                                <i class="fa-solid fa-location-dot text-[#40916C] group-hover:text-[#F4A261] text-xs transition"></i>
                                 <span>Mantikulore</span>
                             </span>
-                            <i class="fa-solid fa-chevron-right text-[10px] text-[#76ABAE] group-hover:text-[#FF5722]"></i>
+                            <i class="fa-solid fa-chevron-right text-[10px] text-[#40916C] group-hover:text-[#F4A261]"></i>
                         </button>
 
-                        <button data-mwc-nav="MWC Palu Selatan" onclick="selectMWCWithAuth('MWC Palu Selatan'); toggleSidebar();" class="w-full text-left px-3.5 py-2.5 rounded-xl transition flex items-center justify-between text-sm font-semibold text-[#EFE8DD] hover:bg-[#38424d] hover:translate-x-0.5 border border-transparent hover:border-[#76ABAE]/40 group">
+                        <button data-mwc-nav="MWC Palu Selatan" onclick="selectMWCWithAuth('MWC Palu Selatan'); toggleSidebar();" class="w-full text-left px-3.5 py-2.5 rounded-xl transition flex items-center justify-between text-sm font-semibold text-[#FFF8EC] hover:bg-[#234f3c] hover:translate-x-0.5 border border-transparent hover:border-[#40916C]/50 group">
                             <span class="flex items-center gap-2.5">
-                                <span id="mwcDot-MWC Palu Selatan" class="w-2.5 h-2.5 rounded-full bg-[#FF5722] ring-2 ring-[#FF5722]/30"></span>
-                                <i class="fa-solid fa-location-dot text-[#76ABAE] group-hover:text-[#FF5722] text-xs transition"></i>
+                                <span id="mwcDot-MWC Palu Selatan" class="w-2.5 h-2.5 rounded-full bg-[#F4A261] ring-2 ring-[#F4A261]/35"></span>
+                                <i class="fa-solid fa-location-dot text-[#40916C] group-hover:text-[#F4A261] text-xs transition"></i>
                                 <span>Palu Selatan</span>
                             </span>
-                            <i class="fa-solid fa-chevron-right text-[10px] text-[#76ABAE] group-hover:text-[#FF5722]"></i>
+                            <i class="fa-solid fa-chevron-right text-[10px] text-[#40916C] group-hover:text-[#F4A261]"></i>
                         </button>
 
-                        <button data-mwc-nav="MWC Tatanga" onclick="selectMWCWithAuth('MWC Tatanga'); toggleSidebar();" class="w-full text-left px-3.5 py-2.5 rounded-xl transition flex items-center justify-between text-sm font-semibold text-[#EFE8DD] hover:bg-[#38424d] hover:translate-x-0.5 border border-transparent hover:border-[#76ABAE]/40 group">
+                        <button data-mwc-nav="MWC Tatanga" onclick="selectMWCWithAuth('MWC Tatanga'); toggleSidebar();" class="w-full text-left px-3.5 py-2.5 rounded-xl transition flex items-center justify-between text-sm font-semibold text-[#FFF8EC] hover:bg-[#234f3c] hover:translate-x-0.5 border border-transparent hover:border-[#40916C]/50 group">
                             <span class="flex items-center gap-2.5">
-                                <span id="mwcDot-MWC Tatanga" class="w-2.5 h-2.5 rounded-full bg-[#FF5722] ring-2 ring-[#FF5722]/30"></span>
-                                <i class="fa-solid fa-location-dot text-[#76ABAE] group-hover:text-[#FF5722] text-xs transition"></i>
+                                <span id="mwcDot-MWC Tatanga" class="w-2.5 h-2.5 rounded-full bg-[#F4A261] ring-2 ring-[#F4A261]/35"></span>
+                                <i class="fa-solid fa-location-dot text-[#40916C] group-hover:text-[#F4A261] text-xs transition"></i>
                                 <span>Tatanga</span>
                             </span>
-                            <i class="fa-solid fa-chevron-right text-[10px] text-[#76ABAE] group-hover:text-[#FF5722]"></i>
+                            <i class="fa-solid fa-chevron-right text-[10px] text-[#40916C] group-hover:text-[#F4A261]"></i>
                         </button>
 
-                        <button data-mwc-nav="MWC Ulujadi" onclick="selectMWCWithAuth('MWC Ulujadi'); toggleSidebar();" class="w-full text-left px-3.5 py-2.5 rounded-xl transition flex items-center justify-between text-sm font-semibold text-[#EFE8DD] hover:bg-[#38424d] hover:translate-x-0.5 border border-transparent hover:border-[#76ABAE]/40 group">
+                        <button data-mwc-nav="MWC Ulujadi" onclick="selectMWCWithAuth('MWC Ulujadi'); toggleSidebar();" class="w-full text-left px-3.5 py-2.5 rounded-xl transition flex items-center justify-between text-sm font-semibold text-[#FFF8EC] hover:bg-[#234f3c] hover:translate-x-0.5 border border-transparent hover:border-[#40916C]/50 group">
                             <span class="flex items-center gap-2.5">
-                                <span id="mwcDot-MWC Ulujadi" class="w-2.5 h-2.5 rounded-full bg-[#FF5722] ring-2 ring-[#FF5722]/30"></span>
-                                <i class="fa-solid fa-location-dot text-[#76ABAE] group-hover:text-[#FF5722] text-xs transition"></i>
+                                <span id="mwcDot-MWC Ulujadi" class="w-2.5 h-2.5 rounded-full bg-[#F4A261] ring-2 ring-[#F4A261]/35"></span>
+                                <i class="fa-solid fa-location-dot text-[#40916C] group-hover:text-[#F4A261] text-xs transition"></i>
                                 <span>Ulujadi</span>
                             </span>
-                            <i class="fa-solid fa-chevron-right text-[10px] text-[#76ABAE] group-hover:text-[#FF5722]"></i>
+                            <i class="fa-solid fa-chevron-right text-[10px] text-[#40916C] group-hover:text-[#F4A261]"></i>
                         </button>
                     </div>
                 </div>
             </nav>
 
             <!-- Footer Kecil Sidebar -->
-            <div class="p-3 bg-[#232930] border-t border-[#76ABAE]/30 text-[10px] text-[#EFE8DD]/75 flex items-center justify-between">
-                <span><i class="fa-solid fa-table text-[#76ABAE] mr-1"></i> Sheet1 Sinkron</span>
-                <span class="text-[#FF5722] font-bold">v2.4</span>
+            <div class="p-3 bg-[#122e22] border-t border-[#40916C]/35 text-[10px] text-[#FFF8EC]/80 flex items-center justify-between">
+                <span><i class="fa-solid fa-table text-[#40916C] mr-1"></i> Sheet1 Sinkron</span>
+                <span class="text-[#F4A261] font-bold">v2.6</span>
             </div>
         </aside>
 
         <!-- KONTEN UTAMA -->
-        <main class="flex-1 flex flex-col h-screen overflow-y-auto bg-[#fafafa]">
-            <header class="bg-white shadow-sm py-4 px-4 sm:px-8 flex justify-between items-center border-b border-gray-200 sticky top-0 z-25">
+        <main class="flex-1 flex flex-col h-screen overflow-y-auto bg-[#FFF8EC]">
+            <header class="bg-white shadow-sm py-4 px-4 sm:px-8 flex justify-between items-center border-b border-[#40916C]/25 sticky top-0 z-25">
                 <div class="flex items-center gap-3">
-                    <button onclick="toggleSidebar()" class="md:hidden text-[#0a7c6e] text-xl px-2 py-1"><i class="fa-solid fa-bars"></i></button>
-                    <h2 id="currentTitle" class="text-sm sm:text-base font-bold text-gray-800 flex items-center gap-2">
-                        <i class="fa-solid fa-table-cells text-[#0a7c6e]"></i> Matrix Transparansi Data Levelisasi MWC (26 Item Lengkap)
+                    <button onclick="toggleSidebar()" class="md:hidden text-[#1B4332] text-xl px-2 py-1"><i class="fa-solid fa-bars"></i></button>
+                    <h2 id="currentTitle" class="text-sm sm:text-base font-bold text-[#1B4332] flex items-center gap-2">
+                        <i class="fa-solid fa-table-cells text-[#40916C]"></i> Matrix Transparansi Data Levelisasi MWC (26 Item Lengkap)
                     </h2>
                 </div>
                 <div id="actionTabs" class="hidden gap-2">
-                    <button onclick="switchTab('input')" id="tabInputBtn" class="px-3 sm:px-4 py-2 bg-[#0a7c6e] text-white rounded-lg text-xs font-semibold shadow">Formulir Data</button>
-                    <button onclick="switchTab('view')" id="tabViewBtn" class="px-3 sm:px-4 py-2 bg-gray-100 text-gray-700 rounded-lg text-xs font-semibold shadow">Log Aktivitas</button>
+                    <button onclick="switchTab('input')" id="tabInputBtn" class="px-3 sm:px-4 py-2 bg-[#1B4332] text-white rounded-lg text-xs font-semibold shadow">Formulir Data</button>
+                    <button onclick="switchTab('view')" id="tabViewBtn" class="px-3 sm:px-4 py-2 bg-[#FFF8EC] text-[#1B4332] border border-[#40916C]/30 rounded-lg text-xs font-semibold shadow">Log Aktivitas</button>
                 </div>
             </header>
 
@@ -154,41 +162,41 @@
                 
                 <!-- MATRIX SECTION -->
                 <div id="matrixSection" class="space-y-6">
-                    <div class="bg-gradient-to-r from-[#0a7c6e] to-[#086358] text-white rounded-2xl p-6 shadow-lg flex flex-col md:flex-row justify-between items-center gap-4">
+                    <div class="bg-gradient-to-r from-[#1B4332] to-[#40916C] text-white rounded-2xl p-6 shadow-lg flex flex-col md:flex-row justify-between items-center gap-4">
                         <div>
-                            <span class="bg-[#f59e0b] text-[#086358] text-[10px] font-black px-2.5 py-1 rounded-full uppercase">Unit UCR MWD Palu</span>
+                            <span class="bg-[#F4A261] text-[#122e22] text-[10px] font-black px-2.5 py-1 rounded-full uppercase">Unit UCR MWD Palu</span>
                             <h3 class="text-xl sm:text-2xl font-black mt-2">Matrix Aktivitas Keseluruhan MWC</h3>
-                            <p class="text-emerald-100 text-xs sm:text-sm mt-1">Menampilkan seluruh 26 indikator dari server secara utuh dan terstruktur.</p>
+                            <p class="text-[#FFF8EC]/90 text-xs sm:text-sm mt-1">Menampilkan seluruh 26 indikator tersinkronisasi antara aplikasi dan spreadsheet.</p>
                         </div>
                         <div class="flex flex-wrap gap-2 w-full md:w-auto justify-end items-center">
-                            <span id="syncIndicator" class="hidden text-[11px] bg-white/15 px-3 py-1.5 rounded-lg text-emerald-100 items-center gap-1.5">
+                            <span id="syncIndicator" class="hidden text-[11px] bg-white/15 px-3 py-1.5 rounded-lg text-[#FFF8EC] items-center gap-1.5">
                                 <i class="fa-solid fa-sync fa-spin"></i> Sinkronisasi...
                             </span>
-                            <button onclick="downloadGlobalPDF()" class="flex-1 md:flex-none px-4 py-2.5 bg-white hover:bg-emerald-50 text-[#0a7c6e] font-extrabold text-xs sm:text-sm rounded-xl shadow transition flex items-center justify-center gap-2 cursor-pointer">
-                                <i class="fa-solid fa-file-pdf text-rose-600"></i> Save PDF Grafik Global
+                            <button onclick="downloadGlobalPDF()" class="flex-1 md:flex-none px-4 py-2.5 bg-white hover:bg-[#FFF8EC] text-[#1B4332] font-extrabold text-xs sm:text-sm rounded-xl shadow transition flex items-center justify-center gap-2 cursor-pointer">
+                                <i class="fa-solid fa-file-pdf text-[#F4A261]"></i> Save PDF Grafik Global
                             </button>
-                            <button onclick="exportToExcelPro()" class="flex-1 md:flex-none px-4 py-2.5 bg-[#f59e0b] hover:bg-[#d98b04] text-[#086358] font-extrabold text-xs sm:text-sm rounded-xl shadow transition flex items-center justify-center gap-2">
+                            <button onclick="exportToExcelPro()" class="flex-1 md:flex-none px-4 py-2.5 bg-[#F4A261] hover:bg-[#d9823c] text-[#122e22] font-extrabold text-xs sm:text-sm rounded-xl shadow transition flex items-center justify-center gap-2">
                                 <i class="fa-solid fa-file-excel"></i> Ekspor Excel Pro
                             </button>
-                            <button onclick="loadMatrixData(true)" class="px-3 py-2.5 bg-white/10 hover:bg-white/20 text-white font-bold text-xs rounded-xl transition" title="Muat Ulang Paksa dari Server">
+                            <button onclick="loadMatrixData(true)" class="px-3 py-2.5 bg-white/15 hover:bg-white/25 text-white font-bold text-xs rounded-xl transition" title="Muat Ulang Paksa dari Server">
                                 <i class="fa-solid fa-arrows-rotate"></i>
                             </button>
                         </div>
                     </div>
 
                     <!-- FILTER DROPDOWN KARTU STATISTIK -->
-                    <div class="bg-white p-4 rounded-2xl shadow-sm border border-emerald-200 flex flex-col sm:flex-row justify-between items-center gap-3">
+                    <div class="bg-white p-4 rounded-2xl shadow-sm border border-[#40916C]/35 flex flex-col sm:flex-row justify-between items-center gap-3">
                         <div class="flex items-center gap-2.5 w-full sm:w-auto">
-                            <div class="w-9 h-9 rounded-xl bg-emerald-100 text-[#0a7c6e] flex items-center justify-center font-bold flex-shrink-0">
+                            <div class="w-9 h-9 rounded-xl bg-[#FFF8EC] border border-[#40916C]/40 text-[#1B4332] flex items-center justify-center font-bold flex-shrink-0">
                                 <i class="fa-solid fa-filter"></i>
                             </div>
                             <div>
-                                <h4 class="text-xs font-bold text-gray-700 uppercase">Filter Wilayah Kartu Statistik & Grafik</h4>
-                                <p class="text-[11px] text-gray-400">Pilih MWC untuk melihat fokus data & komposisi marhalah</p>
+                                <h4 class="text-xs font-bold text-[#1B4332] uppercase">Filter Wilayah Kartu Statistik & Grafik</h4>
+                                <p class="text-[11px] text-slate-500">Pilih MWC untuk melihat fokus data & komposisi marhalah</p>
                             </div>
                         </div>
                         <div class="w-full sm:w-72">
-                            <select id="mwcFilterDropdown" onchange="onMWCFilterChange(this.value)" class="w-full px-4 py-2.5 bg-slate-50 border border-emerald-300 rounded-xl font-bold text-xs text-[#0a7c6e] focus:ring-2 focus:ring-[#0a7c6e] outline-none shadow-sm cursor-pointer">
+                            <select id="mwcFilterDropdown" onchange="onMWCFilterChange(this.value)" class="w-full px-4 py-2.5 bg-[#FFF8EC] border border-[#40916C] rounded-xl font-bold text-xs text-[#1B4332] focus:ring-2 focus:ring-[#40916C] outline-none shadow-sm cursor-pointer">
                                 <option value="ALL">-- SEMUA MWC (TOTAL KOTA PALU) --</option>
                                 <option value="MWC Tawaeli">MWC Tawaeli</option>
                                 <option value="MWC Mantikulore">MWC Mantikulore</option>
@@ -201,54 +209,54 @@
 
                     <!-- KARTU STATISTIK UTAMA (5 KARTU TERMASUK TOTAL PENGURUS) -->
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
-                        <div class="bg-white p-4 rounded-2xl shadow-sm border border-amber-300 flex items-center gap-3">
-                            <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-lg font-black flex-shrink-0"><i class="fa-solid fa-user-tie"></i></div>
+                        <div class="bg-white p-4 rounded-2xl shadow-sm border border-[#F4A261]/60 flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-[#FFF8EC] border border-[#F4A261] text-[#d9823c] flex items-center justify-center text-lg font-black flex-shrink-0"><i class="fa-solid fa-user-tie"></i></div>
                             <div>
-                                <p id="labelStatPengurus" class="text-[10px] font-bold text-amber-700 uppercase tracking-wider">Total Pengurus</p>
-                                <h4 id="statTotalPengurus" class="text-lg font-black text-amber-700 mt-0.5">0</h4>
-                                <p id="subStatPengurus" class="text-[9px] text-gray-500 font-medium">Aktif: 0 | K. Aktif: 0</p>
+                                <p id="labelStatPengurus" class="text-[10px] font-bold text-[#d9823c] uppercase tracking-wider">Total Pengurus</p>
+                                <h4 id="statTotalPengurus" class="text-lg font-black text-[#d9823c] mt-0.5">0</h4>
+                                <p id="subStatPengurus" class="text-[9px] text-slate-500 font-medium">Aktif: 0 | K. Aktif: 0</p>
                             </div>
                         </div>
-                        <div class="bg-white p-4 rounded-2xl shadow-sm border border-emerald-300 flex items-center gap-3">
-                            <div class="w-10 h-10 rounded-xl bg-emerald-100 text-[#0a7c6e] flex items-center justify-center text-lg font-black flex-shrink-0"><i class="fa-solid fa-users"></i></div>
+                        <div class="bg-white p-4 rounded-2xl shadow-sm border border-[#1B4332]/40 flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-[#FFF8EC] border border-[#1B4332]/40 text-[#1B4332] flex items-center justify-center text-lg font-black flex-shrink-0"><i class="fa-solid fa-users"></i></div>
                             <div>
-                                <p id="labelStatDaiyah" class="text-[10px] font-bold text-[#0a7c6e] uppercase tracking-wider">Total Daiyah</p>
-                                <h4 id="statDaiyah" class="text-lg font-black text-[#0a7c6e] mt-0.5">0</h4>
+                                <p id="labelStatDaiyah" class="text-[10px] font-bold text-[#1B4332] uppercase tracking-wider">Total Daiyah</p>
+                                <h4 id="statDaiyah" class="text-lg font-black text-[#1B4332] mt-0.5">0</h4>
                             </div>
                         </div>
-                        <div class="bg-white p-4 rounded-2xl shadow-sm border border-gray-200 flex items-center gap-3">
-                            <div class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center text-lg font-black flex-shrink-0"><i class="fa-solid fa-id-card"></i></div>
+                        <div class="bg-white p-4 rounded-2xl shadow-sm border border-[#40916C]/40 flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-[#FFF8EC] border border-[#40916C]/40 text-[#40916C] flex items-center justify-center text-lg font-black flex-shrink-0"><i class="fa-solid fa-id-card"></i></div>
                             <div>
-                                <p id="labelStatTarif" class="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Total Kader Ta'rif</p>
-                                <h4 id="statKaderTarif" class="text-lg font-black text-indigo-600 mt-0.5">0</h4>
+                                <p id="labelStatTarif" class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Total Kader Ta'rif</p>
+                                <h4 id="statKaderTarif" class="text-lg font-black text-[#40916C] mt-0.5">0</h4>
                             </div>
                         </div>
-                        <div class="bg-white p-4 rounded-2xl shadow-sm border border-gray-200 flex items-center gap-3">
-                            <div class="w-10 h-10 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center text-lg font-black flex-shrink-0"><i class="fa-solid fa-user-check"></i></div>
+                        <div class="bg-white p-4 rounded-2xl shadow-sm border border-[#40916C]/40 flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-[#FFF8EC] border border-[#40916C]/40 text-[#1B4332] flex items-center justify-center text-lg font-black flex-shrink-0"><i class="fa-solid fa-user-check"></i></div>
                             <div>
-                                <p id="labelStatTakwin" class="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Total Kader Takwin</p>
-                                <h4 id="statKaderTakwin" class="text-lg font-black text-teal-700 mt-0.5">0</h4>
+                                <p id="labelStatTakwin" class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Total Kader Takwin</p>
+                                <h4 id="statKaderTakwin" class="text-lg font-black text-[#1B4332] mt-0.5">0</h4>
                             </div>
                         </div>
-                        <div class="bg-white p-4 rounded-2xl shadow-sm border border-gray-200 flex items-center gap-3">
-                            <div class="w-10 h-10 rounded-xl bg-orange-100 text-orange-600 flex items-center justify-center text-lg font-black flex-shrink-0"><i class="fa-solid fa-user-shield"></i></div>
+                        <div class="bg-white p-4 rounded-2xl shadow-sm border border-[#F4A261]/50 flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-[#FFF8EC] border border-[#F4A261] text-[#F4A261] flex items-center justify-center text-lg font-black flex-shrink-0"><i class="fa-solid fa-user-shield"></i></div>
                             <div>
-                                <p id="labelStatTanfidz" class="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Total Kader Tanfidz</p>
-                                <h4 id="statKaderTanfidz" class="text-lg font-black text-orange-600 mt-0.5">0</h4>
+                                <p id="labelStatTanfidz" class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Total Kader Tanfidz</p>
+                                <h4 id="statKaderTanfidz" class="text-lg font-black text-[#d9823c] mt-0.5">0</h4>
                             </div>
                         </div>
                     </div>
 
                     <!-- ANALITIK VISUAL LEVELISASI KADER & MARHALAH -->
-                    <div id="analyticsChartSection" class="bg-white rounded-2xl shadow-xl border border-gray-200 p-5 sm:p-6">
-                        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 border-b border-gray-100 pb-4 mb-5">
+                    <div id="analyticsChartSection" class="bg-white rounded-2xl shadow-xl border border-[#40916C]/30 p-5 sm:p-6">
+                        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 border-b border-slate-100 pb-4 mb-5">
                             <div>
-                                <span class="bg-emerald-100 text-[#0a7c6e] text-[10px] font-black px-2.5 py-0.5 rounded-full uppercase">Analitik Levelisasi & Piramida Kader</span>
-                                <h4 id="chartMainHeading" class="text-base sm:text-lg font-black text-gray-800 mt-1">Distribusi Kader Berdasarkan Marhalah per MWC & Keseluruhan</h4>
-                                <p id="chartSubHeading" class="text-xs text-gray-500">Perbandingan kader Ta'rif, Takwin, Tanfidz, dan Daiyah di seluruh wilayah MWD Palu.</p>
+                                <span class="bg-[#FFF8EC] border border-[#F4A261] text-[#1B4332] text-[10px] font-black px-2.5 py-0.5 rounded-full uppercase">Analitik Levelisasi & Piramida Kader</span>
+                                <h4 id="chartMainHeading" class="text-base sm:text-lg font-black text-[#1B4332] mt-1">Distribusi Kader Berdasarkan Marhalah per MWC & Keseluruhan</h4>
+                                <p id="chartSubHeading" class="text-xs text-slate-500">Perbandingan kader Ta'rif, Takwin, Tanfidz, dan Daiyah di seluruh wilayah MWD Palu.</p>
                             </div>
                             <div class="flex items-center gap-2 self-end sm:self-center">
-                                <span id="totalKaderBadge" class="px-3 py-1.5 bg-slate-100 text-slate-700 font-extrabold text-xs rounded-xl border border-slate-200">
+                                <span id="totalKaderBadge" class="px-3 py-1.5 bg-[#FFF8EC] text-[#1B4332] font-extrabold text-xs rounded-xl border border-[#40916C]/40">
                                     Total Marhalah: 0 Kader
                                 </span>
                             </div>
@@ -256,12 +264,12 @@
 
                         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-center">
                             <!-- Grafik Bar Perbandingan MWC / Detail Marhalah -->
-                            <div class="lg:col-span-2 bg-slate-50/70 p-4 rounded-xl border border-slate-200">
+                            <div class="lg:col-span-2 bg-[#FFF8EC]/70 p-4 rounded-xl border border-[#40916C]/25">
                                 <div class="flex justify-between items-center mb-2">
-                                    <h5 id="barChartTitle" class="text-xs font-bold text-[#0a7c6e] uppercase tracking-wider">
-                                        <i class="fa-solid fa-chart-column mr-1.5"></i> Komparasi Marhalah Antar MWC
+                                    <h5 id="barChartTitle" class="text-xs font-bold text-[#1B4332] uppercase tracking-wider">
+                                        <i class="fa-solid fa-chart-column mr-1.5 text-[#40916C]"></i> Komparasi Marhalah Antar MWC
                                     </h5>
-                                    <span class="text-[10px] text-gray-400 font-medium">Satuan: Orang / Kader</span>
+                                    <span class="text-[10px] text-slate-400 font-medium">Satuan: Orang / Kader</span>
                                 </div>
                                 <div class="relative h-72 w-full">
                                     <canvas id="mwcMarhalahBarChart"></canvas>
@@ -269,17 +277,17 @@
                             </div>
 
                             <!-- Grafik Donut Proporsi Keseluruhan / MWC Terpilih -->
-                            <div class="bg-slate-50/70 p-4 rounded-xl border border-slate-200 flex flex-col justify-between">
+                            <div class="bg-[#FFF8EC]/70 p-4 rounded-xl border border-[#40916C]/25 flex flex-col justify-between">
                                 <div class="flex justify-between items-center mb-2">
-                                    <h5 id="donutChartTitle" class="text-xs font-bold text-[#0a7c6e] uppercase tracking-wider">
-                                        <i class="fa-solid fa-chart-pie mr-1.5"></i> Proporsi Kader Marhalah
+                                    <h5 id="donutChartTitle" class="text-xs font-bold text-[#1B4332] uppercase tracking-wider">
+                                        <i class="fa-solid fa-chart-pie mr-1.5 text-[#40916C]"></i> Proporsi Kader Marhalah
                                     </h5>
-                                    <span class="text-[10px] text-gray-400 font-medium">Persentase (%)</span>
+                                    <span class="text-[10px] text-slate-400 font-medium">Persentase (%)</span>
                                 </div>
                                 <div class="relative h-60 w-full flex items-center justify-center">
                                     <canvas id="overallMarhalahDonutChart"></canvas>
                                 </div>
-                                <p class="text-[10px] text-center text-gray-500 mt-2">
+                                <p class="text-[10px] text-center text-slate-500 mt-2">
                                     Rasio struktur kaderisasi (Ta'rif &rarr; Takwin &rarr; Tanfidz)
                                 </p>
                             </div>
@@ -287,40 +295,40 @@
                     </div>
 
                     <div id="verticalMatrixContainer" class="space-y-6">
-                        <div class="text-center py-10 bg-white rounded-2xl shadow-sm border border-gray-200">
-                            <i class="fa-solid fa-spinner fa-spin text-3xl text-[#0a7c6e]"></i>
-                            <p class="text-gray-500 mt-2 text-sm">Memuat rekap data lengkap dari server...</p>
+                        <div class="text-center py-10 bg-white rounded-2xl shadow-sm border border-[#40916C]/30">
+                            <i class="fa-solid fa-spinner fa-spin text-3xl text-[#1B4332]"></i>
+                            <p class="text-slate-500 mt-2 text-sm">Memuat rekap data lengkap dari server...</p>
                         </div>
                     </div>
                 </div>
 
                 <!-- TOTAL KADER & AGREGAT SECTION -->
                 <div id="totalKaderSection" class="hidden space-y-6">
-                    <div class="bg-gradient-to-r from-[#086358] to-[#0a7c6e] text-white rounded-2xl p-6 shadow-lg flex flex-col md:flex-row justify-between items-center gap-4">
+                    <div class="bg-gradient-to-r from-[#1B4332] to-[#40916C] text-white rounded-2xl p-6 shadow-lg flex flex-col md:flex-row justify-between items-center gap-4">
                         <div>
-                            <span class="bg-[#f59e0b] text-[#086358] text-[10px] font-black px-2.5 py-1 rounded-full uppercase">Rekapitulasi Agregat Kota Palu</span>
+                            <span class="bg-[#F4A261] text-[#122e22] text-[10px] font-black px-2.5 py-1 rounded-full uppercase">Rekapitulasi Agregat Kota Palu</span>
                             <h3 class="text-xl sm:text-2xl font-black mt-2">Menu Total Kader & Agregat Parsial</h3>
-                            <p class="text-emerald-100 text-xs sm:text-sm mt-1">Akumulasi parsial seluruh item formulir dari seluruh wilayah MWC.</p>
+                            <p class="text-[#FFF8EC]/90 text-xs sm:text-sm mt-1">Akumulasi parsial seluruh item formulir dari seluruh wilayah MWC.</p>
                         </div>
-                        <button onclick="showMatrixDashboard()" class="px-4 py-2.5 bg-white/10 hover:bg-white/20 text-white font-bold text-xs rounded-xl transition">
+                        <button onclick="showMatrixDashboard()" class="px-4 py-2.5 bg-white/15 hover:bg-white/25 text-white font-bold text-xs rounded-xl transition">
                             <i class="fa-solid fa-arrow-left"></i> Kembali
                         </button>
                     </div>
-                    <div class="bg-white rounded-2xl shadow-xl border border-gray-200 p-6 sm:p-8">
-                        <h4 class="text-base font-bold text-[#0a7c6e] mb-4 flex items-center gap-2">
-                            <i class="fa-solid fa-calculator"></i> Rincian Akumulasi Masing-Masing MWC (Nomor 1 s.d. 26)
+                    <div class="bg-white rounded-2xl shadow-xl border border-[#40916C]/30 p-6 sm:p-8">
+                        <h4 class="text-base font-bold text-[#1B4332] mb-4 flex items-center gap-2">
+                            <i class="fa-solid fa-calculator text-[#40916C]"></i> Rincian Akumulasi Masing-Masing MWC (Nomor 1 s.d. 26)
                         </h4>
                         <div id="aggregateSummaryGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs"></div>
                     </div>
                 </div>
 
                 <!-- FORMULIR INPUT SECTION -->
-                <div id="inputSection" class="hidden bg-white shadow-xl rounded-2xl p-6 sm:p-8 border border-gray-200 mb-10">
-                    <div class="flex items-center justify-between mb-6 border-b pb-4">
-                        <h3 class="text-lg sm:text-xl font-bold text-[#0a7c6e] flex items-center gap-2">
-                            <i class="fa-solid fa-file-pen"></i> Form Pengisian Admin: <span id="formMwcName" class="text-[#ff6b35]"></span>
+                <div id="inputSection" class="hidden bg-white shadow-xl rounded-2xl p-6 sm:p-8 border border-[#40916C]/30 mb-10">
+                    <div class="flex items-center justify-between mb-6 border-b border-slate-100 pb-4">
+                        <h3 class="text-lg sm:text-xl font-bold text-[#1B4332] flex items-center gap-2">
+                            <i class="fa-solid fa-file-pen text-[#40916C]"></i> Form Pengisian Admin: <span id="formMwcName" class="text-[#F4A261]"></span>
                         </h3>
-                        <button type="button" onclick="showMatrixDashboard()" class="px-3 py-1.5 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-lg text-xs font-bold">
+                        <button type="button" onclick="showMatrixDashboard()" class="px-3 py-1.5 bg-[#FFF8EC] hover:bg-[#F4A261]/25 text-[#1B4332] border border-[#40916C]/30 rounded-lg text-xs font-bold">
                             <i class="fa-solid fa-arrow-left mr-1"></i> Batal / Kembali
                         </button>
                     </div>
@@ -330,120 +338,120 @@
                         
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
                             <div>
-                                <label class="block font-semibold text-gray-700 mb-1">1. Jumlah pengurus yg aktif :</label>
-                                <input type="number" id="p_aktif" min="0" value="0" required class="w-full px-4 py-2 rounded-lg border focus:ring-2 focus:ring-[#0a7c6e]">
+                                <label class="block font-semibold text-slate-700 mb-1">1. Jumlah pengurus yg aktif :</label>
+                                <input type="number" id="p_aktif" min="0" value="0" required class="w-full px-4 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-[#40916C] outline-none">
                             </div>
                             <div>
-                                <label class="block font-semibold text-gray-700 mb-1">2. Jumlah pengurus yang kurang aktif :</label>
-                                <input type="number" id="p_kurang_aktif" min="0" value="0" required class="w-full px-4 py-2 rounded-lg border focus:ring-2 focus:ring-[#0a7c6e]">
+                                <label class="block font-semibold text-slate-700 mb-1">2. Jumlah pengurus yang kurang aktif :</label>
+                                <input type="number" id="p_kurang_aktif" min="0" value="0" required class="w-full px-4 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-[#40916C] outline-none">
                             </div>
                             <div>
-                                <label class="block font-semibold text-gray-700 mb-1">3. Memiliki Layanan sosial dan Kesehatan (klinik) :</label>
-                                <select id="layanan_sosial" class="w-full px-4 py-2 rounded-lg border">
+                                <label class="block font-semibold text-slate-700 mb-1">3. Memiliki Layanan sosial dan Kesehatan (klinik) :</label>
+                                <select id="layanan_sosial" class="w-full px-4 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-[#40916C] outline-none">
                                     <option value="Tidak">Tidak</option>
                                     <option value="Ya">Ya</option>
                                 </select>
                             </div>
                             <div>
-                                <label class="block font-semibold text-gray-700 mb-1">4. Jumlah Daiyah :</label>
-                                <input type="number" id="jml_daiyah" min="0" value="0" class="w-full px-4 py-2 rounded-lg border">
+                                <label class="block font-semibold text-slate-700 mb-1">4. Jumlah Daiyah :</label>
+                                <input type="number" id="jml_daiyah" min="0" value="0" class="w-full px-4 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-[#40916C] outline-none">
                             </div>
                             <div>
-                                <label class="block font-semibold text-gray-700 mb-1">5. Jumlah kader Ta’rif :</label>
-                                <input type="number" id="kader_tarif" min="0" value="0" class="w-full px-4 py-2 rounded-lg border">
+                                <label class="block font-semibold text-slate-700 mb-1">5. Jumlah kader Ta’rif :</label>
+                                <input type="number" id="kader_tarif" min="0" value="0" class="w-full px-4 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-[#40916C] outline-none">
                             </div>
                             <div>
-                                <label class="block font-semibold text-gray-700 mb-1">6. Jumlah kader Takwin :</label>
-                                <input type="number" id="kader_takwin" min="0" value="0" class="w-full px-4 py-2 rounded-lg border">
+                                <label class="block font-semibold text-slate-700 mb-1">6. Jumlah kader Takwin :</label>
+                                <input type="number" id="kader_takwin" min="0" value="0" class="w-full px-4 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-[#40916C] outline-none">
                             </div>
                             <div>
-                                <label class="block font-semibold text-gray-700 mb-1">7. Jumlah Kader Tanfidz :</label>
-                                <input type="number" id="kader_tanfidz" min="0" value="0" class="w-full px-4 py-2 rounded-lg border">
+                                <label class="block font-semibold text-slate-700 mb-1">7. Jumlah Kader Tanfidz :</label>
+                                <input type="number" id="kader_tanfidz" min="0" value="0" class="w-full px-4 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-[#40916C] outline-none">
                             </div>
                             <div>
-                                <label class="block font-semibold text-gray-700 mb-1">8. Jumlah tenaga kesehatan (perawat, dokter, bidan) :</label>
-                                <input type="number" id="jml_nakes" min="0" value="0" class="w-full px-4 py-2 rounded-lg border">
+                                <label class="block font-semibold text-slate-700 mb-1">8. Jumlah tenaga kesehatan (perawat, dokter, bidan) :</label>
+                                <input type="number" id="jml_nakes" min="0" value="0" class="w-full px-4 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-[#40916C] outline-none">
                             </div>
                             <div>
-                                <label class="block font-semibold text-gray-700 mb-1">9. Jumlah Alumni Stiba :</label>
-                                <input type="number" id="alumni_stiba" min="0" value="0" class="w-full px-4 py-2 rounded-lg border">
+                                <label class="block font-semibold text-slate-700 mb-1">9. Jumlah Alumni Stiba :</label>
+                                <input type="number" id="alumni_stiba" min="0" value="0" class="w-full px-4 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-[#40916C] outline-none">
                             </div>
                             <div>
-                                <label class="block font-semibold text-gray-700 mb-1">10. Jumlah Muhaffidzah :</label>
-                                <input type="number" id="jml_muhaffidzah" min="0" value="0" class="w-full px-4 py-2 rounded-lg border">
+                                <label class="block font-semibold text-slate-700 mb-1">10. Jumlah Muhaffidzah :</label>
+                                <input type="number" id="jml_muhaffidzah" min="0" value="0" class="w-full px-4 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-[#40916C] outline-none">
                             </div>
                             <div>
-                                <label class="block font-semibold text-gray-700 mb-1">11. Jumlah MT :</label>
-                                <input type="number" id="jml_mt" min="0" value="0" class="w-full px-4 py-2 rounded-lg border">
+                                <label class="block font-semibold text-slate-700 mb-1">11. Jumlah MT :</label>
+                                <input type="number" id="jml_mt" min="0" value="0" class="w-full px-4 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-[#40916C] outline-none">
                             </div>
                             <div>
-                                <label class="block font-semibold text-gray-700 mb-1">12. Jumlah dirosa :</label>
-                                <input type="number" id="jml_dirosa" min="0" value="0" class="w-full px-4 py-2 rounded-lg border">
+                                <label class="block font-semibold text-slate-700 mb-1">12. Jumlah dirosa :</label>
+                                <input type="number" id="jml_dirosa" min="0" value="0" class="w-full px-4 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-[#40916C] outline-none">
                             </div>
                             <div class="md:col-span-2">
-                                <label class="block font-semibold text-gray-700 mb-1">13. Punya kantor/PDM/Sekret (Jika ada, tuliskan jika di sewa / punya sendiri) :</label>
-                                <input type="text" id="status_kantor" placeholder="Sewa / Punya Sendiri" class="w-full px-4 py-2 rounded-lg border">
+                                <label class="block font-semibold text-slate-700 mb-1">13. Punya kantor/PDM/Sekret (Jika ada, tuliskan jika di sewa / punya sendiri) :</label>
+                                <input type="text" id="status_kantor" placeholder="Sewa / Punya Sendiri" class="w-full px-4 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-[#40916C] outline-none">
                             </div>
                             <div>
-                                <label class="block font-semibold text-gray-700 mb-1">14. Memiliki Unit Usaha MWC :</label>
-                                <input type="text" id="unit_usaha" placeholder="Sebutkan jika ada" class="w-full px-4 py-2 rounded-lg border">
+                                <label class="block font-semibold text-slate-700 mb-1">14. Memiliki Unit Usaha MWC :</label>
+                                <input type="text" id="unit_usaha" placeholder="Sebutkan jika ada" class="w-full px-4 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-[#40916C] outline-none">
                             </div>
                             <div>
-                                <label class="block font-semibold text-gray-700 mb-1">15. Memiliki Media dakwah online :</label>
-                                <select id="media_online" class="w-full px-4 py-2 rounded-lg border">
+                                <label class="block font-semibold text-slate-700 mb-1">15. Memiliki Media dakwah online :</label>
+                                <select id="media_online" class="w-full px-4 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-[#40916C] outline-none">
                                     <option value="Tidak">Tidak</option>
                                     <option value="Ya">Ya</option>
                                 </select>
                             </div>
                             <div>
-                                <label class="block font-semibold text-gray-700 mb-1">16. Jenis media dakwah :</label>
-                                <input type="text" id="jenis_media" placeholder="IG, Telegram, dll" class="w-full px-4 py-2 rounded-lg border">
+                                <label class="block font-semibold text-slate-700 mb-1">16. Jenis media dakwah :</label>
+                                <input type="text" id="jenis_media" placeholder="IG, Telegram, dll" class="w-full px-4 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-[#40916C] outline-none">
                             </div>
                             <div>
-                                <label class="block font-semibold text-gray-700 mb-1">17. Memiliki hardware yang memadai (laptop/PC, kamera dll) :</label>
-                                <select id="hardware" class="w-full px-4 py-2 rounded-lg border">
+                                <label class="block font-semibold text-slate-700 mb-1">17. Memiliki hardware yang memadai (laptop/PC, kamera dll) :</label>
+                                <select id="hardware" class="w-full px-4 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-[#40916C] outline-none">
                                     <option value="Tidak">Tidak</option>
                                     <option value="Ya">Ya</option>
                                 </select>
                             </div>
                             <div>
-                                <label class="block font-semibold text-gray-700 mb-1">18. Jumlah murabbiyah tarif 1 dan 2 :</label>
-                                <input type="number" id="m_tarif" min="0" value="0" class="w-full px-4 py-2 rounded-lg border">
+                                <label class="block font-semibold text-slate-700 mb-1">18. Jumlah murabbiyah tarif 1 dan 2 :</label>
+                                <input type="number" id="m_tarif" min="0" value="0" class="w-full px-4 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-[#40916C] outline-none">
                             </div>
                             <div>
-                                <label class="block font-semibold text-gray-700 mb-1">19. Jumlah murabbiyah takwin :</label>
-                                <input type="number" id="m_takwin" min="0" value="0" class="w-full px-4 py-2 rounded-lg border">
+                                <label class="block font-semibold text-slate-700 mb-1">19. Jumlah murabbiyah takwin :</label>
+                                <input type="number" id="m_takwin" min="0" value="0" class="w-full px-4 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-[#40916C] outline-none">
                             </div>
                             <div>
-                                <label class="block font-semibold text-gray-700 mb-1">20. Jumlah donatur :</label>
-                                <input type="number" id="donatur" min="0" value="0" class="w-full px-4 py-2 rounded-lg border">
+                                <label class="block font-semibold text-slate-700 mb-1">20. Jumlah donatur :</label>
+                                <input type="number" id="donatur" min="0" value="0" class="w-full px-4 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-[#40916C] outline-none">
                             </div>
                             <div>
-                                <label class="block font-semibold text-gray-700 mb-1">21. Jumlah trainer Diklat Murabbiyah :</label>
-                                <input type="number" id="trainer_murabbiyah" min="0" value="0" class="w-full px-4 py-2 rounded-lg border">
+                                <label class="block font-semibold text-slate-700 mb-1">21. Jumlah trainer Diklat Murabbiyah :</label>
+                                <input type="number" id="trainer_murabbiyah" min="0" value="0" class="w-full px-4 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-[#40916C] outline-none">
                             </div>
                             <div>
-                                <label class="block font-semibold text-gray-700 mb-1">22. Jumlah kader yg mengikuti pelatihan Dirosa :</label>
-                                <input type="number" id="kader_dirosa" min="0" value="0" class="w-full px-4 py-2 rounded-lg border">
+                                <label class="block font-semibold text-slate-700 mb-1">22. Jumlah kader yg mengikuti pelatihan Dirosa :</label>
+                                <input type="number" id="kader_dirosa" min="0" value="0" class="w-full px-4 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-[#40916C] outline-none">
                             </div>
                             <div>
-                                <label class="block font-semibold text-gray-700 mb-1">23. Jumlah pengajar qur'an (mudarrisah) :</label>
-                                <input type="number" id="mudarrisah" min="0" value="0" class="w-full px-4 py-2 rounded-lg border">
+                                <label class="block font-semibold text-slate-700 mb-1">23. Jumlah pengajar qur'an (mudarrisah) :</label>
+                                <input type="number" id="mudarrisah" min="0" value="0" class="w-full px-4 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-[#40916C] outline-none">
                             </div>
                             <div>
-                                <label class="block font-semibold text-gray-700 mb-1">24. Jumlah pengurus yang telah mengikuti Diklat Manajemen Pengurus :</label>
-                                <input type="number" id="diklat_manajemen" min="0" value="0" class="w-full px-4 py-2 rounded-lg border">
+                                <label class="block font-semibold text-slate-700 mb-1">24. Jumlah pengurus yang telah mengikuti Diklat Manajemen Pengurus :</label>
+                                <input type="number" id="diklat_manajemen" min="0" value="0" class="w-full px-4 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-[#40916C] outline-none">
                             </div>
                             <div>
-                                <label class="block font-semibold text-gray-700 mb-1">25. Jumlah pengurus yang telah mengikuti Diklat Kepemimpinan :</label>
-                                <input type="number" id="diklat_kepemimpinan" min="0" value="0" class="w-full px-4 py-2 rounded-lg border">
+                                <label class="block font-semibold text-slate-700 mb-1">25. Jumlah pengurus yang telah mengikuti Diklat Kepemimpinan :</label>
+                                <input type="number" id="diklat_kepemimpinan" min="0" value="0" class="w-full px-4 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-[#40916C] outline-none">
                             </div>
                             <div>
-                                <label class="block font-semibold text-gray-700 mb-1">26. Jumlah tim tanggap sosial (Wahdah Peduli, Tim Peny. Jenazah, dll) :</label>
-                                <input type="number" id="tim_sosial" min="0" value="0" class="w-full px-4 py-2 rounded-lg border">
+                                <label class="block font-semibold text-slate-700 mb-1">26. Jumlah tim tanggap sosial (Wahdah Peduli, Tim Peny. Jenazah, dll) :</label>
+                                <input type="number" id="tim_sosial" min="0" value="0" class="w-full px-4 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-[#40916C] outline-none">
                             </div>
                         </div>
-                        <button type="submit" id="submitBtn" class="w-full bg-[#0a7c6e] hover:bg-[#086358] text-white font-bold py-3 rounded-xl shadow-lg transition text-sm">
+                        <button type="submit" id="submitBtn" class="w-full bg-[#1B4332] hover:bg-[#40916C] text-white font-bold py-3 rounded-xl shadow-lg transition text-sm">
                             <i class="fa-solid fa-paper-plane mr-2"></i> Kirim & Perbarui Data MWC
                         </button>
                     </form>
@@ -451,14 +459,14 @@
 
                 <!-- LOG AKTIVITAS SECTION -->
                 <div id="viewSection" class="hidden space-y-6">
-                    <div class="bg-white shadow-sm rounded-2xl p-6 border border-gray-200 flex flex-col sm:flex-row justify-between items-center gap-4">
+                    <div class="bg-white shadow-sm rounded-2xl p-6 border border-[#40916C]/30 flex flex-col sm:flex-row justify-between items-center gap-4">
                         <div>
-                            <h3 class="text-lg sm:text-xl font-bold text-[#0a7c6e]">Log Aktivitas: <span id="viewMwcName" class="text-[#ff6b35]"></span></h3>
-                            <p class="text-xs text-gray-500 mt-0.5">Riwayat pembaruan data wilayah.</p>
+                            <h3 class="text-lg sm:text-xl font-bold text-[#1B4332]">Log Aktivitas: <span id="viewMwcName" class="text-[#F4A261]"></span></h3>
+                            <p class="text-xs text-slate-500 mt-0.5">Riwayat pembaruan data wilayah.</p>
                         </div>
                         <div class="flex items-center gap-2">
-                            <button onclick="switchTab('input')" class="px-4 py-2 bg-[#0a7c6e] text-white rounded-lg text-xs font-semibold shadow"><i class="fa-solid fa-plus mr-1"></i> Form Baru</button>
-                            <button onclick="loadMatrixData(true)" class="px-4 py-2 bg-gray-100 text-gray-700 rounded-lg text-xs font-semibold shadow"><i class="fa-solid fa-rotate mr-1"></i> Muat Ulang</button>
+                            <button onclick="switchTab('input')" class="px-4 py-2 bg-[#1B4332] text-white rounded-lg text-xs font-semibold shadow"><i class="fa-solid fa-plus mr-1"></i> Form Baru</button>
+                            <button onclick="loadMatrixData(true)" class="px-4 py-2 bg-[#FFF8EC] text-[#1B4332] border border-[#40916C]/30 rounded-lg text-xs font-semibold shadow"><i class="fa-solid fa-rotate mr-1"></i> Muat Ulang</button>
                         </div>
                     </div>
                     <div id="historyContainer" class="space-y-6"></div>
@@ -468,15 +476,23 @@
         </main>
     </div>
 
-    <!-- JAVASCRIPT UTAMA (SIDEBAR INDIKATOR + SAVE PDF MULTI-HALAMAN RAPI & RINCIAN AKUMULASI MWC) -->
     <script>
-        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyfsLoph0p05qDLAut029mrEMr_Ma4J9Ztwv2OfpWP6EeGHcoKpqYoIZiCOTWSmSh68hw/exec";
+        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyQq9MoDf4pZ5oZ3GyJXzRsSbbLDSTY7fnTBltDsjibruN-lAe5U0NczO4RWkSez7ekxw/exec";
         const CACHE_KEY = "mwc_ucr_palu_data_v1";
         const CACHE_TIME_KEY = "mwc_ucr_palu_time_v1";
-        const CACHE_TTL = 5 * 60 * 1000; // 5 Menit cache valid
+        const CACHE_TTL = 5 * 60 * 1000;
         const MWC_LIST = ["MWC Tawaeli", "MWC Mantikulore", "MWC Palu Selatan", "MWC Tatanga", "MWC Ulujadi"];
 
-        // Pemetaan Kolom Spreadsheet <-> Field Payload Backend GAS
+        // Palet warna aplikasi (#1B4332, #40916C, #F4A261, #FFF8EC)
+        const PALETTE = {
+            forest: "#1B4332",
+            forestDark: "#122e22",
+            leaf: "#40916C",
+            amber: "#F4A261",
+            amberDark: "#d9823c",
+            cream: "#FFF8EC"
+        };
+
         const QUESTION_FIELD_MAP = [
             { field: "p_aktif", type: "number", label: "Jumlah pengurus yg aktif" },
             { field: "p_kurang_aktif", type: "number", label: "Jumlah pengurus yang kurang aktif" },
@@ -510,15 +526,11 @@
         let currentAdminPin = "";
         let cachedSpreadsheetData = [];
         let lastFetchTime = 0;
-
-        // Simpan PIN admin terverifikasi per MWC selama sesi browser aktif agar edit cepat & praktis
         let verifiedPinsByMWC = {};
 
-        // Instance Grafik Global
         let mwcBarChartInstance = null;
         let overallDonutChartInstance = null;
 
-        // 1. INISIALISASI CEPAT DENGAN LOCALSTORAGE
         window.addEventListener('DOMContentLoaded', function() {
             const savedData = localStorage.getItem(CACHE_KEY);
             const savedTime = Number(localStorage.getItem(CACHE_TIME_KEY)) || 0;
@@ -546,12 +558,12 @@
                 if (!dot) return;
                 const row = latestPerMWC[mwc];
                 const hasData = row && Object.keys(row).some(k =>
-                    !["rowIndex", "Timestamp", "Nama MWC"].includes(k) && String(row[k] ?? "").trim() !== ""
+                    !["rowIndex", "Timestamp", "Nama MWC", "_localUpdatedAt"].includes(k) && String(row[k] ?? "").trim() !== ""
                 );
                 if (hasData) {
-                    dot.className = "w-2.5 h-2.5 rounded-full bg-[#76ABAE] ring-2 ring-[#76ABAE]/35";
+                    dot.className = "w-2.5 h-2.5 rounded-full bg-[#40916C] ring-2 ring-[#FFF8EC]/50";
                 } else {
-                    dot.className = "w-2.5 h-2.5 rounded-full bg-[#FF5722] ring-2 ring-[#FF5722]/35";
+                    dot.className = "w-2.5 h-2.5 rounded-full bg-[#F4A261] ring-2 ring-[#F4A261]/35";
                 }
             });
         }
@@ -571,7 +583,7 @@
             }
             const targetNorm = itemMeta.label.trim().toLowerCase().replace(/[’']/g, "'");
             const matchedKey = Object.keys(rowData).find(k => {
-                if (["Timestamp", "Nama MWC", "rowIndex"].includes(k)) return false;
+                if (["Timestamp", "Nama MWC", "rowIndex", "_localUpdatedAt"].includes(k)) return false;
                 const kNorm = k.trim().toLowerCase().replace(/[’']/g, "'");
                 return kNorm === targetNorm || kNorm.includes(targetNorm) || targetNorm.includes(kNorm);
             });
@@ -586,7 +598,57 @@
             return ((part / total) * 100).toFixed(1) + "%";
         }
 
-        // HELPER EKSTRAKSI DATA MARHALAH (TA'RIF, TAKWIN, TANFIDZ) & PENGURUS PER MWC & KESELURUHAN
+        function mergeServerAndLocalData(serverRows, localRows) {
+            const serverArr = Array.isArray(serverRows) ? serverRows : [];
+            const localArr = Array.isArray(localRows) ? localRows : [];
+
+            const latestLocalByMWC = {};
+            localArr.forEach(r => {
+                if (r && r["Nama MWC"] && r["_localUpdatedAt"]) {
+                    const prev = latestLocalByMWC[r["Nama MWC"]];
+                    if (!prev || r["_localUpdatedAt"] >= prev["_localUpdatedAt"]) {
+                        latestLocalByMWC[r["Nama MWC"]] = r;
+                    }
+                }
+            });
+
+            const merged = [...serverArr];
+            Object.entries(latestLocalByMWC).forEach(([mwcName, localRow]) => {
+                const matchingServer = [...serverArr].reverse().find(s => s["Nama MWC"] === mwcName);
+                const serverTime = matchingServer && matchingServer["Timestamp"] ? new Date(matchingServer["Timestamp"]).getTime() : 0;
+                const localTime = localRow["_localUpdatedAt"] || 0;
+
+                if (!matchingServer || localTime >= serverTime) {
+                    const idx = merged.findIndex(x => x === matchingServer);
+                    if (idx >= 0) {
+                        merged[idx] = { ...matchingServer, ...localRow };
+                    } else {
+                        merged.push(localRow);
+                    }
+                }
+            });
+
+            return merged;
+        }
+
+        async function getSynchronizedDataForExport(forceSync = true) {
+            if (forceSync) {
+                try {
+                    const resp = await fetch(SCRIPT_URL);
+                    const freshRows = await resp.json();
+                    const merged = mergeServerAndLocalData(freshRows, cachedSpreadsheetData);
+                    cachedSpreadsheetData = merged;
+                    lastFetchTime = Date.now();
+                    localStorage.setItem(CACHE_KEY, JSON.stringify(cachedSpreadsheetData));
+                    localStorage.setItem(CACHE_TIME_KEY, String(lastFetchTime));
+                    updateSidebarMWCIndicators(cachedSpreadsheetData);
+                } catch (e) {
+                    // Pertahankan data lokal jika gagal mengambil data server
+                }
+            }
+            return cachedSpreadsheetData;
+        }
+
         function extractKaderMarhalahMetrics(data) {
             let latestPerMWC = {};
             if (Array.isArray(data)) {
@@ -622,6 +684,7 @@
                 };
 
                 for (const [key, value] of Object.entries(row)) {
+                    if (key === "_localUpdatedAt") continue;
                     let vNum = Number(value) || 0;
                     let kLower = key.toLowerCase();
                     if (kLower.includes("pengurus") && kLower.includes("kurang aktif")) {
@@ -655,7 +718,6 @@
             return { perMWC, totals, latestPerMWC };
         }
 
-        // HELPER RINCIAN AKUMULASI MASING-MASING MWC & SELURUH 26 ITEM
         function computeDetailedMWCAccumulations(data) {
             const { perMWC, totals, latestPerMWC } = extractKaderMarhalahMetrics(data);
 
@@ -731,7 +793,47 @@
             return { perMWC, perMWCDetail, perIndicatorAccumulation, totals, latestPerMWC };
         }
 
-        // FITUR EDIT LANGSUNG PADA KOLOM PERTANYAAN (INLINE QUICK EDIT UNTUK ADMIN)
+        function build26ItemsGridHTML(rowData, mwcName) {
+            if (!rowData) {
+                return `<div class="col-span-full text-center py-6 text-slate-400 italic">Belum ada data terekam untuk wilayah ini.</div>`;
+            }
+
+            return QUESTION_FIELD_MAP.map((meta, idx) => {
+                const num = idx + 1;
+                const val = getRowItemValue(rowData, meta, "-");
+                const displayVal = String(val ?? "").trim() !== "" ? val : "-";
+                const encodedKey = encodeURIComponent(meta.label);
+                const fullLabel = `${num}. ${meta.label}`;
+
+                return `
+                    <div class="bg-[#FFF8EC] hover:bg-[#F4A261]/15 transition p-3 rounded-xl border border-[#40916C]/30 shadow-sm flex flex-col justify-between group">
+                        <div class="flex items-start justify-between gap-2 mb-1">
+                            <span class="text-slate-600 font-semibold text-[11px] leading-snug">${fullLabel}</span>
+                            <button type="button" onclick="quickEditQuestion('${mwcName}', '${encodedKey}')" class="edit-question-btn flex-shrink-0 text-[#1B4332] hover:text-white bg-white hover:bg-[#1B4332] border border-[#40916C]/45 rounded-lg px-2 py-1 text-[10px] font-bold transition flex items-center gap-1 shadow-xs" title="Edit jawaban kolom ini">
+                                <i class="fa-solid fa-pen-to-square"></i>
+                                <span class="hidden sm:inline">Edit</span>
+                            </button>
+                        </div>
+                        <span class="font-black text-[#1B4332] text-sm">${displayVal}</span>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function buildPDF26ItemsHTML(rowData) {
+            return QUESTION_FIELD_MAP.map((meta, idx) => {
+                const num = idx + 1;
+                const val = getRowItemValue(rowData, meta, "-");
+                const displayVal = String(val ?? "").trim() !== "" ? val : "-";
+                return `
+                    <div style="background: #FFF8EC; padding: 6px 8px; border-radius: 6px; border: 1px solid #86b89f; break-inside: avoid; page-break-inside: avoid;">
+                        <div style="font-size: 8.6px; color: #475569; font-weight: 700; line-height: 1.3; margin-bottom: 2px;">${num}. ${meta.label}</div>
+                        <div style="font-size: 10px; color: #1B4332; font-weight: 900; line-height: 1.25;">${displayVal}</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
         async function quickEditQuestion(mwcName, encodedKey) {
             const columnKey = decodeURIComponent(encodedKey);
             let mwcRows = cachedSpreadsheetData.filter(item => item["Nama MWC"] === mwcName);
@@ -748,7 +850,7 @@
                     text: `Masukkan PIN Admin ${mwcName} untuk mengedit data langsung:`,
                     input: 'password',
                     inputPlaceholder: 'Masukkan PIN Wilayah',
-                    confirmButtonColor: '#0a7c6e',
+                    confirmButtonColor: PALETTE.forest,
                     showCancelButton: true,
                     cancelButtonText: 'Batal'
                 });
@@ -761,10 +863,10 @@
             const currentVal = latestRow[columnKey] !== undefined && latestRow[columnKey] !== null ? String(latestRow[columnKey]) : (meta.type === "number" ? "0" : "");
 
             let swalConfig = {
-                title: `<span class="text-[#0a7c6e] text-base font-black">Edit Data ${mwcName}</span>`,
-                html: `<div class="text-left text-xs font-bold text-gray-700 bg-slate-50 p-3 rounded-xl border border-slate-200 mb-2">${columnKey}</div>`,
+                title: `<span class="text-[#1B4332] text-base font-black">Edit Data ${mwcName}</span>`,
+                html: `<div class="text-left text-xs font-bold text-slate-700 bg-[#FFF8EC] p-3 rounded-xl border border-[#40916C]/40 mb-2">${columnKey}</div>`,
                 confirmButtonText: '<i class="fa-solid fa-check mr-1"></i> Simpan Perubahan',
-                confirmButtonColor: '#0a7c6e',
+                confirmButtonColor: PALETTE.forest,
                 showCancelButton: true,
                 cancelButtonText: 'Batal'
             };
@@ -791,9 +893,12 @@
                 payload[meta.field] = newValue;
             }
 
+            const nowIso = new Date().toISOString();
             const updatedRecord = { ...latestRow };
             updatedRecord[columnKey] = newValue;
-            updatedRecord["Timestamp"] = new Date().toISOString();
+            if (meta.label) updatedRecord[meta.label] = newValue;
+            updatedRecord["Timestamp"] = nowIso;
+            updatedRecord["_localUpdatedAt"] = Date.now();
 
             Swal.fire({
                 title: 'Menyimpan Koreksi...',
@@ -812,7 +917,7 @@
 
                 cachedSpreadsheetData.push(updatedRecord);
                 localStorage.setItem(CACHE_KEY, JSON.stringify(cachedSpreadsheetData));
-                lastFetchTime = 0;
+                localStorage.setItem(CACHE_TIME_KEY, String(Date.now()));
 
                 const currentFilter = document.getElementById('mwcFilterDropdown').value;
                 updateSidebarMWCIndicators(cachedSpreadsheetData);
@@ -875,7 +980,7 @@
             };
         }
 
-        // RENDER GRAFIK LEVELISASI KADER & MARHALAH (DONUT PROPORSI HANYA TA'RIF, TAKWIN, TANFIDZ)
+        // RENDER GRAFIK DENGAN PALET (#1B4332, #40916C, #F4A261)
         function renderKaderMarhalahCharts(data, filterMWC = "ALL") {
             if (typeof Chart === 'undefined') {
                 setTimeout(() => renderKaderMarhalahCharts(data, filterMWC), 150);
@@ -894,18 +999,18 @@
             if (mwcBarChartInstance) mwcBarChartInstance.destroy();
             if (overallDonutChartInstance) overallDonutChartInstance.destroy();
 
-            const palette = {
-                tarif: '#4f46e5',
-                takwin: '#0d9488',
-                tanfidz: '#ea580c',
-                daiyah: '#0a7c6e'
+            const chartPalette = {
+                tarif: PALETTE.forest,
+                takwin: PALETTE.leaf,
+                tanfidz: PALETTE.amber,
+                daiyah: PALETTE.amberDark
             };
 
             if (filterMWC === "ALL") {
                 document.getElementById('chartMainHeading').innerText = "Distribusi Kader Berdasarkan Marhalah per MWC & Keseluruhan";
                 document.getElementById('chartSubHeading').innerText = "Perbandingan kader Ta'rif, Takwin, Tanfidz, dan Daiyah di seluruh wilayah MWD Palu.";
-                document.getElementById('barChartTitle').innerHTML = `<i class="fa-solid fa-chart-column mr-1.5"></i> Komparasi Marhalah Antar MWC`;
-                document.getElementById('donutChartTitle').innerHTML = `<i class="fa-solid fa-chart-pie mr-1.5"></i> Proporsi Kader Marhalah`;
+                document.getElementById('barChartTitle').innerHTML = `<i class="fa-solid fa-chart-column mr-1.5 text-[#40916C]"></i> Komparasi Marhalah Antar MWC`;
+                document.getElementById('donutChartTitle').innerHTML = `<i class="fa-solid fa-chart-pie mr-1.5 text-[#40916C]"></i> Proporsi Kader Marhalah`;
                 document.getElementById('totalKaderBadge').innerText = `Total Marhalah: ${totals.totalMarhalah.toLocaleString('id-ID')} Kader`;
 
                 const labels = MWC_LIST.map(m => m.replace("MWC ", ""));
@@ -919,10 +1024,10 @@
                     data: {
                         labels: labels,
                         datasets: [
-                            { label: "Kader Ta'rif", data: dataTarif, backgroundColor: palette.tarif, borderRadius: 5 },
-                            { label: "Kader Takwin", data: dataTakwin, backgroundColor: palette.takwin, borderRadius: 5 },
-                            { label: "Kader Tanfidz", data: dataTanfidz, backgroundColor: palette.tanfidz, borderRadius: 5 },
-                            { label: "Daiyah", data: dataDaiyah, backgroundColor: palette.daiyah, borderRadius: 5 }
+                            { label: "Kader Ta'rif", data: dataTarif, backgroundColor: chartPalette.tarif, borderRadius: 5 },
+                            { label: "Kader Takwin", data: dataTakwin, backgroundColor: chartPalette.takwin, borderRadius: 5 },
+                            { label: "Kader Tanfidz", data: dataTanfidz, backgroundColor: chartPalette.tanfidz, borderRadius: 5 },
+                            { label: "Daiyah", data: dataDaiyah, backgroundColor: chartPalette.daiyah, borderRadius: 5 }
                         ]
                     },
                     options: {
@@ -935,13 +1040,13 @@
                                 anchor: 'end',
                                 align: 'top',
                                 offset: -2,
-                                color: '#1f2937',
+                                color: PALETTE.forestDark,
                                 font: { size: 9, weight: 'bold' },
                                 formatter: (val) => val > 0 ? val : ''
                             }
                         },
                         scales: {
-                            y: { beginAtZero: true, ticks: { precision: 0, font: { size: 10 } }, grid: { color: '#e2e8f0' } },
+                            y: { beginAtZero: true, ticks: { precision: 0, font: { size: 10 } }, grid: { color: '#e6efe9' } },
                             x: { ticks: { font: { size: 11, weight: 'bold' } }, grid: { display: false } }
                         }
                     }
@@ -953,7 +1058,7 @@
                         labels: ["Ta'rif", "Takwin", "Tanfidz"],
                         datasets: [{
                             data: [totals.tarif, totals.takwin, totals.tanfidz],
-                            backgroundColor: [palette.tarif, palette.takwin, palette.tanfidz],
+                            backgroundColor: [chartPalette.tarif, chartPalette.leaf, chartPalette.amber],
                             borderWidth: 2,
                             borderColor: '#ffffff'
                         }]
@@ -981,8 +1086,8 @@
                 const m = perMWC[filterMWC] || { tarif: 0, takwin: 0, tanfidz: 0, daiyah: 0, totalMarhalah: 0 };
                 document.getElementById('chartMainHeading').innerText = `Profil Kader & Marhalah Wilayah: ${filterMWC}`;
                 document.getElementById('chartSubHeading').innerText = `Rincian jumlah kader per jenjang marhalah dan daiyah khusus wilayah ${filterMWC}.`;
-                document.getElementById('barChartTitle').innerHTML = `<i class="fa-solid fa-chart-column mr-1.5"></i> Komposisi Marhalah (${filterMWC})`;
-                document.getElementById('donutChartTitle').innerHTML = `<i class="fa-solid fa-chart-pie mr-1.5"></i> Rasio Marhalah (${filterMWC})`;
+                document.getElementById('barChartTitle').innerHTML = `<i class="fa-solid fa-chart-column mr-1.5 text-[#40916C]"></i> Komposisi Marhalah (${filterMWC})`;
+                document.getElementById('donutChartTitle').innerHTML = `<i class="fa-solid fa-chart-pie mr-1.5 text-[#40916C]"></i> Rasio Marhalah (${filterMWC})`;
                 document.getElementById('totalKaderBadge').innerText = `Total Marhalah ${filterMWC.replace("MWC ", "")}: ${m.totalMarhalah.toLocaleString('id-ID')} Kader`;
 
                 mwcBarChartInstance = new Chart(barCtx, {
@@ -992,7 +1097,7 @@
                         datasets: [{
                             label: `Jumlah Kader (${filterMWC})`,
                             data: [m.tarif, m.takwin, m.tanfidz, m.daiyah],
-                            backgroundColor: [palette.tarif, palette.takwin, palette.tanfidz, palette.daiyah],
+                            backgroundColor: [chartPalette.tarif, chartPalette.takwin, chartPalette.tanfidz, chartPalette.daiyah],
                             borderRadius: 8,
                             barThickness: 48
                         }]
@@ -1006,13 +1111,13 @@
                             datalabels: {
                                 anchor: 'end',
                                 align: 'top',
-                                color: '#111827',
+                                color: PALETTE.forestDark,
                                 font: { size: 11, weight: 'bold' },
                                 formatter: (val) => val
                             }
                         },
                         scales: {
-                            y: { beginAtZero: true, ticks: { precision: 0, font: { size: 10 } }, grid: { color: '#e2e8f0' } },
+                            y: { beginAtZero: true, ticks: { precision: 0, font: { size: 10 } }, grid: { color: '#e6efe9' } },
                             x: { ticks: { font: { size: 11, weight: 'bold' } }, grid: { display: false } }
                         }
                     }
@@ -1024,7 +1129,7 @@
                         labels: ["Ta'rif", "Takwin", "Tanfidz"],
                         datasets: [{
                             data: [m.tarif, m.takwin, m.tanfidz],
-                            backgroundColor: [palette.tarif, palette.takwin, palette.tanfidz],
+                            backgroundColor: [chartPalette.tarif, chartPalette.leaf, chartPalette.amber],
                             borderWidth: 2,
                             borderColor: '#ffffff'
                         }]
@@ -1051,19 +1156,18 @@
             }
         }
 
-        // MEMBUAT GAMBAR GRAFIK HIGH-RES UNTUK DISISIPKAN KE DALAM PDF
-        function generateChartImageForPDF(mode = "GLOBAL", targetMWC = "") {
-            const { perMWC, totals } = extractKaderMarhalahMetrics(cachedSpreadsheetData);
+        function generateChartImageForPDF(sourceData, mode = "GLOBAL", targetMWC = "") {
+            const { perMWC, totals } = extractKaderMarhalahMetrics(sourceData);
             const offCanvas = document.createElement('canvas');
             offCanvas.width = 960;
             offCanvas.height = 360;
             const ctx = offCanvas.getContext('2d');
 
-            const palette = {
-                tarif: '#4f46e5',
-                takwin: '#0d9488',
-                tanfidz: '#ea580c',
-                daiyah: '#0a7c6e'
+            const chartPalette = {
+                tarif: PALETTE.forest,
+                takwin: PALETTE.leaf,
+                tanfidz: PALETTE.amber,
+                daiyah: PALETTE.amberDark
             };
 
             let tempChart = null;
@@ -1073,10 +1177,10 @@
                     data: {
                         labels: MWC_LIST.map(m => m.replace("MWC ", "")),
                         datasets: [
-                            { label: `Kader Ta'rif (Total: ${totals.tarif})`, data: MWC_LIST.map(m => perMWC[m].tarif), backgroundColor: palette.tarif, borderRadius: 4 },
-                            { label: `Kader Takwin (Total: ${totals.takwin})`, data: MWC_LIST.map(m => perMWC[m].takwin), backgroundColor: palette.takwin, borderRadius: 4 },
-                            { label: `Kader Tanfidz (Total: ${totals.tanfidz})`, data: MWC_LIST.map(m => perMWC[m].tanfidz), backgroundColor: palette.tanfidz, borderRadius: 4 },
-                            { label: `Daiyah (Total: ${totals.daiyah})`, data: MWC_LIST.map(m => perMWC[m].daiyah), backgroundColor: palette.daiyah, borderRadius: 4 }
+                            { label: `Kader Ta'rif (Total: ${totals.tarif})`, data: MWC_LIST.map(m => perMWC[m].tarif), backgroundColor: chartPalette.tarif, borderRadius: 4 },
+                            { label: `Kader Takwin (Total: ${totals.takwin})`, data: MWC_LIST.map(m => perMWC[m].takwin), backgroundColor: chartPalette.takwin, borderRadius: 4 },
+                            { label: `Kader Tanfidz (Total: ${totals.tanfidz})`, data: MWC_LIST.map(m => perMWC[m].tanfidz), backgroundColor: chartPalette.tanfidz, borderRadius: 4 },
+                            { label: `Daiyah (Total: ${totals.daiyah})`, data: MWC_LIST.map(m => perMWC[m].daiyah), backgroundColor: chartPalette.daiyah, borderRadius: 4 }
                         ]
                     },
                     options: {
@@ -1087,14 +1191,14 @@
                                 display: true,
                                 text: `GRAFIK SEBARAN KADER & MARHALAH SELURUH MWC (TOTAL MARHALAH: ${totals.totalMarhalah} KADER)`,
                                 font: { size: 14, weight: 'bold' },
-                                color: '#086358'
+                                color: PALETTE.forestDark
                             },
                             legend: { position: 'top', labels: { font: { size: 12, weight: 'bold' } } },
                             datalabels: {
                                 anchor: 'end',
                                 align: 'top',
                                 offset: -2,
-                                color: '#111827',
+                                color: PALETTE.forestDark,
                                 font: { size: 11, weight: 'bold' },
                                 formatter: (v) => v
                             }
@@ -1114,7 +1218,7 @@
                         datasets: [{
                             label: `Jumlah Kader ${targetMWC}`,
                             data: [m.tarif, m.takwin, m.tanfidz, m.daiyah],
-                            backgroundColor: [palette.tarif, palette.takwin, palette.tanfidz, palette.daiyah],
+                            backgroundColor: [chartPalette.tarif, chartPalette.takwin, chartPalette.tanfidz, chartPalette.daiyah],
                             borderRadius: 6,
                             barThickness: 65
                         }]
@@ -1128,14 +1232,14 @@
                                 display: true,
                                 text: `GRAFIK PROFIL KADER & MARHALAH - ${targetMWC.toUpperCase()} (TOTAL MARHALAH: ${m.totalMarhalah} KADER)`,
                                 font: { size: 14, weight: 'bold' },
-                                color: '#086358'
+                                color: PALETTE.forestDark
                             },
                             legend: { display: false },
                             datalabels: {
                                 anchor: 'end',
                                 align: 'right',
                                 offset: 4,
-                                color: '#111827',
+                                color: PALETTE.forestDark,
                                 font: { size: 12, weight: 'bold' },
                                 formatter: (v) => `${v} Orang`
                             }
@@ -1153,15 +1257,14 @@
             return imgDataUrl;
         }
 
-        // MEMBUAT GAMBAR GRAFIK DONUT PROPORSI KADER (TA'RIF, TAKWIN, TANFIDZ) PER MWC KOTA PALU UNTUK HALAMAN 2 PDF
-        function generateProportionChartForPDF() {
-            const { perMWC, totals } = extractKaderMarhalahMetrics(cachedSpreadsheetData);
+        function generateProportionChartForPDF(sourceData) {
+            const { perMWC, totals } = extractKaderMarhalahMetrics(sourceData);
             const offCanvas = document.createElement('canvas');
             offCanvas.width = 480;
             offCanvas.height = 320;
             const ctx = offCanvas.getContext('2d');
 
-            const mwcColors = ['#0a7c6e', '#4f46e5', '#0d9488', '#ea580c', '#d97706'];
+            const mwcColors = [PALETTE.forest, PALETTE.leaf, PALETTE.amber, PALETTE.forestDark, PALETTE.amberDark];
             const values = MWC_LIST.map(m => perMWC[m].totalMarhalah);
             const labels = MWC_LIST.map(m => {
                 const shortName = m.replace("MWC ", "");
@@ -1189,7 +1292,7 @@
                             display: true,
                             text: "PROPORSI KADER (TA'RIF, TAKWIN, TANFIDZ) PER MWC",
                             font: { size: 11.5, weight: 'bold' },
-                            color: '#086358'
+                            color: PALETTE.forestDark
                         },
                         legend: {
                             position: 'bottom',
@@ -1213,9 +1316,8 @@
             return imgUrl;
         }
 
-        // HELPER BLOK PROPORSI KADER (TA'RIF, TAKWIN, TANFIDZ) PER MWC (HURUF JELAS & RAPI DI PRINT / HP)
-        function buildMWCProportionPage2HTML(perMWC, totals, highlightMWC = "", pageTitle = "PROPORSI KADER (TA'RIF, TAKWIN, TANFIDZ) PER MWC") {
-            const propChartImg = generateProportionChartForPDF();
+        function buildMWCProportionPage2HTML(sourceData, perMWC, totals, highlightMWC = "", pageTitle = "PROPORSI KADER (TA'RIF, TAKWIN, TANFIDZ) PER MWC") {
+            const propChartImg = generateProportionChartForPDF(sourceData);
 
             const rowsHtml = MWC_LIST.map(mwc => {
                 const m = perMWC[mwc];
@@ -1227,25 +1329,25 @@
                 const isSelected = highlightMWC && mwc === highlightMWC;
 
                 return `
-                    <tr style="break-inside: avoid; page-break-inside: avoid; ${isSelected ? 'background: #ecfdf5;' : ''}">
-                        <td style="padding: 8px 10px; border: 1px solid #cbd5e1; font-weight: 800; color: #086358; font-size: 9.5px;">
-                            ${mwc} ${isSelected ? '<span style="background:#0a7c6e;color:#fff;font-size:8px;padding:2px 6px;border-radius:4px;margin-left:4px;">TERPILIH</span>' : ''}
+                    <tr style="break-inside: avoid; page-break-inside: avoid; ${isSelected ? 'background: #eef7f2;' : ''}">
+                        <td style="padding: 8px 10px; border: 1px solid #cbd5e1; font-weight: 800; color: #1B4332; font-size: 9.5px;">
+                            ${mwc} ${isSelected ? '<span style="background:#1B4332;color:#FFF8EC;font-size:8px;padding:2px 6px;border-radius:4px;margin-left:4px;">TERPILIH</span>' : ''}
                         </td>
-                        <td style="padding: 8px 10px; border: 1px solid #cbd5e1; text-align: right; font-weight: 700; color: #4338ca; font-size: 9.5px;">
+                        <td style="padding: 8px 10px; border: 1px solid #cbd5e1; text-align: right; font-weight: 700; color: #1B4332; font-size: 9.5px;">
                             ${m.tarif} <span style="color:#64748b;font-weight:600;">(${pctTarif})</span>
                         </td>
-                        <td style="padding: 8px 10px; border: 1px solid #cbd5e1; text-align: right; font-weight: 700; color: #0f766e; font-size: 9.5px;">
+                        <td style="padding: 8px 10px; border: 1px solid #cbd5e1; text-align: right; font-weight: 700; color: #40916C; font-size: 9.5px;">
                             ${m.takwin} <span style="color:#64748b;font-weight:600;">(${pctTakwin})</span>
                         </td>
-                        <td style="padding: 8px 10px; border: 1px solid #cbd5e1; text-align: right; font-weight: 700; color: #c2410c; font-size: 9.5px;">
+                        <td style="padding: 8px 10px; border: 1px solid #cbd5e1; text-align: right; font-weight: 700; color: #d9823c; font-size: 9.5px;">
                             ${m.tanfidz} <span style="color:#64748b;font-weight:600;">(${pctTanfidz})</span>
                         </td>
                         <td style="padding: 8px 10px; border: 1px solid #cbd5e1; font-size: 9.5px;">
                             <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
                                 <div style="flex: 1; height: 10px; background: #e2e8f0; border-radius: 99px; overflow: hidden;">
-                                    <div style="width: ${barWidth.toFixed(1)}%; height: 100%; background: ${isSelected ? '#f59e0b' : '#0a7c6e'};"></div>
+                                    <div style="width: ${barWidth.toFixed(1)}%; height: 100%; background: ${isSelected ? '#F4A261' : '#40916C'};"></div>
                                 </div>
-                                <span style="font-weight: 900; color: #064e3b; min-width: 92px; text-align: right;">${m.totalMarhalah} (${pctMarhalah})</span>
+                                <span style="font-weight: 900; color: #1B4332; min-width: 92px; text-align: right;">${m.totalMarhalah} (${pctMarhalah})</span>
                             </div>
                         </td>
                     </tr>
@@ -1254,17 +1356,17 @@
 
             return `
                 <div class="pdf-page-break" style="padding-top: 4px;">
-                    <div style="text-align: center; margin-bottom: 12px; border-bottom: 2.5px solid #0a7c6e; padding-bottom: 8px;">
-                        <h2 style="color: #0a7c6e; font-size: 14px; font-weight: 900; margin: 0 0 4px 0; text-transform: uppercase; letter-spacing: 0.4px;">${pageTitle}</h2>
+                    <div style="text-align: center; margin-bottom: 12px; border-bottom: 2.5px solid #1B4332; padding-bottom: 8px;">
+                        <h2 style="color: #1B4332; font-size: 14px; font-weight: 900; margin: 0 0 4px 0; text-transform: uppercase; letter-spacing: 0.4px;">${pageTitle}</h2>
                         <p style="font-size: 9.5px; color: #475569; font-weight: 700; margin: 0;">Unit UCR - Muslimah Wahdah Islamiyah Daerah (MWD) Kota Palu</p>
                     </div>
 
-                    <div style="border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px; background: #f8fafc;">
+                    <div style="border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px; background: #FFF8EC;">
                         <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #cbd5e1; padding-bottom: 8px; margin-bottom: 12px;">
-                            <h3 style="font-size: 11px; font-weight: 900; color: #086358; text-transform: uppercase; margin: 0;">
+                            <h3 style="font-size: 11px; font-weight: 900; color: #1B4332; text-transform: uppercase; margin: 0;">
                                 PROPORSI KADER (TA'RIF, TAKWIN, TANFIDZ) PER MWC
                             </h3>
-                            <span style="font-size: 9px; font-weight: 800; color: #0a7c6e; background: #d1fae5; padding: 4px 10px; border-radius: 99px;">
+                            <span style="font-size: 9px; font-weight: 800; color: #122e22; background: #F4A261; padding: 4px 10px; border-radius: 99px;">
                                 Total Kader Marhalah: ${totals.totalMarhalah} Kader
                             </span>
                         </div>
@@ -1275,22 +1377,22 @@
 
                         <table style="width: 100%; border-collapse: collapse; background: #ffffff; line-height: 1.35;">
                             <thead>
-                                <tr style="background: #086358; color: #ffffff;">
-                                    <th style="padding: 8px 10px; border: 1px solid #064f45; text-align: left; font-size: 9.5px;">Wilayah MWC</th>
-                                    <th style="padding: 8px 10px; border: 1px solid #064f45; text-align: right; font-size: 9.5px;">Kader Ta'rif</th>
-                                    <th style="padding: 8px 10px; border: 1px solid #064f45; text-align: right; font-size: 9.5px;">Kader Takwin</th>
-                                    <th style="padding: 8px 10px; border: 1px solid #064f45; text-align: right; font-size: 9.5px;">Kader Tanfidz</th>
-                                    <th style="padding: 8px 10px; border: 1px solid #064f45; text-align: left; font-size: 9.5px;">Proporsi Kader per MWC</th>
+                                <tr style="background: #1B4332; color: #ffffff;">
+                                    <th style="padding: 8px 10px; border: 1px solid #122e22; text-align: left; font-size: 9.5px;">Wilayah MWC</th>
+                                    <th style="padding: 8px 10px; border: 1px solid #122e22; text-align: right; font-size: 9.5px;">Kader Ta'rif</th>
+                                    <th style="padding: 8px 10px; border: 1px solid #122e22; text-align: right; font-size: 9.5px;">Kader Takwin</th>
+                                    <th style="padding: 8px 10px; border: 1px solid #122e22; text-align: right; font-size: 9.5px;">Kader Tanfidz</th>
+                                    <th style="padding: 8px 10px; border: 1px solid #122e22; text-align: left; font-size: 9.5px;">Proporsi Kader per MWC</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 ${rowsHtml}
-                                <tr style="background: #fef3c7; font-weight: 900; break-inside: avoid;">
-                                    <td style="padding: 8px 10px; border: 1px solid #cbd5e1; color: #78350f; font-size: 9.5px;">TOTAL MWD PALU</td>
-                                    <td style="padding: 8px 10px; border: 1px solid #cbd5e1; text-align: right; color: #312e81; font-size: 9.5px;">${totals.tarif} (100%)</td>
-                                    <td style="padding: 8px 10px; border: 1px solid #cbd5e1; text-align: right; color: #134e4a; font-size: 9.5px;">${totals.takwin} (100%)</td>
-                                    <td style="padding: 8px 10px; border: 1px solid #cbd5e1; text-align: right; color: #7c2d12; font-size: 9.5px;">${totals.tanfidz} (100%)</td>
-                                    <td style="padding: 8px 10px; border: 1px solid #cbd5e1; text-align: right; color: #78350f; font-size: 9.5px;">${totals.totalMarhalah} (100%)</td>
+                                <tr style="background: #FFF8EC; font-weight: 900; break-inside: avoid;">
+                                    <td style="padding: 8px 10px; border: 1px solid #cbd5e1; color: #1B4332; font-size: 9.5px;">TOTAL MWD PALU</td>
+                                    <td style="padding: 8px 10px; border: 1px solid #cbd5e1; text-align: right; color: #1B4332; font-size: 9.5px;">${totals.tarif} (100%)</td>
+                                    <td style="padding: 8px 10px; border: 1px solid #cbd5e1; text-align: right; color: #40916C; font-size: 9.5px;">${totals.takwin} (100%)</td>
+                                    <td style="padding: 8px 10px; border: 1px solid #cbd5e1; text-align: right; color: #d9823c; font-size: 9.5px;">${totals.tanfidz} (100%)</td>
+                                    <td style="padding: 8px 10px; border: 1px solid #cbd5e1; text-align: right; color: #1B4332; font-size: 9.5px;">${totals.totalMarhalah} (100%)</td>
                                 </tr>
                             </tbody>
                         </table>
@@ -1299,7 +1401,6 @@
             `;
         }
 
-        // HALAMAN RINCIAN AKUMULASI MASING-MASING MWC & 26 ITEM (TERTATA RAPI MULTI-HALAMAN)
         function buildMWCAccumulationPagesHTML(detailObj, focusMWC = "") {
             const { perMWCDetail, perIndicatorAccumulation, totals } = detailObj;
 
@@ -1307,31 +1408,31 @@
                 const d = perMWCDetail[mwcName];
                 const isFocus = focusMWC && focusMWC === mwcName;
                 return `
-                    <div style="border: ${isFocus ? '2px solid #0a7c6e' : '1px solid #cbd5e1'}; background: ${isFocus ? '#ecfdf5' : '#ffffff'}; border-radius: 8px; padding: 9px 11px; margin-bottom: 8px; break-inside: avoid; page-break-inside: avoid;">
+                    <div style="border: ${isFocus ? '2px solid #1B4332' : '1px solid #cbd5e1'}; background: ${isFocus ? '#eef7f2' : '#ffffff'}; border-radius: 8px; padding: 9px 11px; margin-bottom: 8px; break-inside: avoid; page-break-inside: avoid;">
                         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
-                            <span style="font-size: 10.5px; font-weight: 900; color: #086358;">
-                                ${mwcName} ${isFocus ? '<span style="background:#f59e0b;color:#086358;font-size:8px;padding:2px 6px;border-radius:4px;margin-left:5px;">WILAYAH ANDA</span>' : ''}
+                            <span style="font-size: 10.5px; font-weight: 900; color: #1B4332;">
+                                ${mwcName} ${isFocus ? '<span style="background:#F4A261;color:#122e22;font-size:8px;padding:2px 6px;border-radius:4px;margin-left:5px;">WILAYAH ANDA</span>' : ''}
                             </span>
-                            <span style="font-size: 9px; font-weight: 800; color: #0a7c6e; background: #d1fae5; padding: 2px 8px; border-radius: 99px;">
+                            <span style="font-size: 9px; font-weight: 800; color: #1B4332; background: #FFF8EC; border: 1px solid #40916C; padding: 2px 8px; border-radius: 99px;">
                                 Terisi: ${d.filledCount}/${d.totalItems} Item
                             </span>
                         </div>
                         <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; font-size: 9px;">
-                            <div style="background: #fffbeb; padding: 5px 7px; border-radius: 5px; border: 1px solid #fde68a;">
-                                <div style="color: #b45309; font-weight: 700;">Pengurus</div>
-                                <div style="font-weight: 900; color: #78350f; font-size: 10px;">${d.totalPengurus} <span style="font-size:8px;color:#475569;">(Aktif: ${d.pengurusAktif})</span></div>
+                            <div style="background: #FFF8EC; padding: 5px 7px; border-radius: 5px; border: 1px solid #F4A261;">
+                                <div style="color: #d9823c; font-weight: 700;">Pengurus</div>
+                                <div style="font-weight: 900; color: #1B4332; font-size: 10px;">${d.totalPengurus} <span style="font-size:8px;color:#475569;">(Aktif: ${d.pengurusAktif})</span></div>
                             </div>
-                            <div style="background: #f8fafc; padding: 5px 7px; border-radius: 5px; border: 1px solid #e2e8f0;">
-                                <div style="color: #475569; font-weight: 700;">Kader Marhalah</div>
-                                <div style="font-weight: 900; color: #086358; font-size: 10px;">${d.totalMarhalah} <span style="font-size:8px;color:#0f766e;">(${formatPct(d.totalMarhalah, totals.totalMarhalah)})</span></div>
+                            <div style="background: #FFF8EC; padding: 5px 7px; border-radius: 5px; border: 1px solid #40916C;">
+                                <div style="color: #1B4332; font-weight: 700;">Kader Marhalah</div>
+                                <div style="font-weight: 900; color: #40916C; font-size: 10px;">${d.totalMarhalah} <span style="font-size:8px;color:#1B4332;">(${formatPct(d.totalMarhalah, totals.totalMarhalah)})</span></div>
                             </div>
-                            <div style="background: #f0fdf4; padding: 5px 7px; border-radius: 5px; border: 1px solid #bbf7d0;">
-                                <div style="color: #047857; font-weight: 700;">Daiyah</div>
-                                <div style="font-weight: 900; color: #064e3b; font-size: 10px;">${d.daiyah} Orang</div>
+                            <div style="background: #FFF8EC; padding: 5px 7px; border-radius: 5px; border: 1px solid #40916C;">
+                                <div style="color: #1B4332; font-weight: 700;">Daiyah</div>
+                                <div style="font-weight: 900; color: #1B4332; font-size: 10px;">${d.daiyah} Orang</div>
                             </div>
-                            <div style="background: #eef2ff; padding: 5px 7px; border-radius: 5px; border: 1px solid #c7d2fe;">
-                                <div style="color: #4338ca; font-weight: 700;">Akumulasi Skor Angka</div>
-                                <div style="font-weight: 900; color: #312e81; font-size: 10px;">${d.numericTotalAll26.toLocaleString('id-ID')}</div>
+                            <div style="background: #FFF8EC; padding: 5px 7px; border-radius: 5px; border: 1px solid #cbd5e1;">
+                                <div style="color: #475569; font-weight: 700;">Akumulasi Skor Angka</div>
+                                <div style="font-weight: 900; color: #1B4332; font-size: 10px;">${d.numericTotalAll26.toLocaleString('id-ID')}</div>
                             </div>
                         </div>
                     </div>
@@ -1343,8 +1444,8 @@
                     const shortMwc = mwcName.replace("MWC ", "");
                     const val = ind.byMWC[mwcName];
                     const highlightStyle = (focusMWC === mwcName)
-                        ? "background: #0a7c6e; color: #ffffff; font-weight: 800;"
-                        : "background: #f8fafc; color: #1e293b; font-weight: 700;";
+                        ? "background: #1B4332; color: #ffffff; font-weight: 800;"
+                        : "background: #FFF8EC; color: #1e293b; font-weight: 700;";
                     return `<span style="display: inline-block; ${highlightStyle} padding: 2px 6px; border-radius: 4px; margin: 1.5px 3px 1.5px 0; font-size: 8.5px; border: 1px solid #cbd5e1;">${shortMwc}: <b>${val}</b></span>`;
                 }).join('');
 
@@ -1353,7 +1454,7 @@
                         <td style="padding: 7px 8px; border: 1px solid #cbd5e1; font-weight: 800; color: #1e293b; font-size: 9px; width: 28%; vertical-align: top;">
                             ${ind.label}
                         </td>
-                        <td style="padding: 7px 8px; border: 1px solid #cbd5e1; font-weight: 900; color: #b45309; font-size: 9px; width: 22%; vertical-align: top; background: #fffbeb;">
+                        <td style="padding: 7px 8px; border: 1px solid #cbd5e1; font-weight: 900; color: #d9823c; font-size: 9px; width: 22%; vertical-align: top; background: #FFF8EC;">
                             ${ind.summaryText}
                         </td>
                         <td style="padding: 7px 8px; border: 1px solid #cbd5e1; font-size: 8.5px; width: 50%; vertical-align: top; line-height: 1.45;">
@@ -1365,29 +1466,29 @@
 
             return `
                 <div class="pdf-page-break" style="padding-top: 4px;">
-                    <div style="text-align: center; margin-bottom: 10px; border-bottom: 2.5px solid #0a7c6e; padding-bottom: 7px;">
-                        <h2 style="color: #0a7c6e; font-size: 13.5px; font-weight: 900; margin: 0 0 3px 0; text-transform: uppercase;">RINCIAN AKUMULASI MASING-MASING MWC (26 INDIKATOR)</h2>
+                    <div style="text-align: center; margin-bottom: 10px; border-bottom: 2.5px solid #1B4332; padding-bottom: 7px;">
+                        <h2 style="color: #1B4332; font-size: 13.5px; font-weight: 900; margin: 0 0 3px 0; text-transform: uppercase;">RINCIAN AKUMULASI MASING-MASING MWC (26 INDIKATOR)</h2>
                         <p style="font-size: 9px; color: #475569; font-weight: 700; margin: 0;">Rekapitulasi Akumulasi Per Wilayah & Indikator Levelisasi - MWC Kota Palu</p>
                     </div>
 
-                    <h3 style="font-size: 10.5px; font-weight: 900; color: #086358; text-transform: uppercase; margin: 0 0 7px 0;">A. Ringkasan Akumulasi Per Wilayah MWC</h3>
+                    <h3 style="font-size: 10.5px; font-weight: 900; color: #1B4332; text-transform: uppercase; margin: 0 0 7px 0;">A. Ringkasan Akumulasi Per Wilayah MWC</h3>
                     <div style="margin-bottom: 12px;">
                         ${mwcSummaryCards}
                     </div>
                 </div>
 
                 <div class="pdf-page-break" style="padding-top: 4px;">
-                    <div style="text-align: center; margin-bottom: 10px; border-bottom: 2.5px solid #0a7c6e; padding-bottom: 7px;">
-                        <h2 style="color: #0a7c6e; font-size: 13.5px; font-weight: 900; margin: 0 0 3px 0; text-transform: uppercase;">AKUMULASI DETAIL 26 ITEM & PEROLEHAN PER MWC</h2>
+                    <div style="text-align: center; margin-bottom: 10px; border-bottom: 2.5px solid #1B4332; padding-bottom: 7px;">
+                        <h2 style="color: #1B4332; font-size: 13.5px; font-weight: 900; margin: 0 0 3px 0; text-transform: uppercase;">AKUMULASI DETAIL 26 ITEM & PEROLEHAN PER MWC</h2>
                         <p style="font-size: 9px; color: #475569; font-weight: 700; margin: 0;">Total Akumulasi & Rincian Tiap MWC (Tawaeli, Mantikulore, Palu Selatan, Tatanga, Ulujadi)</p>
                     </div>
 
                     <table style="width: 100%; border-collapse: collapse; background: #ffffff; line-height: 1.35;">
                         <thead>
-                            <tr style="background: #0a7c6e; color: #ffffff;">
-                                <th style="padding: 7px 8px; border: 1px solid #086358; text-align: left; font-size: 9px;">Indikator Levelisasi (1 - 26)</th>
-                                <th style="padding: 7px 8px; border: 1px solid #086358; text-align: left; font-size: 9px;">Akumulasi Total</th>
-                                <th style="padding: 7px 8px; border: 1px solid #086358; text-align: left; font-size: 9px;">Rincian Masing-Masing MWC</th>
+                            <tr style="background: #1B4332; color: #ffffff;">
+                                <th style="padding: 7px 8px; border: 1px solid #122e22; text-align: left; font-size: 9px;">Indikator Levelisasi (1 - 26)</th>
+                                <th style="padding: 7px 8px; border: 1px solid #122e22; text-align: left; font-size: 9px;">Akumulasi Total</th>
+                                <th style="padding: 7px 8px; border: 1px solid #122e22; text-align: left; font-size: 9px;">Rincian Masing-Masing MWC</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -1406,7 +1507,7 @@
             document.getElementById('inputSection').classList.add('hidden');
             document.getElementById('viewSection').classList.add('hidden');
             document.getElementById('actionTabs').classList.add('hidden');
-            document.getElementById('currentTitle').innerHTML = `<i class="fa-solid fa-table-cells text-[#0a7c6e] mr-2"></i> Matrix Transparansi Data Levelisasi MWC (26 Item Lengkap)`;
+            document.getElementById('currentTitle').innerHTML = `<i class="fa-solid fa-table-cells text-[#40916C] mr-2"></i> Matrix Transparansi Data Levelisasi MWC (26 Item Lengkap)`;
             document.getElementById('mwcFilterDropdown').value = "ALL";
             loadMatrixData(false);
         }
@@ -1418,7 +1519,7 @@
             document.getElementById('inputSection').classList.add('hidden');
             document.getElementById('viewSection').classList.add('hidden');
             document.getElementById('actionTabs').classList.add('hidden');
-            document.getElementById('currentTitle').innerHTML = `<i class="fa-solid fa-users-rectangle text-[#0a7c6e] mr-2"></i> Menu Total Kader & Agregat Parsial`;
+            document.getElementById('currentTitle').innerHTML = `<i class="fa-solid fa-users-rectangle text-[#40916C] mr-2"></i> Menu Total Kader & Agregat Parsial`;
             renderAggregateData();
         }
 
@@ -1428,7 +1529,7 @@
                 text: `Masukkan PIN Akses Admin untuk ${mwcName}:`,
                 input: 'password',
                 inputPlaceholder: 'Masukkan PIN Wilayah',
-                confirmButtonColor: '#0a7c6e',
+                confirmButtonColor: PALETTE.forest,
                 allowOutsideClick: false
             });
 
@@ -1483,6 +1584,7 @@
             let valPengurusAktif = 0, valPengurusKurangAktif = 0;
             let valDaiyah = 0, valTarif = 0, valTakwin = 0, valTanfidz = 0;
             for (const [key, value] of Object.entries(rowData)) {
+                if (key === "_localUpdatedAt") continue;
                 let vNum = Number(value) || 0;
                 let kLower = key.toLowerCase();
                 if (kLower.includes("pengurus") && kLower.includes("kurang aktif")) {
@@ -1512,19 +1614,18 @@
             if(tab === 'input') {
                 document.getElementById('inputSection').classList.remove('hidden');
                 document.getElementById('viewSection').classList.add('hidden');
-                document.getElementById('tabInputBtn').className = "px-3 sm:px-4 py-2 bg-[#0a7c6e] text-white rounded-lg text-xs font-semibold shadow";
-                document.getElementById('tabViewBtn').className = "px-3 sm:px-4 py-2 bg-gray-100 text-gray-700 rounded-lg text-xs font-semibold shadow";
+                document.getElementById('tabInputBtn').className = "px-3 sm:px-4 py-2 bg-[#1B4332] text-white rounded-lg text-xs font-semibold shadow";
+                document.getElementById('tabViewBtn').className = "px-3 sm:px-4 py-2 bg-[#FFF8EC] text-[#1B4332] border border-[#40916C]/30 rounded-lg text-xs font-semibold shadow";
             } else {
                 document.getElementById('inputSection').classList.add('hidden');
                 document.getElementById('viewSection').classList.remove('hidden');
-                document.getElementById('tabViewBtn').className = "px-3 sm:px-4 py-2 bg-[#0a7c6e] text-white rounded-lg text-xs font-semibold shadow";
-                document.getElementById('tabInputBtn').className = "px-3 sm:px-4 py-2 bg-gray-100 text-gray-700 rounded-lg text-xs font-semibold shadow";
+                document.getElementById('tabViewBtn').className = "px-3 sm:px-4 py-2 bg-[#1B4332] text-white rounded-lg text-xs font-semibold shadow";
+                document.getElementById('tabInputBtn').className = "px-3 sm:px-4 py-2 bg-[#FFF8EC] text-[#1B4332] border border-[#40916C]/30 rounded-lg text-xs font-semibold shadow";
                 document.getElementById('viewMwcName').innerText = selectedMWCName;
                 loadMWCHistory();
             }
         }
 
-        // 2. STALE-WHILE-REVALIDATE (TAMPILKAN CACHE INSTAN, PERBARUI DIAM-DIAM DI BELAKANG LAYAR)
         async function fetchFreshDataFromServer() {
             const syncEl = document.getElementById('syncIndicator');
             if (syncEl) syncEl.classList.replace('hidden', 'inline-flex');
@@ -1532,12 +1633,13 @@
             try {
                 let response = await fetch(SCRIPT_URL);
                 let freshData = await response.json();
-                cachedSpreadsheetData = freshData;
+                const mergedData = mergeServerAndLocalData(freshData, cachedSpreadsheetData);
+                cachedSpreadsheetData = mergedData;
                 lastFetchTime = Date.now();
-                localStorage.setItem(CACHE_KEY, JSON.stringify(freshData));
+                localStorage.setItem(CACHE_KEY, JSON.stringify(cachedSpreadsheetData));
                 localStorage.setItem(CACHE_TIME_KEY, String(lastFetchTime));
-                updateSidebarMWCIndicators(freshData);
-                return freshData;
+                updateSidebarMWCIndicators(cachedSpreadsheetData);
+                return cachedSpreadsheetData;
             } finally {
                 if (syncEl) syncEl.classList.replace('inline-flex', 'hidden');
             }
@@ -1562,26 +1664,25 @@
                         renderMatrixCards(updatedData);
                     }
                     renderKaderMarhalahCharts(updatedData, activeFilter);
-                } catch (e) { /* Tetap pertahankan tampilan cache jika offline */ }
+                } catch (e) { /* Pertahankan tampilan cache jika offline */ }
                 return;
             }
 
-            container.innerHTML = `<div class="text-center py-10 bg-white rounded-2xl shadow-sm border"><i class="fa-solid fa-spinner fa-spin text-3xl text-[#0a7c6e]"></i><p class="text-gray-500 mt-2 text-sm">Memuat rekap data pertama kali...</p></div>`;
+            container.innerHTML = `<div class="text-center py-10 bg-white rounded-2xl shadow-sm border border-[#40916C]/30"><i class="fa-solid fa-spinner fa-spin text-3xl text-[#1B4332]"></i><p class="text-slate-500 mt-2 text-sm">Memuat rekap data pertama kali...</p></div>`;
             try {
                 const freshData = await fetchFreshDataFromServer();
                 renderMatrixCards(freshData);
                 renderKaderMarhalahCharts(freshData, document.getElementById('mwcFilterDropdown').value);
             } catch (err) {
-                container.innerHTML = `<div class="bg-red-50 text-red-600 p-6 rounded-2xl text-center text-sm">Gagal memuat rekap data server. Periksa koneksi internet Anda.</div>`;
+                container.innerHTML = `<div class="bg-[#FFF8EC] border border-[#F4A261] text-[#d9823c] font-bold p-6 rounded-2xl text-center text-sm">Gagal memuat rekap data server. Periksa koneksi internet Anda.</div>`;
                 renderKaderMarhalahCharts([], "ALL");
             }
         }
 
-        // 3. SINGLE-PASS DOM RENDERING + TOMBOL EDIT LANGSUNG PADA SETIAP KOLOM PERTANYAAN
         function renderMatrixCards(data) {
             const container = document.getElementById('verticalMatrixContainer');
             if(!data || data.length === 0) {
-                container.innerHTML = `<div class="bg-white p-8 rounded-2xl text-center text-gray-500 text-sm shadow-sm">Belum ada data terekam.</div>`;
+                container.innerHTML = `<div class="bg-white p-8 rounded-2xl text-center text-slate-500 text-sm shadow-sm">Belum ada data terekam.</div>`;
                 document.getElementById('statTotalPengurus').innerText = "0";
                 document.getElementById('subStatPengurus').innerText = "Aktif: 0 | K. Aktif: 0";
                 document.getElementById('statDaiyah').innerText = "0";
@@ -1603,10 +1704,9 @@
 
             MWC_LIST.forEach(mwcName => {
                 let rowData = latestPerMWC[mwcName];
-                let itemsHtml = [];
-
                 if (rowData) {
                     for (const [key, value] of Object.entries(rowData)) {
+                        if (key === "_localUpdatedAt") continue;
                         let valNum = Number(value) || 0;
                         let kLower = key.toLowerCase();
                         if (kLower.includes("pengurus") && kLower.includes("kurang aktif")) {
@@ -1622,40 +1722,24 @@
                         } else if (kLower.includes("tanfidz") && kLower.includes("kader")) {
                             totalKaderTanfidz += valNum;
                         }
-
-                        if (key !== "Timestamp" && key !== "Nama MWC" && key !== "rowIndex") {
-                            const encodedKey = encodeURIComponent(key);
-                            itemsHtml.push(`
-                                <div class="bg-slate-50 hover:bg-emerald-50/50 transition p-3 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between group">
-                                    <div class="flex items-start justify-between gap-2 mb-1">
-                                        <span class="text-gray-500 font-semibold text-[11px] leading-snug">${key}</span>
-                                        <button type="button" onclick="quickEditQuestion('${mwcName}', '${encodedKey}')" class="edit-question-btn flex-shrink-0 text-gray-400 hover:text-[#0a7c6e] bg-white hover:bg-emerald-100 border border-gray-200 hover:border-emerald-300 rounded-lg px-2 py-1 text-[10px] font-bold transition flex items-center gap-1 shadow-xs" title="Edit jawaban kolom ini">
-                                            <i class="fa-solid fa-pen-to-square"></i>
-                                            <span class="hidden sm:inline">Edit</span>
-                                        </button>
-                                    </div>
-                                    <span class="font-black text-[#0a7c6e] text-sm">${value !== "" ? value : "-"}</span>
-                                </div>
-                            `);
-                        }
                     }
-                } else {
-                    itemsHtml.push(`<div class="col-span-full text-center py-6 text-gray-400 italic">Belum ada data terekam untuk wilayah ini.</div>`);
                 }
 
+                const itemsHtml = build26ItemsGridHTML(rowData, mwcName);
+
                 allCardsHtml.push(`
-                    <div class="mwc-vertical-card bg-white shadow-xl rounded-2xl border border-gray-200 overflow-hidden mb-6" data-mwc="${mwcName}">
-                        <div class="bg-gradient-to-r from-[#0a7c6e] to-[#086358] text-white p-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+                    <div class="mwc-vertical-card bg-white shadow-xl rounded-2xl border border-[#40916C]/30 overflow-hidden mb-6" data-mwc="${mwcName}">
+                        <div class="bg-gradient-to-r from-[#1B4332] to-[#40916C] text-white p-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
                             <div>
-                                <span class="bg-[#f59e0b] text-[#086358] text-[9px] font-black px-2.5 py-0.5 rounded-full uppercase">Wilayah MWC</span>
+                                <span class="bg-[#F4A261] text-[#122e22] text-[9px] font-black px-2.5 py-0.5 rounded-full uppercase">Wilayah MWC</span>
                                 <h4 class="text-lg font-black mt-0.5">${mwcName}</h4>
                             </div>
-                            <button onclick="downloadMWCPDF('${mwcName}')" class="bg-[#f59e0b] hover:bg-[#d98b04] text-[#086358] font-bold text-xs px-3.5 py-1.5 rounded-lg shadow transition flex items-center gap-1.5 cursor-pointer">
+                            <button onclick="downloadMWCPDF('${mwcName}')" class="bg-[#F4A261] hover:bg-[#d9823c] text-[#122e22] font-bold text-xs px-3.5 py-1.5 rounded-lg shadow transition flex items-center gap-1.5 cursor-pointer">
                                 <i class="fa-solid fa-file-pdf"></i><span>Save PDF MWC</span>
                             </button>
                         </div>
                         <div class="p-5 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                            ${itemsHtml.join('')}
+                            ${itemsHtml}
                         </div>
                     </div>
                 `);
@@ -1674,105 +1758,70 @@
             }
         }
 
-        // 4. OPTIMASI HALAMAN AGREGAT (AKUMULASI STRING ARRAY)
         async function renderAggregateData() {
             const grid = document.getElementById('aggregateSummaryGrid');
             if (cachedSpreadsheetData.length === 0) {
-                grid.innerHTML = `<div class="col-span-full text-center py-10"><i class="fa-solid fa-spinner fa-spin text-2xl text-[#0a7c6e]"></i></div>`;
+                grid.innerHTML = `<div class="col-span-full text-center py-10"><i class="fa-solid fa-spinner fa-spin text-2xl text-[#1B4332]"></i></div>`;
                 try {
                     await fetchFreshDataFromServer();
                 } catch(e) {
-                    grid.innerHTML = `<div class="col-span-full text-red-500 text-center">Gagal memuat data agregat.</div>`;
+                    grid.innerHTML = `<div class="col-span-full text-[#d9823c] text-center">Gagal memuat data agregat.</div>`;
                     return;
                 }
             }
 
-            let latestPerMWC = {};
-            let indicatorKeys = new Set();
-            cachedSpreadsheetData.forEach(row => {
-                let mwc = row["Nama MWC"];
-                if(mwc) latestPerMWC[mwc] = row;
-                for(let k of Object.keys(row)) {
-                    if(k !== "Timestamp" && k !== "Nama MWC" && k !== "rowIndex") {
-                        indicatorKeys.add(k);
-                    }
-                }
-            });
+            const { perIndicatorAccumulation } = computeDetailedMWCAccumulations(cachedSpreadsheetData);
 
-            let cardsHtml = [];
-
-            indicatorKeys.forEach(key => {
-                let numericSum = 0, hasValidNumber = false, isNumericField = true;
-                let textValuesCount = {}, mwcDetailsHtml = [];
-
-                MWC_LIST.forEach(mwcName => {
-                    let rowData = latestPerMWC[mwcName];
-                    let val = "-";
-                    if (rowData) {
-                        let matchedKey = Object.keys(rowData).find(k => k.trim().toLowerCase() === key.trim().toLowerCase());
-                        if (matchedKey && rowData[matchedKey] !== undefined && rowData[matchedKey] !== "") {
-                            val = rowData[matchedKey];
-                        }
-                    }
-                    let cleanVal = String(val).trim();
-                    let numVal = Number(cleanVal);
-                    if (cleanVal !== "" && cleanVal !== "-" && !isNaN(numVal)) {
-                        numericSum += numVal;
-                        hasValidNumber = true;
-                    } else if (cleanVal !== "" && cleanVal !== "-") {
-                        isNumericField = false;
-                        if (cleanVal.toLowerCase() !== "tidak") {
-                            textValuesCount[cleanVal] = (textValuesCount[cleanVal] || 0) + 1;
-                        }
-                    }
-                    let shortName = mwcName.replace("MWC ", "");
-                    mwcDetailsHtml.push(`
-                        <div class="flex justify-between items-center bg-white px-2.5 py-1 rounded border border-gray-100 text-[11px]">
-                            <span class="text-gray-600 font-medium">${shortName}</span>
-                            <span class="font-bold text-[#0a7c6e]">${val}</span>
+            const cardsHtml = perIndicatorAccumulation.map(ind => {
+                const mwcDetailsHtml = MWC_LIST.map(mwcName => {
+                    const val = ind.byMWC[mwcName];
+                    const shortName = mwcName.replace("MWC ", "");
+                    return `
+                        <div class="flex justify-between items-center bg-white px-2.5 py-1 rounded border border-slate-100 text-[11px]">
+                            <span class="text-slate-600 font-medium">${shortName}</span>
+                            <span class="font-bold text-[#1B4332]">${val}</span>
                         </div>
-                    `);
-                });
+                    `;
+                }).join('');
 
-                let aggregateDisplay = (isNumericField || hasValidNumber) ? numericSum.toLocaleString('id-ID') : (Object.entries(textValuesCount).map(([t, c]) => `${t} (${c})`).join(', ') || "Nihil");
+                const aggregateDisplay = (ind.type === "number")
+                    ? ind.sumNumber.toLocaleString('id-ID')
+                    : ind.summaryText;
 
-                cardsHtml.push(`
-                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between">
-                        <div class="flex justify-between items-start mb-3 border-b pb-2">
-                            <span class="text-gray-800 font-bold text-xs uppercase tracking-wide pr-2">${key}</span>
+                return `
+                    <div class="bg-[#FFF8EC] p-4 rounded-xl border border-[#40916C]/30 shadow-sm flex flex-col justify-between">
+                        <div class="flex justify-between items-start mb-3 border-b border-slate-200 pb-2">
+                            <span class="text-slate-800 font-bold text-xs uppercase tracking-wide pr-2">${ind.label}</span>
                             <div class="text-right flex-shrink-0">
-                                <span class="text-[10px] text-gray-400 block font-semibold">Total Agregat</span>
-                                <span class="font-black text-amber-600 text-xs sm:text-sm">${aggregateDisplay}</span>
+                                <span class="text-[10px] text-slate-400 block font-semibold">Total Agregat</span>
+                                <span class="font-black text-[#d9823c] text-xs sm:text-sm">${aggregateDisplay}</span>
                             </div>
                         </div>
                         <div class="space-y-1">
-                            <p class="text-[10px] font-bold text-gray-400 uppercase mb-1">Perolehan Masing-Masing MWC:</p>
-                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5">${mwcDetailsHtml.join('')}</div>
+                            <p class="text-[10px] font-bold text-slate-400 uppercase mb-1">Perolehan Masing-Masing MWC:</p>
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5">${mwcDetailsHtml}</div>
                         </div>
                     </div>
-                `);
+                `;
             });
 
             grid.innerHTML = cardsHtml.join('');
         }
 
-        // EKSPOR PDF PER MWC (MULTI-HALAMAN RAPI, HURUF JELAS DI PRINT & HP + RINCIAN AKUMULASI MWC)
-        function downloadMWCPDF(mwcName) {
-            const cards = document.querySelectorAll('.mwc-vertical-card');
-            let targetCard = null;
-            cards.forEach(card => {
-                if (card.getAttribute('data-mwc') === mwcName) targetCard = card.cloneNode(true);
-            });
-            if (!targetCard) return Swal.fire('Gagal', 'Data wilayah tidak ditemukan.', 'error');
+        // SAVE PDF PER MWC TERSINKRONISASI PENUH DENGAN INPUT ADMIN & SPREADSHEET
+        async function downloadMWCPDF(mwcName) {
+            Swal.fire({ title: 'Menyinkronkan & Menyusun PDF MWC...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
 
-            targetCard.querySelectorAll('button').forEach(btn => btn.remove());
-
-            const detailObj = computeDetailedMWCAccumulations(cachedSpreadsheetData);
-            const { perMWC, totals } = detailObj;
+            const syncedData = await getSynchronizedDataForExport(true);
+            const detailObj = computeDetailedMWCAccumulations(syncedData);
+            const { perMWC, totals, latestPerMWC } = detailObj;
+            const latestRow = latestPerMWC[mwcName] || {};
             const mStats = perMWC[mwcName] || { totalPengurus: 0, tarif: 0, takwin: 0, tanfidz: 0, daiyah: 0, totalMarhalah: 0 };
-            const chartImgUrl = generateChartImageForPDF("SINGLE", mwcName);
-            const page2ProportionHtml = buildMWCProportionPage2HTML(perMWC, totals, mwcName, `PROPORSI KADER MARHALAH - ${mwcName.toUpperCase()}`);
+
+            const chartImgUrl = generateChartImageForPDF(syncedData, "SINGLE", mwcName);
+            const page2ProportionHtml = buildMWCProportionPage2HTML(syncedData, perMWC, totals, mwcName, `PROPORSI KADER MARHALAH - ${mwcName.toUpperCase()}`);
             const pages3And4AccumulationHtml = buildMWCAccumulationPagesHTML(detailObj, mwcName);
+            const items26Html = buildPDF26ItemsHTML(latestRow);
 
             const container = document.createElement('div');
             container.style.padding = '12px 14px';
@@ -1781,68 +1830,51 @@
             container.style.color = '#111827';
             container.style.lineHeight = '1.4';
 
-            const page1Wrapper = document.createElement('div');
-            page1Wrapper.innerHTML = `
-                <div style="text-align: center; margin-bottom: 10px; border-bottom: 2.5px solid #0a7c6e; padding-bottom: 7px;">
-                    <h2 style="color: #0a7c6e; font-size: 14px; font-weight: 900; margin: 0 0 3px 0; text-transform: uppercase;">LAPORAN LEVELISASI & GRAFIK MARHALAH - ${mwcName.toUpperCase()}</h2>
-                    <p style="font-size: 9.5px; color: #475569; font-weight: 700; margin: 0;">Unit UCR - Muslimah Wahdah Islamiyah Kota Palu</p>
-                </div>
-                <div style="margin-bottom: 10px; border: 1px solid #cbd5e1; border-radius: 8px; padding: 9px; background: #f8fafc; break-inside: avoid;">
-                    <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 8px; text-align: center;">
-                        <div style="background: #fffbeb; border: 1px solid #fde68a; border-radius: 6px; padding: 6px 4px;">
-                            <div style="font-size: 8px; font-weight: 800; color: #b45309; text-transform: uppercase;">Total Pengurus</div>
-                            <div style="font-size: 12.5px; font-weight: 900; color: #78350f; margin-top: 2px;">${mStats.totalPengurus}</div>
+            container.innerHTML = `
+                <div>
+                    <div style="text-align: center; margin-bottom: 10px; border-bottom: 2.5px solid #1B4332; padding-bottom: 7px;">
+                        <h2 style="color: #1B4332; font-size: 14px; font-weight: 900; margin: 0 0 3px 0; text-transform: uppercase;">LAPORAN LEVELISASI & GRAFIK MARHALAH - ${mwcName.toUpperCase()}</h2>
+                        <p style="font-size: 9.5px; color: #475569; font-weight: 700; margin: 0;">Unit UCR - Muslimah Wahdah Islamiyah Kota Palu (Data Tersinkronisasi)</p>
+                    </div>
+                    <div style="margin-bottom: 10px; border: 1px solid #cbd5e1; border-radius: 8px; padding: 9px; background: #FFF8EC; break-inside: avoid;">
+                        <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 8px; text-align: center;">
+                            <div style="background: #ffffff; border: 1px solid #F4A261; border-radius: 6px; padding: 6px 4px;">
+                                <div style="font-size: 8px; font-weight: 800; color: #d9823c; text-transform: uppercase;">Total Pengurus</div>
+                                <div style="font-size: 12.5px; font-weight: 900; color: #1B4332; margin-top: 2px;">${mStats.totalPengurus}</div>
+                            </div>
+                            <div style="background: #ffffff; border: 1px solid #1B4332; border-radius: 6px; padding: 6px 4px;">
+                                <div style="font-size: 8px; font-weight: 800; color: #1B4332; text-transform: uppercase;">Kader Ta'rif</div>
+                                <div style="font-size: 12.5px; font-weight: 900; color: #1B4332; margin-top: 2px;">${mStats.tarif} <span style="font-size:8.5px;">(${formatPct(mStats.tarif, totals.tarif)})</span></div>
+                            </div>
+                            <div style="background: #ffffff; border: 1px solid #40916C; border-radius: 6px; padding: 6px 4px;">
+                                <div style="font-size: 8px; font-weight: 800; color: #40916C; text-transform: uppercase;">Kader Takwin</div>
+                                <div style="font-size: 12.5px; font-weight: 900; color: #1B4332; margin-top: 2px;">${mStats.takwin} <span style="font-size:8.5px;">(${formatPct(mStats.takwin, totals.takwin)})</span></div>
+                            </div>
+                            <div style="background: #ffffff; border: 1px solid #F4A261; border-radius: 6px; padding: 6px 4px;">
+                                <div style="font-size: 8px; font-weight: 800; color: #d9823c; text-transform: uppercase;">Kader Tanfidz</div>
+                                <div style="font-size: 12.5px; font-weight: 900; color: #1B4332; margin-top: 2px;">${mStats.tanfidz} <span style="font-size:8.5px;">(${formatPct(mStats.tanfidz, totals.tanfidz)})</span></div>
+                            </div>
+                            <div style="background: #eef7f2; border: 1px solid #1B4332; border-radius: 6px; padding: 6px 4px;">
+                                <div style="font-size: 8px; font-weight: 800; color: #1B4332; text-transform: uppercase;">Total Daiyah</div>
+                                <div style="font-size: 12.5px; font-weight: 900; color: #1B4332; margin-top: 2px;">${mStats.daiyah}</div>
+                            </div>
                         </div>
-                        <div style="background: #eef2ff; border: 1px solid #c7d2fe; border-radius: 6px; padding: 6px 4px;">
-                            <div style="font-size: 8px; font-weight: 800; color: #4338ca; text-transform: uppercase;">Kader Ta'rif</div>
-                            <div style="font-size: 12.5px; font-weight: 900; color: #312e81; margin-top: 2px;">${mStats.tarif} <span style="font-size:8.5px;">(${formatPct(mStats.tarif, totals.tarif)})</span></div>
+                        <img src="${chartImgUrl}" style="width: 100%; height: 150px; object-fit: contain; display: block; background: #ffffff; border-radius: 6px; padding: 4px;" />
+                    </div>
+
+                    <div style="border: 1px solid #cbd5e1; border-radius: 8px; overflow: hidden; background: #ffffff;">
+                        <div style="background: #1B4332; color: #ffffff; padding: 8px 12px; display: flex; justify-content: space-between; align-items: center;">
+                            <span style="font-size: 11px; font-weight: 900;">RINCIAN 26 ITEM DATA - ${mwcName.toUpperCase()}</span>
+                            <span style="background: #F4A261; color: #122e22; font-size: 8.5px; font-weight: 800; padding: 2px 8px; border-radius: 99px;">TERUPDATE</span>
                         </div>
-                        <div style="background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 6px; padding: 6px 4px;">
-                            <div style="font-size: 8px; font-weight: 800; color: #0f766e; text-transform: uppercase;">Kader Takwin</div>
-                            <div style="font-size: 12.5px; font-weight: 900; color: #134e4a; margin-top: 2px;">${mStats.takwin} <span style="font-size:8.5px;">(${formatPct(mStats.takwin, totals.takwin)})</span></div>
-                        </div>
-                        <div style="background: #fff7ed; border: 1px solid #fed7aa; border-radius: 6px; padding: 6px 4px;">
-                            <div style="font-size: 8px; font-weight: 800; color: #c2410c; text-transform: uppercase;">Kader Tanfidz</div>
-                            <div style="font-size: 12.5px; font-weight: 900; color: #7c2d12; margin-top: 2px;">${mStats.tanfidz} <span style="font-size:8.5px;">(${formatPct(mStats.tanfidz, totals.tanfidz)})</span></div>
-                        </div>
-                        <div style="background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 6px; padding: 6px 4px;">
-                            <div style="font-size: 8px; font-weight: 800; color: #047857; text-transform: uppercase;">Total Daiyah</div>
-                            <div style="font-size: 12.5px; font-weight: 900; color: #064e3b; margin-top: 2px;">${mStats.daiyah}</div>
+                        <div style="padding: 8px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 8px;">
+                            ${items26Html}
                         </div>
                     </div>
-                    <img src="${chartImgUrl}" style="width: 100%; height: 155px; object-fit: contain; display: block; background: #ffffff; border-radius: 6px; padding: 4px;" />
                 </div>
+                ${page2ProportionHtml}
+                ${pages3And4AccumulationHtml}
             `;
-            page1Wrapper.appendChild(targetCard);
-            
-            const gridContainer = page1Wrapper.querySelector('.mwc-vertical-card .grid');
-            if (gridContainer) {
-                gridContainer.style.display = 'grid';
-                gridContainer.style.gridTemplateColumns = 'repeat(2, minmax(0, 1fr))';
-                gridContainer.style.gap = '6px 8px';
-                gridContainer.style.padding = '10px';
-            }
-            page1Wrapper.querySelectorAll('.mwc-vertical-card .bg-slate-50').forEach(box => {
-                box.style.padding = '6px 8px';
-                box.style.borderRadius = '6px';
-                box.style.border = '1px solid #cbd5e1';
-                box.style.breakInside = 'avoid';
-            });
-            page1Wrapper.querySelectorAll('.mwc-vertical-card .bg-slate-50 span').forEach(span => {
-                if (span.classList.contains('font-black')) {
-                    span.style.fontSize = '10px';
-                    span.style.lineHeight = '1.3';
-                } else {
-                    span.style.fontSize = '8.8px';
-                    span.style.lineHeight = '1.3';
-                }
-            });
-
-            container.appendChild(page1Wrapper);
-
-            const extraPagesWrapper = document.createElement('div');
-            extraPagesWrapper.innerHTML = page2ProportionHtml + pages3And4AccumulationHtml;
-            container.appendChild(extraPagesWrapper);
 
             const opt = {
                 margin: [7, 7, 7, 7],
@@ -1853,22 +1885,25 @@
                 pagebreak: { mode: ['css', 'legacy'] }
             };
 
-            Swal.fire({ title: 'Menyusun PDF Rapi (Multi-Halaman)...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
             html2pdf().from(container).set(opt).save().then(() => {
                 Swal.close();
-                Swal.fire('Berhasil!', 'PDF berhasil diunduh dengan rincian akumulasi MWC.', 'success');
+                Swal.fire('Berhasil!', 'PDF berhasil diunduh dan tersinkronisasi dengan data admin.', 'success');
             }).catch(() => {
                 Swal.close();
                 Swal.fire('Gagal', 'Kendala saat merender PDF.', 'error');
             });
         }
 
-        // EKSPOR PDF REKAP GLOBAL (MULTI-HALAMAN RAPI, HURUF JELAS DI PRINT & HP + RINCIAN AKUMULASI MWC)
-        function downloadGlobalPDF() {
-            const detailObj = computeDetailedMWCAccumulations(cachedSpreadsheetData);
+        // SAVE PDF GLOBAL TERSINKRONISASI PENUH DENGAN INPUT ADMIN & SPREADSHEET
+        async function downloadGlobalPDF() {
+            Swal.fire({ title: 'Menyinkronkan & Menyusun PDF Global...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+
+            const syncedData = await getSynchronizedDataForExport(true);
+            const detailObj = computeDetailedMWCAccumulations(syncedData);
             const { perMWC, totals } = detailObj;
-            const globalChartImg = generateChartImageForPDF("GLOBAL");
-            const page2ProportionHtml = buildMWCProportionPage2HTML(perMWC, totals, "");
+
+            const globalChartImg = generateChartImageForPDF(syncedData, "GLOBAL");
+            const page2ProportionHtml = buildMWCProportionPage2HTML(syncedData, perMWC, totals, "");
             const pages3And4AccumulationHtml = buildMWCAccumulationPagesHTML(detailObj, "");
 
             let tableRowsHtml = MWC_LIST.map(mwc => {
@@ -1876,14 +1911,14 @@
                 const pctMarhalah = formatPct(m.totalMarhalah, totals.totalMarhalah);
                 return `
                     <tr style="break-inside: avoid; page-break-inside: avoid;">
-                        <td style="padding: 7px 9px; border: 1px solid #cbd5e1; font-weight: 800; color: #086358; font-size: 9.5px;">${mwc}</td>
-                        <td style="padding: 7px 9px; border: 1px solid #cbd5e1; text-align: center; font-weight: 800; color: #b45309; font-size: 9.5px;">${m.totalPengurus}</td>
-                        <td style="padding: 7px 9px; border: 1px solid #cbd5e1; text-align: center; font-weight: 700; color: #4338ca; font-size: 9.5px;">${m.tarif}</td>
-                        <td style="padding: 7px 9px; border: 1px solid #cbd5e1; text-align: center; font-weight: 700; color: #0f766e; font-size: 9.5px;">${m.takwin}</td>
-                        <td style="padding: 7px 9px; border: 1px solid #cbd5e1; text-align: center; font-weight: 700; color: #c2410c; font-size: 9.5px;">${m.tanfidz}</td>
-                        <td style="padding: 7px 9px; border: 1px solid #cbd5e1; text-align: center; font-weight: 900; background: #f8fafc; font-size: 9.5px;">${m.totalMarhalah}</td>
-                        <td style="padding: 7px 9px; border: 1px solid #cbd5e1; text-align: center; font-weight: 900; color: #086358; background: #ecfdf5; font-size: 9.5px;">${pctMarhalah}</td>
-                        <td style="padding: 7px 9px; border: 1px solid #cbd5e1; text-align: center; font-weight: 800; color: #047857; font-size: 9.5px;">${m.daiyah}</td>
+                        <td style="padding: 7px 9px; border: 1px solid #cbd5e1; font-weight: 800; color: #1B4332; font-size: 9.5px;">${mwc}</td>
+                        <td style="padding: 7px 9px; border: 1px solid #cbd5e1; text-align: center; font-weight: 800; color: #d9823c; font-size: 9.5px;">${m.totalPengurus}</td>
+                        <td style="padding: 7px 9px; border: 1px solid #cbd5e1; text-align: center; font-weight: 700; color: #1B4332; font-size: 9.5px;">${m.tarif}</td>
+                        <td style="padding: 7px 9px; border: 1px solid #cbd5e1; text-align: center; font-weight: 700; color: #40916C; font-size: 9.5px;">${m.takwin}</td>
+                        <td style="padding: 7px 9px; border: 1px solid #cbd5e1; text-align: center; font-weight: 700; color: #d9823c; font-size: 9.5px;">${m.tanfidz}</td>
+                        <td style="padding: 7px 9px; border: 1px solid #cbd5e1; text-align: center; font-weight: 900; background: #FFF8EC; font-size: 9.5px;">${m.totalMarhalah}</td>
+                        <td style="padding: 7px 9px; border: 1px solid #cbd5e1; text-align: center; font-weight: 900; color: #1B4332; background: #eef7f2; font-size: 9.5px;">${pctMarhalah}</td>
+                        <td style="padding: 7px 9px; border: 1px solid #cbd5e1; text-align: center; font-weight: 800; color: #1B4332; font-size: 9.5px;">${m.daiyah}</td>
                     </tr>
                 `;
             }).join('');
@@ -1897,31 +1932,31 @@
 
             container.innerHTML = `
                 <div>
-                    <div style="text-align: center; margin-bottom: 12px; border-bottom: 2.5px solid #0a7c6e; padding-bottom: 8px;">
-                        <h2 style="color: #0a7c6e; font-size: 14.5px; font-weight: 900; margin: 0 0 3px 0; text-transform: uppercase;">REKAPITULASI GRAFIK & DATA KADER MWC KOTA PALU</h2>
-                        <p style="font-size: 9.5px; color: #475569; font-weight: 700; margin: 0;">Unit UCR - Muslimah Wahdah Islamiyah Daerah (MWD) Kota Palu</p>
+                    <div style="text-align: center; margin-bottom: 12px; border-bottom: 2.5px solid #1B4332; padding-bottom: 8px;">
+                        <h2 style="color: #1B4332; font-size: 14.5px; font-weight: 900; margin: 0 0 3px 0; text-transform: uppercase;">REKAPITULASI GRAFIK & DATA KADER MWC KOTA PALU</h2>
+                        <p style="font-size: 9.5px; color: #475569; font-weight: 700; margin: 0;">Unit UCR - Muslimah Wahdah Islamiyah Daerah (MWD) Kota Palu (Data Tersinkronisasi)</p>
                     </div>
 
                     <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; margin-bottom: 12px; text-align: center; break-inside: avoid;">
-                        <div style="background: #fffbeb; border: 1px solid #fde68a; border-radius: 7px; padding: 7px 5px;">
-                            <div style="font-size: 8px; font-weight: 800; color: #b45309; text-transform: uppercase;">Total Pengurus</div>
-                            <div style="font-size: 13.5px; font-weight: 900; color: #78350f; margin-top: 2px;">${totals.totalPengurus.toLocaleString('id-ID')}</div>
+                        <div style="background: #FFF8EC; border: 1px solid #F4A261; border-radius: 7px; padding: 7px 5px;">
+                            <div style="font-size: 8px; font-weight: 800; color: #d9823c; text-transform: uppercase;">Total Pengurus</div>
+                            <div style="font-size: 13.5px; font-weight: 900; color: #1B4332; margin-top: 2px;">${totals.totalPengurus.toLocaleString('id-ID')}</div>
                         </div>
-                        <div style="background: #eef2ff; border: 1px solid #c7d2fe; border-radius: 7px; padding: 7px 5px;">
-                            <div style="font-size: 8px; font-weight: 800; color: #4338ca; text-transform: uppercase;">Kader Ta'rif</div>
-                            <div style="font-size: 13.5px; font-weight: 900; color: #312e81; margin-top: 2px;">${totals.tarif.toLocaleString('id-ID')} <span style="font-size:8.5px;font-weight:700;">(${formatPct(totals.tarif, totals.totalMarhalah)})</span></div>
+                        <div style="background: #FFF8EC; border: 1px solid #1B4332; border-radius: 7px; padding: 7px 5px;">
+                            <div style="font-size: 8px; font-weight: 800; color: #1B4332; text-transform: uppercase;">Kader Ta'rif</div>
+                            <div style="font-size: 13.5px; font-weight: 900; color: #1B4332; margin-top: 2px;">${totals.tarif.toLocaleString('id-ID')} <span style="font-size:8.5px;font-weight:700;">(${formatPct(totals.tarif, totals.totalMarhalah)})</span></div>
                         </div>
-                        <div style="background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 7px; padding: 7px 5px;">
-                            <div style="font-size: 8px; font-weight: 800; color: #0f766e; text-transform: uppercase;">Kader Takwin</div>
-                            <div style="font-size: 13.5px; font-weight: 900; color: #134e4a; margin-top: 2px;">${totals.takwin.toLocaleString('id-ID')} <span style="font-size:8.5px;font-weight:700;">(${formatPct(totals.takwin, totals.totalMarhalah)})</span></div>
+                        <div style="background: #FFF8EC; border: 1px solid #40916C; border-radius: 7px; padding: 7px 5px;">
+                            <div style="font-size: 8px; font-weight: 800; color: #40916C; text-transform: uppercase;">Kader Takwin</div>
+                            <div style="font-size: 13.5px; font-weight: 900; color: #1B4332; margin-top: 2px;">${totals.takwin.toLocaleString('id-ID')} <span style="font-size:8.5px;font-weight:700;">(${formatPct(totals.takwin, totals.totalMarhalah)})</span></div>
                         </div>
-                        <div style="background: #fff7ed; border: 1px solid #fed7aa; border-radius: 7px; padding: 7px 5px;">
-                            <div style="font-size: 8px; font-weight: 800; color: #c2410c; text-transform: uppercase;">Kader Tanfidz</div>
-                            <div style="font-size: 13.5px; font-weight: 900; color: #7c2d12; margin-top: 2px;">${totals.tanfidz.toLocaleString('id-ID')} <span style="font-size:8.5px;font-weight:700;">(${formatPct(totals.tanfidz, totals.totalMarhalah)})</span></div>
+                        <div style="background: #FFF8EC; border: 1px solid #F4A261; border-radius: 7px; padding: 7px 5px;">
+                            <div style="font-size: 8px; font-weight: 800; color: #d9823c; text-transform: uppercase;">Kader Tanfidz</div>
+                            <div style="font-size: 13.5px; font-weight: 900; color: #1B4332; margin-top: 2px;">${totals.tanfidz.toLocaleString('id-ID')} <span style="font-size:8.5px;font-weight:700;">(${formatPct(totals.tanfidz, totals.totalMarhalah)})</span></div>
                         </div>
-                        <div style="background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 7px; padding: 7px 5px;">
-                            <div style="font-size: 8px; font-weight: 800; color: #047857; text-transform: uppercase;">Total Daiyah</div>
-                            <div style="font-size: 13.5px; font-weight: 900; color: #064e3b; margin-top: 2px;">${totals.daiyah.toLocaleString('id-ID')}</div>
+                        <div style="background: #eef7f2; border: 1px solid #1B4332; border-radius: 7px; padding: 7px 5px;">
+                            <div style="font-size: 8px; font-weight: 800; color: #1B4332; text-transform: uppercase;">Total Daiyah</div>
+                            <div style="font-size: 13.5px; font-weight: 900; color: #1B4332; margin-top: 2px;">${totals.daiyah.toLocaleString('id-ID')}</div>
                         </div>
                     </div>
 
@@ -1929,31 +1964,31 @@
                         <img src="${globalChartImg}" style="width: 100%; height: 220px; object-fit: contain; display: block;" />
                     </div>
 
-                    <h3 style="font-size: 11px; font-weight: 900; color: #086358; text-transform: uppercase; margin: 10px 0 7px 0;">Tabel Rincian Pengurus, Kader Marhalah & Daiyah per MWC</h3>
+                    <h3 style="font-size: 11px; font-weight: 900; color: #1B4332; text-transform: uppercase; margin: 10px 0 7px 0;">Tabel Rincian Pengurus, Kader Marhalah & Daiyah per MWC</h3>
                     <table style="width: 100%; border-collapse: collapse; line-height: 1.35;">
                         <thead>
-                            <tr style="background: #0a7c6e; color: #ffffff;">
-                                <th style="padding: 7px 8px; border: 1px solid #086358; text-align: left; font-size: 9px;">Wilayah MWC</th>
-                                <th style="padding: 7px 8px; border: 1px solid #086358; text-align: center; font-size: 9px;">Pengurus</th>
-                                <th style="padding: 7px 8px; border: 1px solid #086358; text-align: center; font-size: 9px;">Ta'rif</th>
-                                <th style="padding: 7px 8px; border: 1px solid #086358; text-align: center; font-size: 9px;">Takwin</th>
-                                <th style="padding: 7px 8px; border: 1px solid #086358; text-align: center; font-size: 9px;">Tanfidz</th>
-                                <th style="padding: 7px 8px; border: 1px solid #086358; text-align: center; font-size: 9px;">Marhalah</th>
-                                <th style="padding: 7px 8px; border: 1px solid #086358; text-align: center; font-size: 9px;">Proporsi</th>
-                                <th style="padding: 7px 8px; border: 1px solid #086358; text-align: center; font-size: 9px;">Daiyah</th>
+                            <tr style="background: #1B4332; color: #ffffff;">
+                                <th style="padding: 7px 8px; border: 1px solid #122e22; text-align: left; font-size: 9px;">Wilayah MWC</th>
+                                <th style="padding: 7px 8px; border: 1px solid #122e22; text-align: center; font-size: 9px;">Pengurus</th>
+                                <th style="padding: 7px 8px; border: 1px solid #122e22; text-align: center; font-size: 9px;">Ta'rif</th>
+                                <th style="padding: 7px 8px; border: 1px solid #122e22; text-align: center; font-size: 9px;">Takwin</th>
+                                <th style="padding: 7px 8px; border: 1px solid #122e22; text-align: center; font-size: 9px;">Tanfidz</th>
+                                <th style="padding: 7px 8px; border: 1px solid #122e22; text-align: center; font-size: 9px;">Marhalah</th>
+                                <th style="padding: 7px 8px; border: 1px solid #122e22; text-align: center; font-size: 9px;">Proporsi</th>
+                                <th style="padding: 7px 8px; border: 1px solid #122e22; text-align: center; font-size: 9px;">Daiyah</th>
                             </tr>
                         </thead>
                         <tbody>
                             ${tableRowsHtml}
-                            <tr style="background: #fef3c7; font-weight: 900; break-inside: avoid;">
-                                <td style="padding: 7px 8px; border: 1px solid #cbd5e1; color: #78350f; font-size: 9.5px;">TOTAL KESELURUHAN (MWD PALU)</td>
-                                <td style="padding: 7px 8px; border: 1px solid #cbd5e1; text-align: center; color: #78350f; font-size: 9.5px;">${totals.totalPengurus.toLocaleString('id-ID')}</td>
-                                <td style="padding: 7px 8px; border: 1px solid #cbd5e1; text-align: center; color: #312e81; font-size: 9.5px;">${totals.tarif.toLocaleString('id-ID')}</td>
-                                <td style="padding: 7px 8px; border: 1px solid #cbd5e1; text-align: center; color: #134e4a; font-size: 9.5px;">${totals.takwin.toLocaleString('id-ID')}</td>
-                                <td style="padding: 7px 8px; border: 1px solid #cbd5e1; text-align: center; color: #7c2d12; font-size: 9.5px;">${totals.tanfidz.toLocaleString('id-ID')}</td>
-                                <td style="padding: 7px 8px; border: 1px solid #cbd5e1; text-align: center; color: #78350f; font-size: 9.5px;">${totals.totalMarhalah.toLocaleString('id-ID')}</td>
-                                <td style="padding: 7px 8px; border: 1px solid #cbd5e1; text-align: center; color: #086358; font-size: 9.5px;">100.0%</td>
-                                <td style="padding: 7px 8px; border: 1px solid #cbd5e1; text-align: center; color: #064e3b; font-size: 9.5px;">${totals.daiyah.toLocaleString('id-ID')}</td>
+                            <tr style="background: #FFF8EC; font-weight: 900; break-inside: avoid;">
+                                <td style="padding: 7px 8px; border: 1px solid #cbd5e1; color: #1B4332; font-size: 9.5px;">TOTAL KESELURUHAN (MWD PALU)</td>
+                                <td style="padding: 7px 8px; border: 1px solid #cbd5e1; text-align: center; color: #d9823c; font-size: 9.5px;">${totals.totalPengurus.toLocaleString('id-ID')}</td>
+                                <td style="padding: 7px 8px; border: 1px solid #cbd5e1; text-align: center; color: #1B4332; font-size: 9.5px;">${totals.tarif.toLocaleString('id-ID')}</td>
+                                <td style="padding: 7px 8px; border: 1px solid #cbd5e1; text-align: center; color: #40916C; font-size: 9.5px;">${totals.takwin.toLocaleString('id-ID')}</td>
+                                <td style="padding: 7px 8px; border: 1px solid #cbd5e1; text-align: center; color: #d9823c; font-size: 9.5px;">${totals.tanfidz.toLocaleString('id-ID')}</td>
+                                <td style="padding: 7px 8px; border: 1px solid #cbd5e1; text-align: center; color: #1B4332; font-size: 9.5px;">${totals.totalMarhalah.toLocaleString('id-ID')}</td>
+                                <td style="padding: 7px 8px; border: 1px solid #cbd5e1; text-align: center; color: #1B4332; font-size: 9.5px;">100.0%</td>
+                                <td style="padding: 7px 8px; border: 1px solid #cbd5e1; text-align: center; color: #1B4332; font-size: 9.5px;">${totals.daiyah.toLocaleString('id-ID')}</td>
                             </tr>
                         </tbody>
                     </table>
@@ -1971,10 +2006,9 @@
                 pagebreak: { mode: ['css', 'legacy'] }
             };
 
-            Swal.fire({ title: 'Menyusun PDF Global Rapi (Multi-Halaman)...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
             html2pdf().from(container).set(opt).save().then(() => {
                 Swal.close();
-                Swal.fire('Berhasil!', 'PDF Global berhasil diunduh dengan rincian akumulasi MWC.', 'success');
+                Swal.fire('Berhasil!', 'PDF Global berhasil diunduh dan tersinkronisasi dengan data admin.', 'success');
             }).catch(() => {
                 Swal.close();
                 Swal.fire('Gagal', 'Kendala saat merender PDF Global.', 'error');
@@ -2013,7 +2047,7 @@
 
         function exportToExcelPro() {
             if (!cachedSpreadsheetData || cachedSpreadsheetData.length === 0) return Swal.fire('Data Kosong', 'Belum ada data.', 'warning');
-            const cleanData = cachedSpreadsheetData.map(({ rowIndex, ...rest }) => rest);
+            const cleanData = cachedSpreadsheetData.map(({ rowIndex, _localUpdatedAt, ...rest }) => rest);
             const worksheet = XLSX.utils.json_to_sheet(cleanData);
             worksheet['!cols'] = Object.keys(cleanData[0] || {}).map(() => ({ wch: 25 }));
             const workbook = XLSX.utils.book_new();
@@ -2024,13 +2058,14 @@
 
         function showGuideModal() {
             Swal.fire({
-                title: '<span class="text-[#0a7c6e] font-black text-base uppercase">Petunjuk Penggunaan</span>',
-                html: `<div class="text-left text-xs text-gray-700 space-y-2">
+                title: '<span class="text-[#1B4332] font-black text-base uppercase">Petunjuk Penggunaan</span>',
+                html: `<div class="text-left text-xs text-slate-700 space-y-2">
                     <p>1. <b>Isi Data Lengkap:</b> Pilih wilayah MWC melalui sidebar, masukkan PIN Admin sah, lengkapi formulir 26 item, lalu kirim.</p>
                     <p>2. <b>Edit Cepat per Pertanyaan:</b> Klik tombol <b>Edit</b> pada pojok kanan atas masing-masing kotak pertanyaan di kartu MWC untuk mengoreksi data yang keliru secara langsung.</p>
+                    <p>3. <b>Save PDF Tersinkronisasi:</b> Data pada PDF otomatis menyelaraskan input terbaru admin dan data server sebelum diunduh.</p>
                 </div>`,
                 confirmButtonText: 'Tutup',
-                confirmButtonColor: '#0a7c6e'
+                confirmButtonColor: PALETTE.forest
             });
         }
 
@@ -2038,12 +2073,12 @@
             const container = document.getElementById('historyContainer');
             try {
                 if (cachedSpreadsheetData.length === 0) {
-                    container.innerHTML = `<div class="text-center py-10"><i class="fa-solid fa-spinner fa-spin text-2xl text-[#0a7c6e]"></i></div>`;
+                    container.innerHTML = `<div class="text-center py-10"><i class="fa-solid fa-spinner fa-spin text-2xl text-[#1B4332]"></i></div>`;
                     await fetchFreshDataFromServer();
                 }
                 let filtered = cachedSpreadsheetData.filter(item => item["Nama MWC"] === selectedMWCName);
                 if(filtered.length === 0) {
-                    container.innerHTML = `<div class="bg-white p-8 rounded-2xl text-center text-gray-400 text-xs border">Belum ada log aktivitas untuk ${selectedMWCName}.</div>`;
+                    container.innerHTML = `<div class="bg-white p-8 rounded-2xl text-center text-slate-400 text-xs border">Belum ada log aktivitas untuk ${selectedMWCName}.</div>`;
                     return;
                 }
                 
@@ -2052,23 +2087,23 @@
                     let timeFormatted = row["Timestamp"] ? new Date(row["Timestamp"]).toLocaleString('id-ID') : "Waktu tidak tercatat";
                     let gridItems = [];
                     for (const [key, value] of Object.entries(row)) {
-                        if(key !== "Timestamp" && key !== "Nama MWC" && key !== "rowIndex") {
+                        if(key !== "Timestamp" && key !== "Nama MWC" && key !== "rowIndex" && key !== "_localUpdatedAt") {
                             gridItems.push(`
-                                <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 flex flex-col justify-between">
-                                    <span class="text-gray-500 font-semibold mb-1">${key}</span>
-                                    <span class="font-black text-[#0a7c6e] text-sm">${value !== "" ? value : "-"}</span>
+                                <div class="bg-[#FFF8EC] p-3.5 rounded-xl border border-[#40916C]/30 flex flex-col justify-between">
+                                    <span class="text-slate-500 font-semibold mb-1">${key}</span>
+                                    <span class="font-black text-[#1B4332] text-sm">${value !== "" ? value : "-"}</span>
                                 </div>
                             `);
                         }
                     }
                     historyHtml.push(`
-                        <div class="bg-white shadow-xl rounded-2xl border border-gray-200 overflow-hidden mb-6">
-                            <div class="bg-gradient-to-r from-[#0a7c6e] to-[#086358] text-white p-4 flex justify-between items-center">
+                        <div class="bg-white shadow-xl rounded-2xl border border-[#40916C]/30 overflow-hidden mb-6">
+                            <div class="bg-gradient-to-r from-[#1B4332] to-[#40916C] text-white p-4 flex justify-between items-center">
                                 <div>
-                                    <span class="bg-[#f59e0b] text-[#086358] text-[10px] font-extrabold px-3 py-1 rounded-full uppercase">Log Baris #${row["rowIndex"] || '-'}</span>
+                                    <span class="bg-[#F4A261] text-[#122e22] text-[10px] font-extrabold px-3 py-1 rounded-full uppercase">Log Baris #${row["rowIndex"] || '-'}</span>
                                     <h4 class="text-base font-bold mt-1">${row["Nama MWC"]}</h4>
                                 </div>
-                                <span class="text-[11px] text-emerald-100">${timeFormatted}</span>
+                                <span class="text-[11px] text-[#FFF8EC]">${timeFormatted}</span>
                             </div>
                             <div class="p-4 sm:p-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 text-xs">
                                 ${gridItems.join('')}
@@ -2078,11 +2113,10 @@
                 });
                 container.innerHTML = historyHtml.join('');
             } catch (err) {
-                container.innerHTML = `<div class="text-red-500 p-6 text-center text-xs">Gagal mengambil log aktivitas.</div>`;
+                container.innerHTML = `<div class="text-[#d9823c] p-6 text-center text-xs">Gagal mengambil log aktivitas.</div>`;
             }
         }
 
-        // 5. OPTIMISTIC UI UPDATE SAAT KIRIM FORM (LANGSUNG MUNCUL TANPA MENUNGGU RELOAD LAMA)
         document.getElementById('levelisasiForm').addEventListener('submit', function(e) {
             e.preventDefault();
             const btn = document.getElementById('submitBtn');
@@ -2128,8 +2162,10 @@
                 body: JSON.stringify(formData)
             })
             .then(() => {
+                const nowIso = new Date().toISOString();
                 const optimisticRecord = {
-                    "Timestamp": new Date().toISOString(),
+                    "Timestamp": nowIso,
+                    "_localUpdatedAt": Date.now(),
                     "Nama MWC": formData.nama_mwc,
                     "rowIndex": formData.rowIndex || (cachedSpreadsheetData.length + 2),
                     "Jumlah pengurus yg aktif": formData.p_aktif,
@@ -2162,14 +2198,14 @@
 
                 cachedSpreadsheetData.push(optimisticRecord);
                 localStorage.setItem(CACHE_KEY, JSON.stringify(cachedSpreadsheetData));
-                lastFetchTime = 0;
+                localStorage.setItem(CACHE_TIME_KEY, String(Date.now()));
                 updateSidebarMWCIndicators(cachedSpreadsheetData);
 
                 Swal.fire({
                     title: 'Berhasil Disinkronkan!',
                     text: `Data untuk ${selectedMWCName} berhasil diperbarui di server pusat.`,
                     icon: 'success',
-                    confirmButtonColor: '#0a7c6e'
+                    confirmButtonColor: PALETTE.forest
                 });
                 
                 showMatrixDashboard();

@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
     <title>Dashboard Eksekutif Levelisasi MWC - Unit UCR MWD PALU</title>
     <!-- CDN dioptimalkan dengan defer / preconnect agar tidak memblokir render awal -->
     <link rel="preconnect" href="https://cdnjs.cloudflare.com">
@@ -20,13 +20,35 @@
         .bg-custom-amber { background-color: #f59e0b; }
         .bg-custom-base { background-color: #fafafa; }
         .pdf-page-break { page-break-before: always; break-before: page; }
+        /* Optimalisasi Sentuhan & Cegah Zoom Otomatis Input di Handphone (iOS/Android) */
+        html, body {
+            max-width: 100vw;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+        input, select, textarea {
+            font-size: 16px !important;
+        }
+        @media (min-width: 640px) {
+            input, select, textarea {
+                font-size: 14px !important;
+            }
+        }
+        /* Custom SweetAlert Mobile Friendly */
+        .swal2-popup {
+            border-radius: 1.25rem !important;
+            padding: 1.25rem !important;
+        }
     </style>
 </head>
 <body class="bg-custom-base font-sans antialiased text-gray-800">
-    <div class="flex flex-col md:flex-row h-screen overflow-hidden">
+    <!-- BACKDROP OVERLAY MOBILE SAAT SIDEBAR TERBUKA -->
+    <div id="sidebarBackdrop" onclick="closeSidebar()" class="fixed inset-0 bg-black/50 backdrop-blur-[1px] z-25 hidden md:hidden transition-opacity"></div>
+
+    <div class="flex flex-col md:flex-row min-h-screen md:h-screen md:overflow-hidden">
         
-        <!-- SIDEBAR TERANG & BERSEMANGAT (#303841, #76ABAE, #FF5722, #EFE8DD) -->
-        <aside id="sidebar" class="w-full md:w-72 bg-gradient-to-b from-[#303841] via-[#2b323b] to-[#232930] text-[#EFE8DD] flex flex-col shadow-2xl z-30 border-r-2 border-[#76ABAE]/60 absolute md:relative inset-y-0 left-0 transform -translate-x-full md:translate-x-0 transition-transform duration-300">
+        <!-- SIDEBAR RESPONSIVE (#303841, #76ABAE, #FF5722, #EFE8DD) -->
+        <aside id="sidebar" class="w-[82vw] max-w-[290px] md:w-72 bg-gradient-to-b from-[#303841] via-[#2b323b] to-[#232930] text-[#EFE8DD] flex flex-col shadow-2xl z-30 border-r-2 border-[#76ABAE]/60 fixed md:relative inset-y-0 left-0 transform -translate-x-full md:translate-x-0 transition-transform duration-300 ease-out">
             <!-- Header Sidebar -->
             <div class="p-4 bg-[#232930] border-b border-[#76ABAE]/40 flex items-center justify-between md:justify-start gap-3">
                 <div class="flex items-center gap-3">
@@ -44,30 +66,30 @@
                         </p>
                     </div>
                 </div>
-                <button onclick="toggleSidebar()" class="md:hidden text-[#EFE8DD] hover:text-[#FF5722] text-lg px-2 transition">
+                <button onclick="closeSidebar()" aria-label="Tutup Menu" class="md:hidden w-10 h-10 rounded-xl bg-white/10 text-[#EFE8DD] hover:text-[#FF5722] flex items-center justify-center text-lg transition">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
 
             <!-- Navigasi Utama -->
-            <nav class="flex-1 px-3 py-4 space-y-2 overflow-y-auto">
-                <button id="navMatrixBtn" onclick="showMatrixDashboard(); toggleSidebar();" class="w-full text-left px-4 py-3 rounded-xl transition flex items-center justify-between bg-[#76ABAE] hover:bg-[#649b9e] text-[#303841] font-extrabold shadow-md border border-[#EFE8DD]/40">
-                    <span class="flex items-center gap-3">
+            <nav class="flex-1 px-3 py-4 space-y-2.5 overflow-y-auto">
+                <button id="navMatrixBtn" onclick="showMatrixDashboard(); closeSidebar();" class="w-full min-h-[46px] text-left px-4 py-3 rounded-xl transition flex items-center justify-between bg-[#76ABAE] hover:bg-[#649b9e] active:scale-[0.99] text-[#303841] font-extrabold shadow-md border border-[#EFE8DD]/40">
+                    <span class="flex items-center gap-3 text-sm">
                         <i class="fa-solid fa-chart-pie text-[#303841] text-base"></i>
                         <span>Matrix Transparansi</span>
                     </span>
                     <span class="text-[10px] bg-[#303841] text-[#EFE8DD] px-2 py-0.5 rounded-full font-black">26</span>
                 </button>
 
-                <button id="navTotalBtn" onclick="showTotalKaderView(); toggleSidebar();" class="w-full text-left px-4 py-3 rounded-xl transition flex items-center justify-between bg-[#38424d] hover:bg-[#76ABAE] hover:text-[#303841] text-[#EFE8DD] font-bold border border-[#76ABAE]/35 shadow-sm group">
-                    <span class="flex items-center gap-3">
+                <button id="navTotalBtn" onclick="showTotalKaderView(); closeSidebar();" class="w-full min-h-[46px] text-left px-4 py-3 rounded-xl transition flex items-center justify-between bg-[#38424d] hover:bg-[#76ABAE] hover:text-[#303841] active:scale-[0.99] text-[#EFE8DD] font-bold border border-[#76ABAE]/35 shadow-sm group">
+                    <span class="flex items-center gap-3 text-sm">
                         <i class="fa-solid fa-users-rectangle text-[#FF5722] group-hover:text-[#303841] text-base transition"></i>
                         <span>Total Kader & Agregat</span>
                     </span>
                     <i class="fa-solid fa-arrow-trend-up text-xs text-[#76ABAE] group-hover:text-[#303841]"></i>
                 </button>
 
-                <button onclick="showGuideModal(); toggleSidebar();" class="w-full text-left px-4 py-3 rounded-xl transition flex items-center gap-3 bg-gradient-to-r from-[#FF5722] to-[#e64a19] hover:from-[#ff6636] hover:to-[#FF5722] text-white font-extrabold mb-3 shadow-lg shadow-[#FF5722]/25">
+                <button onclick="showGuideModal(); closeSidebar();" class="w-full min-h-[46px] text-left px-4 py-3 rounded-xl transition flex items-center gap-3 bg-gradient-to-r from-[#FF5722] to-[#e64a19] hover:from-[#ff6636] hover:to-[#FF5722] active:scale-[0.99] text-white font-extrabold mb-3 shadow-lg shadow-[#FF5722]/25 text-sm">
                     <i class="fa-solid fa-book-open text-base"></i>
                     <span>Petunjuk Pengisian Data</span>
                 </button>
@@ -79,8 +101,8 @@
                         <span class="text-[9px] text-[#EFE8DD]/70 font-semibold">5 Wilayah</span>
                     </div>
 
-                    <div class="space-y-1">
-                        <button data-mwc-nav="MWC Tawaeli" onclick="selectMWCWithAuth('MWC Tawaeli'); toggleSidebar();" class="w-full text-left px-3.5 py-2.5 rounded-xl transition flex items-center justify-between text-sm font-semibold text-[#EFE8DD] hover:bg-[#38424d] hover:translate-x-0.5 border border-transparent hover:border-[#76ABAE]/40 group">
+                    <div class="space-y-1.5">
+                        <button data-mwc-nav="MWC Tawaeli" onclick="selectMWCWithAuth('MWC Tawaeli'); closeSidebar();" class="w-full min-h-[44px] text-left px-3.5 py-2.5 rounded-xl transition flex items-center justify-between text-sm font-semibold text-[#EFE8DD] hover:bg-[#38424d] active:bg-[#38424d] border border-transparent hover:border-[#76ABAE]/40 group">
                             <span class="flex items-center gap-2.5">
                                 <span id="mwcDot-MWC Tawaeli" class="w-2.5 h-2.5 rounded-full bg-[#FF5722] ring-2 ring-[#FF5722]/30"></span>
                                 <i class="fa-solid fa-location-dot text-[#76ABAE] group-hover:text-[#FF5722] text-xs transition"></i>
@@ -89,7 +111,7 @@
                             <i class="fa-solid fa-chevron-right text-[10px] text-[#76ABAE] group-hover:text-[#FF5722]"></i>
                         </button>
 
-                        <button data-mwc-nav="MWC Mantikulore" onclick="selectMWCWithAuth('MWC Mantikulore'); toggleSidebar();" class="w-full text-left px-3.5 py-2.5 rounded-xl transition flex items-center justify-between text-sm font-semibold text-[#EFE8DD] hover:bg-[#38424d] hover:translate-x-0.5 border border-transparent hover:border-[#76ABAE]/40 group">
+                        <button data-mwc-nav="MWC Mantikulore" onclick="selectMWCWithAuth('MWC Mantikulore'); closeSidebar();" class="w-full min-h-[44px] text-left px-3.5 py-2.5 rounded-xl transition flex items-center justify-between text-sm font-semibold text-[#EFE8DD] hover:bg-[#38424d] active:bg-[#38424d] border border-transparent hover:border-[#76ABAE]/40 group">
                             <span class="flex items-center gap-2.5">
                                 <span id="mwcDot-MWC Mantikulore" class="w-2.5 h-2.5 rounded-full bg-[#FF5722] ring-2 ring-[#FF5722]/30"></span>
                                 <i class="fa-solid fa-location-dot text-[#76ABAE] group-hover:text-[#FF5722] text-xs transition"></i>
@@ -98,7 +120,7 @@
                             <i class="fa-solid fa-chevron-right text-[10px] text-[#76ABAE] group-hover:text-[#FF5722]"></i>
                         </button>
 
-                        <button data-mwc-nav="MWC Palu Selatan" onclick="selectMWCWithAuth('MWC Palu Selatan'); toggleSidebar();" class="w-full text-left px-3.5 py-2.5 rounded-xl transition flex items-center justify-between text-sm font-semibold text-[#EFE8DD] hover:bg-[#38424d] hover:translate-x-0.5 border border-transparent hover:border-[#76ABAE]/40 group">
+                        <button data-mwc-nav="MWC Palu Selatan" onclick="selectMWCWithAuth('MWC Palu Selatan'); closeSidebar();" class="w-full min-h-[44px] text-left px-3.5 py-2.5 rounded-xl transition flex items-center justify-between text-sm font-semibold text-[#EFE8DD] hover:bg-[#38424d] active:bg-[#38424d] border border-transparent hover:border-[#76ABAE]/40 group">
                             <span class="flex items-center gap-2.5">
                                 <span id="mwcDot-MWC Palu Selatan" class="w-2.5 h-2.5 rounded-full bg-[#FF5722] ring-2 ring-[#FF5722]/30"></span>
                                 <i class="fa-solid fa-location-dot text-[#76ABAE] group-hover:text-[#FF5722] text-xs transition"></i>
@@ -107,7 +129,7 @@
                             <i class="fa-solid fa-chevron-right text-[10px] text-[#76ABAE] group-hover:text-[#FF5722]"></i>
                         </button>
 
-                        <button data-mwc-nav="MWC Tatanga" onclick="selectMWCWithAuth('MWC Tatanga'); toggleSidebar();" class="w-full text-left px-3.5 py-2.5 rounded-xl transition flex items-center justify-between text-sm font-semibold text-[#EFE8DD] hover:bg-[#38424d] hover:translate-x-0.5 border border-transparent hover:border-[#76ABAE]/40 group">
+                        <button data-mwc-nav="MWC Tatanga" onclick="selectMWCWithAuth('MWC Tatanga'); closeSidebar();" class="w-full min-h-[44px] text-left px-3.5 py-2.5 rounded-xl transition flex items-center justify-between text-sm font-semibold text-[#EFE8DD] hover:bg-[#38424d] active:bg-[#38424d] border border-transparent hover:border-[#76ABAE]/40 group">
                             <span class="flex items-center gap-2.5">
                                 <span id="mwcDot-MWC Tatanga" class="w-2.5 h-2.5 rounded-full bg-[#FF5722] ring-2 ring-[#FF5722]/30"></span>
                                 <i class="fa-solid fa-location-dot text-[#76ABAE] group-hover:text-[#FF5722] text-xs transition"></i>
@@ -116,7 +138,7 @@
                             <i class="fa-solid fa-chevron-right text-[10px] text-[#76ABAE] group-hover:text-[#FF5722]"></i>
                         </button>
 
-                        <button data-mwc-nav="MWC Ulujadi" onclick="selectMWCWithAuth('MWC Ulujadi'); toggleSidebar();" class="w-full text-left px-3.5 py-2.5 rounded-xl transition flex items-center justify-between text-sm font-semibold text-[#EFE8DD] hover:bg-[#38424d] hover:translate-x-0.5 border border-transparent hover:border-[#76ABAE]/40 group">
+                        <button data-mwc-nav="MWC Ulujadi" onclick="selectMWCWithAuth('MWC Ulujadi'); closeSidebar();" class="w-full min-h-[44px] text-left px-3.5 py-2.5 rounded-xl transition flex items-center justify-between text-sm font-semibold text-[#EFE8DD] hover:bg-[#38424d] active:bg-[#38424d] border border-transparent hover:border-[#76ABAE]/40 group">
                             <span class="flex items-center gap-2.5">
                                 <span id="mwcDot-MWC Ulujadi" class="w-2.5 h-2.5 rounded-full bg-[#FF5722] ring-2 ring-[#FF5722]/30"></span>
                                 <i class="fa-solid fa-location-dot text-[#76ABAE] group-hover:text-[#FF5722] text-xs transition"></i>
@@ -131,64 +153,72 @@
             <!-- Footer Kecil Sidebar -->
             <div class="p-3 bg-[#232930] border-t border-[#76ABAE]/30 text-[10px] text-[#EFE8DD]/75 flex items-center justify-between">
                 <span><i class="fa-solid fa-table text-[#76ABAE] mr-1"></i> Sheet1 Sinkron</span>
-                <span class="text-[#FF5722] font-bold">v2.4</span>
+                <span class="text-[#FF5722] font-bold">v2.5 Mobile</span>
             </div>
         </aside>
 
         <!-- KONTEN UTAMA -->
-        <main class="flex-1 flex flex-col h-screen overflow-y-auto bg-[#fafafa]">
-            <header class="bg-white shadow-sm py-4 px-4 sm:px-8 flex justify-between items-center border-b border-gray-200 sticky top-0 z-25">
-                <div class="flex items-center gap-3">
-                    <button onclick="toggleSidebar()" class="md:hidden text-[#0a7c6e] text-xl px-2 py-1"><i class="fa-solid fa-bars"></i></button>
-                    <h2 id="currentTitle" class="text-sm sm:text-base font-bold text-gray-800 flex items-center gap-2">
-                        <i class="fa-solid fa-table-cells text-[#0a7c6e]"></i> Matrix Transparansi Data Levelisasi MWC (26 Item Lengkap)
+        <main class="flex-1 flex flex-col min-h-screen md:h-screen md:overflow-y-auto bg-[#fafafa] w-full">
+            <header class="bg-white shadow-sm py-3 px-3.5 sm:px-8 flex flex-wrap justify-between items-center gap-2 border-b border-gray-200 sticky top-0 z-20">
+                <div class="flex items-center gap-2.5 min-w-0 flex-1">
+                    <button onclick="toggleSidebar()" aria-label="Buka Menu Navigasi" class="md:hidden w-10 h-10 rounded-xl bg-emerald-50 text-[#0a7c6e] active:bg-emerald-100 flex items-center justify-center text-lg flex-shrink-0 border border-emerald-200">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <h2 id="currentTitle" class="text-xs sm:text-base font-bold text-gray-800 flex items-center gap-2 leading-tight truncate">
+                        <i class="fa-solid fa-table-cells text-[#0a7c6e] flex-shrink-0"></i>
+                        <span class="truncate">Matrix Transparansi Levelisasi MWC (26 Item)</span>
                     </h2>
                 </div>
-                <div id="actionTabs" class="hidden gap-2">
-                    <button onclick="switchTab('input')" id="tabInputBtn" class="px-3 sm:px-4 py-2 bg-[#0a7c6e] text-white rounded-lg text-xs font-semibold shadow">Formulir Data</button>
-                    <button onclick="switchTab('view')" id="tabViewBtn" class="px-3 sm:px-4 py-2 bg-gray-100 text-gray-700 rounded-lg text-xs font-semibold shadow">Log Aktivitas</button>
+                <div class="flex items-center gap-1.5 flex-shrink-0">
+                    <button onclick="showGuideModal()" class="md:hidden w-9 h-9 rounded-xl bg-[#FF5722]/10 text-[#FF5722] flex items-center justify-center text-sm border border-[#FF5722]/30" title="Petunjuk Pengisian">
+                        <i class="fa-solid fa-circle-question"></i>
+                    </button>
+                    <div id="actionTabs" class="hidden gap-1.5">
+                        <button onclick="switchTab('input')" id="tabInputBtn" class="px-3 py-2 bg-[#0a7c6e] text-white rounded-lg text-xs font-semibold shadow min-h-[38px]">Formulir</button>
+                        <button onclick="switchTab('view')" id="tabViewBtn" class="px-3 py-2 bg-gray-100 text-gray-700 rounded-lg text-xs font-semibold shadow min-h-[38px]">Log</button>
+                    </div>
                 </div>
             </header>
 
-            <div class="p-4 sm:p-8 max-w-6xl mx-auto w-full flex-1">
+            <div class="p-3.5 sm:p-8 max-w-6xl mx-auto w-full flex-1">
                 
                 <!-- MATRIX SECTION -->
-                <div id="matrixSection" class="space-y-6">
-                    <div class="bg-gradient-to-r from-[#0a7c6e] to-[#086358] text-white rounded-2xl p-6 shadow-lg flex flex-col md:flex-row justify-between items-center gap-4">
-                        <div>
+                <div id="matrixSection" class="space-y-4 sm:space-y-6">
+                    <div class="bg-gradient-to-r from-[#0a7c6e] to-[#086358] text-white rounded-2xl p-4 sm:p-6 shadow-lg flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                        <div class="w-full md:w-auto">
                             <span class="bg-[#f59e0b] text-[#086358] text-[10px] font-black px-2.5 py-1 rounded-full uppercase">Unit UCR MWD Palu</span>
-                            <h3 class="text-xl sm:text-2xl font-black mt-2">Matrix Aktivitas Keseluruhan MWC</h3>
+                            <h3 class="text-lg sm:text-2xl font-black mt-2 leading-snug">Matrix Aktivitas Keseluruhan MWC</h3>
                             <p class="text-emerald-100 text-xs sm:text-sm mt-1">Menampilkan seluruh 26 indikator dari server secara utuh dan terstruktur.</p>
                         </div>
-                        <div class="flex flex-wrap gap-2 w-full md:w-auto justify-end items-center">
-                            <span id="syncIndicator" class="hidden text-[11px] bg-white/15 px-3 py-1.5 rounded-lg text-emerald-100 items-center gap-1.5">
+                        <div class="grid grid-cols-2 sm:flex sm:flex-wrap gap-2 w-full md:w-auto justify-end items-center">
+                            <span id="syncIndicator" class="hidden col-span-2 text-[11px] bg-white/15 px-3 py-1.5 rounded-lg text-emerald-100 items-center justify-center gap-1.5">
                                 <i class="fa-solid fa-sync fa-spin"></i> Sinkronisasi...
                             </span>
-                            <button onclick="downloadGlobalPDF()" class="flex-1 md:flex-none px-4 py-2.5 bg-white hover:bg-emerald-50 text-[#0a7c6e] font-extrabold text-xs sm:text-sm rounded-xl shadow transition flex items-center justify-center gap-2 cursor-pointer">
-                                <i class="fa-solid fa-file-pdf text-rose-600"></i> Save PDF Grafik Global
+                            <button onclick="downloadGlobalPDF()" class="col-span-2 sm:col-span-1 min-h-[42px] px-3.5 py-2.5 bg-white hover:bg-emerald-50 active:scale-[0.99] text-[#0a7c6e] font-extrabold text-xs sm:text-sm rounded-xl shadow transition flex items-center justify-center gap-2 cursor-pointer">
+                                <i class="fa-solid fa-file-pdf text-rose-600"></i> Save PDF Global
                             </button>
-                            <button onclick="exportToExcelPro()" class="flex-1 md:flex-none px-4 py-2.5 bg-[#f59e0b] hover:bg-[#d98b04] text-[#086358] font-extrabold text-xs sm:text-sm rounded-xl shadow transition flex items-center justify-center gap-2">
-                                <i class="fa-solid fa-file-excel"></i> Ekspor Excel Pro
+                            <button onclick="exportToExcelPro()" class="min-h-[42px] px-3.5 py-2.5 bg-[#f59e0b] hover:bg-[#d98b04] active:scale-[0.99] text-[#086358] font-extrabold text-xs sm:text-sm rounded-xl shadow transition flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-file-excel"></i> Excel Pro
                             </button>
-                            <button onclick="loadMatrixData(true)" class="px-3 py-2.5 bg-white/10 hover:bg-white/20 text-white font-bold text-xs rounded-xl transition" title="Muat Ulang Paksa dari Server">
-                                <i class="fa-solid fa-arrows-rotate"></i>
+                            <button onclick="loadMatrixData(true)" class="min-h-[42px] px-3.5 py-2.5 bg-white/15 hover:bg-white/25 active:scale-[0.99] text-white font-bold text-xs rounded-xl transition flex items-center justify-center gap-1.5" title="Muat Ulang Paksa dari Server">
+                                <i class="fa-solid fa-arrows-rotate"></i> <span class="sm:hidden">Muat Ulang</span>
                             </button>
                         </div>
                     </div>
 
                     <!-- FILTER DROPDOWN KARTU STATISTIK -->
-                    <div class="bg-white p-4 rounded-2xl shadow-sm border border-emerald-200 flex flex-col sm:flex-row justify-between items-center gap-3">
-                        <div class="flex items-center gap-2.5 w-full sm:w-auto">
+                    <div class="bg-white p-3.5 sm:p-4 rounded-2xl shadow-sm border border-emerald-200 flex flex-col sm:flex-row justify-between items-stretch sm:items-center gap-3">
+                        <div class="flex items-center gap-2.5">
                             <div class="w-9 h-9 rounded-xl bg-emerald-100 text-[#0a7c6e] flex items-center justify-center font-bold flex-shrink-0">
                                 <i class="fa-solid fa-filter"></i>
                             </div>
                             <div>
-                                <h4 class="text-xs font-bold text-gray-700 uppercase">Filter Wilayah Kartu Statistik & Grafik</h4>
-                                <p class="text-[11px] text-gray-400">Pilih MWC untuk melihat fokus data & komposisi marhalah</p>
+                                <h4 class="text-xs font-bold text-gray-700 uppercase">Filter Wilayah Statistik & Grafik</h4>
+                                <p class="text-[11px] text-gray-400">Pilih MWC untuk fokus data & komposisi marhalah</p>
                             </div>
                         </div>
                         <div class="w-full sm:w-72">
-                            <select id="mwcFilterDropdown" onchange="onMWCFilterChange(this.value)" class="w-full px-4 py-2.5 bg-slate-50 border border-emerald-300 rounded-xl font-bold text-xs text-[#0a7c6e] focus:ring-2 focus:ring-[#0a7c6e] outline-none shadow-sm cursor-pointer">
+                            <select id="mwcFilterDropdown" onchange="onMWCFilterChange(this.value)" class="w-full min-h-[44px] px-3.5 py-2.5 bg-slate-50 border border-emerald-300 rounded-xl font-bold text-xs text-[#0a7c6e] focus:ring-2 focus:ring-[#0a7c6e] outline-none shadow-sm cursor-pointer">
                                 <option value="ALL">-- SEMUA MWC (TOTAL KOTA PALU) --</option>
                                 <option value="MWC Tawaeli">MWC Tawaeli</option>
                                 <option value="MWC Mantikulore">MWC Mantikulore</option>
@@ -199,84 +229,84 @@
                         </div>
                     </div>
 
-                    <!-- KARTU STATISTIK UTAMA (5 KARTU TERMASUK TOTAL PENGURUS) -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
-                        <div class="bg-white p-4 rounded-2xl shadow-sm border border-amber-300 flex items-center gap-3">
-                            <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-lg font-black flex-shrink-0"><i class="fa-solid fa-user-tie"></i></div>
-                            <div>
-                                <p id="labelStatPengurus" class="text-[10px] font-bold text-amber-700 uppercase tracking-wider">Total Pengurus</p>
+                    <!-- KARTU STATISTIK UTAMA (2 KOLOM DI HP, 5 KOLOM DI DESKTOP) -->
+                    <div class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 sm:gap-3.5">
+                        <div class="col-span-2 sm:col-span-1 bg-white p-3.5 sm:p-4 rounded-2xl shadow-sm border border-amber-300 flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-base sm:text-lg font-black flex-shrink-0"><i class="fa-solid fa-user-tie"></i></div>
+                            <div class="min-w-0">
+                                <p id="labelStatPengurus" class="text-[10px] font-bold text-amber-700 uppercase tracking-wider truncate">Total Pengurus</p>
                                 <h4 id="statTotalPengurus" class="text-lg font-black text-amber-700 mt-0.5">0</h4>
-                                <p id="subStatPengurus" class="text-[9px] text-gray-500 font-medium">Aktif: 0 | K. Aktif: 0</p>
+                                <p id="subStatPengurus" class="text-[10px] text-gray-500 font-medium">Aktif: 0 | K. Aktif: 0</p>
                             </div>
                         </div>
-                        <div class="bg-white p-4 rounded-2xl shadow-sm border border-emerald-300 flex items-center gap-3">
-                            <div class="w-10 h-10 rounded-xl bg-emerald-100 text-[#0a7c6e] flex items-center justify-center text-lg font-black flex-shrink-0"><i class="fa-solid fa-users"></i></div>
-                            <div>
-                                <p id="labelStatDaiyah" class="text-[10px] font-bold text-[#0a7c6e] uppercase tracking-wider">Total Daiyah</p>
-                                <h4 id="statDaiyah" class="text-lg font-black text-[#0a7c6e] mt-0.5">0</h4>
+                        <div class="bg-white p-3.5 sm:p-4 rounded-2xl shadow-sm border border-emerald-300 flex items-center gap-2.5 sm:gap-3">
+                            <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-emerald-100 text-[#0a7c6e] flex items-center justify-center text-base sm:text-lg font-black flex-shrink-0"><i class="fa-solid fa-users"></i></div>
+                            <div class="min-w-0">
+                                <p id="labelStatDaiyah" class="text-[10px] font-bold text-[#0a7c6e] uppercase tracking-wider leading-tight">Total Daiyah</p>
+                                <h4 id="statDaiyah" class="text-base sm:text-lg font-black text-[#0a7c6e] mt-0.5">0</h4>
                             </div>
                         </div>
-                        <div class="bg-white p-4 rounded-2xl shadow-sm border border-gray-200 flex items-center gap-3">
-                            <div class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center text-lg font-black flex-shrink-0"><i class="fa-solid fa-id-card"></i></div>
-                            <div>
-                                <p id="labelStatTarif" class="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Total Kader Ta'rif</p>
-                                <h4 id="statKaderTarif" class="text-lg font-black text-indigo-600 mt-0.5">0</h4>
+                        <div class="bg-white p-3.5 sm:p-4 rounded-2xl shadow-sm border border-gray-200 flex items-center gap-2.5 sm:gap-3">
+                            <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center text-base sm:text-lg font-black flex-shrink-0"><i class="fa-solid fa-id-card"></i></div>
+                            <div class="min-w-0">
+                                <p id="labelStatTarif" class="text-[10px] font-bold text-gray-400 uppercase tracking-wider leading-tight">Kader Ta'rif</p>
+                                <h4 id="statKaderTarif" class="text-base sm:text-lg font-black text-indigo-600 mt-0.5">0</h4>
                             </div>
                         </div>
-                        <div class="bg-white p-4 rounded-2xl shadow-sm border border-gray-200 flex items-center gap-3">
-                            <div class="w-10 h-10 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center text-lg font-black flex-shrink-0"><i class="fa-solid fa-user-check"></i></div>
-                            <div>
-                                <p id="labelStatTakwin" class="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Total Kader Takwin</p>
-                                <h4 id="statKaderTakwin" class="text-lg font-black text-teal-700 mt-0.5">0</h4>
+                        <div class="bg-white p-3.5 sm:p-4 rounded-2xl shadow-sm border border-gray-200 flex items-center gap-2.5 sm:gap-3">
+                            <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center text-base sm:text-lg font-black flex-shrink-0"><i class="fa-solid fa-user-check"></i></div>
+                            <div class="min-w-0">
+                                <p id="labelStatTakwin" class="text-[10px] font-bold text-gray-400 uppercase tracking-wider leading-tight">Kader Takwin</p>
+                                <h4 id="statKaderTakwin" class="text-base sm:text-lg font-black text-teal-700 mt-0.5">0</h4>
                             </div>
                         </div>
-                        <div class="bg-white p-4 rounded-2xl shadow-sm border border-gray-200 flex items-center gap-3">
-                            <div class="w-10 h-10 rounded-xl bg-orange-100 text-orange-600 flex items-center justify-center text-lg font-black flex-shrink-0"><i class="fa-solid fa-user-shield"></i></div>
-                            <div>
-                                <p id="labelStatTanfidz" class="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Total Kader Tanfidz</p>
-                                <h4 id="statKaderTanfidz" class="text-lg font-black text-orange-600 mt-0.5">0</h4>
+                        <div class="bg-white p-3.5 sm:p-4 rounded-2xl shadow-sm border border-gray-200 flex items-center gap-2.5 sm:gap-3">
+                            <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-orange-100 text-orange-600 flex items-center justify-center text-base sm:text-lg font-black flex-shrink-0"><i class="fa-solid fa-user-shield"></i></div>
+                            <div class="min-w-0">
+                                <p id="labelStatTanfidz" class="text-[10px] font-bold text-gray-400 uppercase tracking-wider leading-tight">Kader Tanfidz</p>
+                                <h4 id="statKaderTanfidz" class="text-base sm:text-lg font-black text-orange-600 mt-0.5">0</h4>
                             </div>
                         </div>
                     </div>
 
                     <!-- ANALITIK VISUAL LEVELISASI KADER & MARHALAH -->
-                    <div id="analyticsChartSection" class="bg-white rounded-2xl shadow-xl border border-gray-200 p-5 sm:p-6">
-                        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 border-b border-gray-100 pb-4 mb-5">
+                    <div id="analyticsChartSection" class="bg-white rounded-2xl shadow-xl border border-gray-200 p-4 sm:p-6">
+                        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 border-b border-gray-100 pb-4 mb-4 sm:mb-5">
                             <div>
                                 <span class="bg-emerald-100 text-[#0a7c6e] text-[10px] font-black px-2.5 py-0.5 rounded-full uppercase">Analitik Levelisasi & Piramida Kader</span>
-                                <h4 id="chartMainHeading" class="text-base sm:text-lg font-black text-gray-800 mt-1">Distribusi Kader Berdasarkan Marhalah per MWC & Keseluruhan</h4>
-                                <p id="chartSubHeading" class="text-xs text-gray-500">Perbandingan kader Ta'rif, Takwin, Tanfidz, dan Daiyah di seluruh wilayah MWD Palu.</p>
+                                <h4 id="chartMainHeading" class="text-sm sm:text-lg font-black text-gray-800 mt-1 leading-snug">Distribusi Kader Berdasarkan Marhalah per MWC & Keseluruhan</h4>
+                                <p id="chartSubHeading" class="text-xs text-gray-500 mt-0.5">Perbandingan kader Ta'rif, Takwin, Tanfidz, dan Daiyah di seluruh wilayah MWD Palu.</p>
                             </div>
-                            <div class="flex items-center gap-2 self-end sm:self-center">
+                            <div class="flex items-center gap-2 self-start sm:self-center">
                                 <span id="totalKaderBadge" class="px-3 py-1.5 bg-slate-100 text-slate-700 font-extrabold text-xs rounded-xl border border-slate-200">
                                     Total Marhalah: 0 Kader
                                 </span>
                             </div>
                         </div>
 
-                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-center">
+                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6 items-center">
                             <!-- Grafik Bar Perbandingan MWC / Detail Marhalah -->
-                            <div class="lg:col-span-2 bg-slate-50/70 p-4 rounded-xl border border-slate-200">
-                                <div class="flex justify-between items-center mb-2">
-                                    <h5 id="barChartTitle" class="text-xs font-bold text-[#0a7c6e] uppercase tracking-wider">
-                                        <i class="fa-solid fa-chart-column mr-1.5"></i> Komparasi Marhalah Antar MWC
+                            <div class="lg:col-span-2 bg-slate-50/70 p-3 sm:p-4 rounded-xl border border-slate-200">
+                                <div class="flex justify-between items-center mb-2 gap-2">
+                                    <h5 id="barChartTitle" class="text-[11px] sm:text-xs font-bold text-[#0a7c6e] uppercase tracking-wider">
+                                        <i class="fa-solid fa-chart-column mr-1"></i> Komparasi Marhalah Antar MWC
                                     </h5>
-                                    <span class="text-[10px] text-gray-400 font-medium">Satuan: Orang / Kader</span>
+                                    <span class="text-[10px] text-gray-400 font-medium flex-shrink-0">Satuan: Orang</span>
                                 </div>
-                                <div class="relative h-72 w-full">
+                                <div class="relative h-64 sm:h-72 w-full">
                                     <canvas id="mwcMarhalahBarChart"></canvas>
                                 </div>
                             </div>
 
                             <!-- Grafik Donut Proporsi Keseluruhan / MWC Terpilih -->
-                            <div class="bg-slate-50/70 p-4 rounded-xl border border-slate-200 flex flex-col justify-between">
-                                <div class="flex justify-between items-center mb-2">
-                                    <h5 id="donutChartTitle" class="text-xs font-bold text-[#0a7c6e] uppercase tracking-wider">
-                                        <i class="fa-solid fa-chart-pie mr-1.5"></i> Proporsi Kader Marhalah
+                            <div class="bg-slate-50/70 p-3 sm:p-4 rounded-xl border border-slate-200 flex flex-col justify-between">
+                                <div class="flex justify-between items-center mb-2 gap-2">
+                                    <h5 id="donutChartTitle" class="text-[11px] sm:text-xs font-bold text-[#0a7c6e] uppercase tracking-wider">
+                                        <i class="fa-solid fa-chart-pie mr-1"></i> Proporsi Kader Marhalah
                                     </h5>
-                                    <span class="text-[10px] text-gray-400 font-medium">Persentase (%)</span>
+                                    <span class="text-[10px] text-gray-400 font-medium flex-shrink-0">Persen (%)</span>
                                 </div>
-                                <div class="relative h-60 w-full flex items-center justify-center">
+                                <div class="relative h-56 sm:h-60 w-full flex items-center justify-center">
                                     <canvas id="overallMarhalahDonutChart"></canvas>
                                 </div>
                                 <p class="text-[10px] text-center text-gray-500 mt-2">
@@ -286,7 +316,7 @@
                         </div>
                     </div>
 
-                    <div id="verticalMatrixContainer" class="space-y-6">
+                    <div id="verticalMatrixContainer" class="space-y-5 sm:space-y-6">
                         <div class="text-center py-10 bg-white rounded-2xl shadow-sm border border-gray-200">
                             <i class="fa-solid fa-spinner fa-spin text-3xl text-[#0a7c6e]"></i>
                             <p class="text-gray-500 mt-2 text-sm">Memuat rekap data lengkap dari server...</p>
@@ -295,180 +325,188 @@
                 </div>
 
                 <!-- TOTAL KADER & AGREGAT SECTION -->
-                <div id="totalKaderSection" class="hidden space-y-6">
-                    <div class="bg-gradient-to-r from-[#086358] to-[#0a7c6e] text-white rounded-2xl p-6 shadow-lg flex flex-col md:flex-row justify-between items-center gap-4">
+                <div id="totalKaderSection" class="hidden space-y-5 sm:space-y-6">
+                    <div class="bg-gradient-to-r from-[#086358] to-[#0a7c6e] text-white rounded-2xl p-4 sm:p-6 shadow-lg flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                         <div>
                             <span class="bg-[#f59e0b] text-[#086358] text-[10px] font-black px-2.5 py-1 rounded-full uppercase">Rekapitulasi Agregat Kota Palu</span>
-                            <h3 class="text-xl sm:text-2xl font-black mt-2">Menu Total Kader & Agregat Parsial</h3>
+                            <h3 class="text-lg sm:text-2xl font-black mt-2">Menu Total Kader & Agregat Parsial</h3>
                             <p class="text-emerald-100 text-xs sm:text-sm mt-1">Akumulasi parsial seluruh item formulir dari seluruh wilayah MWC.</p>
                         </div>
-                        <button onclick="showMatrixDashboard()" class="px-4 py-2.5 bg-white/10 hover:bg-white/20 text-white font-bold text-xs rounded-xl transition">
-                            <i class="fa-solid fa-arrow-left"></i> Kembali
+                        <button onclick="showMatrixDashboard()" class="w-full sm:w-auto min-h-[42px] px-4 py-2.5 bg-white/15 hover:bg-white/25 text-white font-bold text-xs rounded-xl transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-arrow-left"></i> Kembali ke Matrix
                         </button>
                     </div>
-                    <div class="bg-white rounded-2xl shadow-xl border border-gray-200 p-6 sm:p-8">
-                        <h4 class="text-base font-bold text-[#0a7c6e] mb-4 flex items-center gap-2">
+                    <div class="bg-white rounded-2xl shadow-xl border border-gray-200 p-4 sm:p-8">
+                        <h4 class="text-sm sm:text-base font-bold text-[#0a7c6e] mb-4 flex items-center gap-2">
                             <i class="fa-solid fa-calculator"></i> Rincian Akumulasi Masing-Masing MWC (Nomor 1 s.d. 26)
                         </h4>
-                        <div id="aggregateSummaryGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs"></div>
+                        <div id="aggregateSummaryGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4 text-xs"></div>
                     </div>
                 </div>
 
-                <!-- FORMULIR INPUT SECTION -->
-                <div id="inputSection" class="hidden bg-white shadow-xl rounded-2xl p-6 sm:p-8 border border-gray-200 mb-10">
-                    <div class="flex items-center justify-between mb-6 border-b pb-4">
-                        <h3 class="text-lg sm:text-xl font-bold text-[#0a7c6e] flex items-center gap-2">
-                            <i class="fa-solid fa-file-pen"></i> Form Pengisian Admin: <span id="formMwcName" class="text-[#ff6b35]"></span>
-                        </h3>
-                        <button type="button" onclick="showMatrixDashboard()" class="px-3 py-1.5 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-lg text-xs font-bold">
-                            <i class="fa-solid fa-arrow-left mr-1"></i> Batal / Kembali
-                        </button>
+                <!-- FORMULIR INPUT SECTION (MOBILE OPTIMIZED) -->
+                <div id="inputSection" class="hidden bg-white shadow-xl rounded-2xl p-4 sm:p-8 border border-gray-200 mb-10">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5 border-b pb-4">
+                        <div>
+                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-gray-400">Input Data Levelisasi</span>
+                            <h3 class="text-base sm:text-xl font-bold text-[#0a7c6e] flex items-center gap-2 mt-0.5">
+                                <i class="fa-solid fa-file-pen"></i> Admin: <span id="formMwcName" class="text-[#ff6b35]"></span>
+                            </h3>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button type="button" onclick="showGuideModal()" class="flex-1 sm:flex-none min-h-[40px] px-3 py-2 bg-[#FF5722]/10 hover:bg-[#FF5722]/20 text-[#FF5722] rounded-xl text-xs font-bold flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-book-open"></i> Petunjuk
+                            </button>
+                            <button type="button" onclick="showMatrixDashboard()" class="flex-1 sm:flex-none min-h-[40px] px-3 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-arrow-left"></i> Batal
+                            </button>
+                        </div>
                     </div>
                     <form id="levelisasiForm" class="space-y-6">
                         <input type="hidden" id="input_nama_mwc">
                         <input type="hidden" id="edit_row_index" value="">
                         
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
-                            <div>
-                                <label class="block font-semibold text-gray-700 mb-1">1. Jumlah pengurus yg aktif :</label>
-                                <input type="number" id="p_aktif" min="0" value="0" required class="w-full px-4 py-2 rounded-lg border focus:ring-2 focus:ring-[#0a7c6e]">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 text-sm">
+                            <div class="bg-slate-50/70 p-3.5 rounded-xl border border-slate-200/80">
+                                <label class="block font-semibold text-gray-700 mb-1.5 text-xs sm:text-sm">1. Jumlah pengurus yg aktif :</label>
+                                <input type="number" inputmode="numeric" id="p_aktif" min="0" value="0" required class="w-full min-h-[44px] px-3.5 py-2.5 bg-white rounded-xl border border-gray-300 focus:ring-2 focus:ring-[#0a7c6e] outline-none">
                             </div>
-                            <div>
-                                <label class="block font-semibold text-gray-700 mb-1">2. Jumlah pengurus yang kurang aktif :</label>
-                                <input type="number" id="p_kurang_aktif" min="0" value="0" required class="w-full px-4 py-2 rounded-lg border focus:ring-2 focus:ring-[#0a7c6e]">
+                            <div class="bg-slate-50/70 p-3.5 rounded-xl border border-slate-200/80">
+                                <label class="block font-semibold text-gray-700 mb-1.5 text-xs sm:text-sm">2. Jumlah pengurus yang kurang aktif :</label>
+                                <input type="number" inputmode="numeric" id="p_kurang_aktif" min="0" value="0" required class="w-full min-h-[44px] px-3.5 py-2.5 bg-white rounded-xl border border-gray-300 focus:ring-2 focus:ring-[#0a7c6e] outline-none">
                             </div>
-                            <div>
-                                <label class="block font-semibold text-gray-700 mb-1">3. Memiliki Layanan sosial dan Kesehatan (klinik) :</label>
-                                <select id="layanan_sosial" class="w-full px-4 py-2 rounded-lg border">
+                            <div class="bg-slate-50/70 p-3.5 rounded-xl border border-slate-200/80">
+                                <label class="block font-semibold text-gray-700 mb-1.5 text-xs sm:text-sm">3. Memiliki Layanan sosial dan Kesehatan (klinik) :</label>
+                                <select id="layanan_sosial" class="w-full min-h-[44px] px-3.5 py-2.5 bg-white rounded-xl border border-gray-300 focus:ring-2 focus:ring-[#0a7c6e] outline-none">
                                     <option value="Tidak">Tidak</option>
                                     <option value="Ya">Ya</option>
                                 </select>
                             </div>
-                            <div>
-                                <label class="block font-semibold text-gray-700 mb-1">4. Jumlah Daiyah :</label>
-                                <input type="number" id="jml_daiyah" min="0" value="0" class="w-full px-4 py-2 rounded-lg border">
+                            <div class="bg-slate-50/70 p-3.5 rounded-xl border border-slate-200/80">
+                                <label class="block font-semibold text-gray-700 mb-1.5 text-xs sm:text-sm">4. Jumlah Daiyah :</label>
+                                <input type="number" inputmode="numeric" id="jml_daiyah" min="0" value="0" class="w-full min-h-[44px] px-3.5 py-2.5 bg-white rounded-xl border border-gray-300 focus:ring-2 focus:ring-[#0a7c6e] outline-none">
                             </div>
-                            <div>
-                                <label class="block font-semibold text-gray-700 mb-1">5. Jumlah kader Ta’rif :</label>
-                                <input type="number" id="kader_tarif" min="0" value="0" class="w-full px-4 py-2 rounded-lg border">
+                            <div class="bg-slate-50/70 p-3.5 rounded-xl border border-slate-200/80">
+                                <label class="block font-semibold text-gray-700 mb-1.5 text-xs sm:text-sm">5. Jumlah kader Ta’rif :</label>
+                                <input type="number" inputmode="numeric" id="kader_tarif" min="0" value="0" class="w-full min-h-[44px] px-3.5 py-2.5 bg-white rounded-xl border border-gray-300 focus:ring-2 focus:ring-[#0a7c6e] outline-none">
                             </div>
-                            <div>
-                                <label class="block font-semibold text-gray-700 mb-1">6. Jumlah kader Takwin :</label>
-                                <input type="number" id="kader_takwin" min="0" value="0" class="w-full px-4 py-2 rounded-lg border">
+                            <div class="bg-slate-50/70 p-3.5 rounded-xl border border-slate-200/80">
+                                <label class="block font-semibold text-gray-700 mb-1.5 text-xs sm:text-sm">6. Jumlah kader Takwin :</label>
+                                <input type="number" inputmode="numeric" id="kader_takwin" min="0" value="0" class="w-full min-h-[44px] px-3.5 py-2.5 bg-white rounded-xl border border-gray-300 focus:ring-2 focus:ring-[#0a7c6e] outline-none">
                             </div>
-                            <div>
-                                <label class="block font-semibold text-gray-700 mb-1">7. Jumlah Kader Tanfidz :</label>
-                                <input type="number" id="kader_tanfidz" min="0" value="0" class="w-full px-4 py-2 rounded-lg border">
+                            <div class="bg-slate-50/70 p-3.5 rounded-xl border border-slate-200/80">
+                                <label class="block font-semibold text-gray-700 mb-1.5 text-xs sm:text-sm">7. Jumlah Kader Tanfidz :</label>
+                                <input type="number" inputmode="numeric" id="kader_tanfidz" min="0" value="0" class="w-full min-h-[44px] px-3.5 py-2.5 bg-white rounded-xl border border-gray-300 focus:ring-2 focus:ring-[#0a7c6e] outline-none">
                             </div>
-                            <div>
-                                <label class="block font-semibold text-gray-700 mb-1">8. Jumlah tenaga kesehatan (perawat, dokter, bidan) :</label>
-                                <input type="number" id="jml_nakes" min="0" value="0" class="w-full px-4 py-2 rounded-lg border">
+                            <div class="bg-slate-50/70 p-3.5 rounded-xl border border-slate-200/80">
+                                <label class="block font-semibold text-gray-700 mb-1.5 text-xs sm:text-sm">8. Jumlah tenaga kesehatan (perawat, dokter, bidan) :</label>
+                                <input type="number" inputmode="numeric" id="jml_nakes" min="0" value="0" class="w-full min-h-[44px] px-3.5 py-2.5 bg-white rounded-xl border border-gray-300 focus:ring-2 focus:ring-[#0a7c6e] outline-none">
                             </div>
-                            <div>
-                                <label class="block font-semibold text-gray-700 mb-1">9. Jumlah Alumni Stiba :</label>
-                                <input type="number" id="alumni_stiba" min="0" value="0" class="w-full px-4 py-2 rounded-lg border">
+                            <div class="bg-slate-50/70 p-3.5 rounded-xl border border-slate-200/80">
+                                <label class="block font-semibold text-gray-700 mb-1.5 text-xs sm:text-sm">9. Jumlah Alumni Stiba :</label>
+                                <input type="number" inputmode="numeric" id="alumni_stiba" min="0" value="0" class="w-full min-h-[44px] px-3.5 py-2.5 bg-white rounded-xl border border-gray-300 focus:ring-2 focus:ring-[#0a7c6e] outline-none">
                             </div>
-                            <div>
-                                <label class="block font-semibold text-gray-700 mb-1">10. Jumlah Muhaffidzah :</label>
-                                <input type="number" id="jml_muhaffidzah" min="0" value="0" class="w-full px-4 py-2 rounded-lg border">
+                            <div class="bg-slate-50/70 p-3.5 rounded-xl border border-slate-200/80">
+                                <label class="block font-semibold text-gray-700 mb-1.5 text-xs sm:text-sm">10. Jumlah Muhaffidzah :</label>
+                                <input type="number" inputmode="numeric" id="jml_muhaffidzah" min="0" value="0" class="w-full min-h-[44px] px-3.5 py-2.5 bg-white rounded-xl border border-gray-300 focus:ring-2 focus:ring-[#0a7c6e] outline-none">
                             </div>
-                            <div>
-                                <label class="block font-semibold text-gray-700 mb-1">11. Jumlah MT :</label>
-                                <input type="number" id="jml_mt" min="0" value="0" class="w-full px-4 py-2 rounded-lg border">
+                            <div class="bg-slate-50/70 p-3.5 rounded-xl border border-slate-200/80">
+                                <label class="block font-semibold text-gray-700 mb-1.5 text-xs sm:text-sm">11. Jumlah MT :</label>
+                                <input type="number" inputmode="numeric" id="jml_mt" min="0" value="0" class="w-full min-h-[44px] px-3.5 py-2.5 bg-white rounded-xl border border-gray-300 focus:ring-2 focus:ring-[#0a7c6e] outline-none">
                             </div>
-                            <div>
-                                <label class="block font-semibold text-gray-700 mb-1">12. Jumlah dirosa :</label>
-                                <input type="number" id="jml_dirosa" min="0" value="0" class="w-full px-4 py-2 rounded-lg border">
+                            <div class="bg-slate-50/70 p-3.5 rounded-xl border border-slate-200/80">
+                                <label class="block font-semibold text-gray-700 mb-1.5 text-xs sm:text-sm">12. Jumlah dirosa :</label>
+                                <input type="number" inputmode="numeric" id="jml_dirosa" min="0" value="0" class="w-full min-h-[44px] px-3.5 py-2.5 bg-white rounded-xl border border-gray-300 focus:ring-2 focus:ring-[#0a7c6e] outline-none">
                             </div>
-                            <div class="md:col-span-2">
-                                <label class="block font-semibold text-gray-700 mb-1">13. Punya kantor/PDM/Sekret (Jika ada, tuliskan jika di sewa / punya sendiri) :</label>
-                                <input type="text" id="status_kantor" placeholder="Sewa / Punya Sendiri" class="w-full px-4 py-2 rounded-lg border">
+                            <div class="md:col-span-2 bg-slate-50/70 p-3.5 rounded-xl border border-slate-200/80">
+                                <label class="block font-semibold text-gray-700 mb-1.5 text-xs sm:text-sm">13. Punya kantor/PDM/Sekret (Jika ada, tuliskan jika di sewa / punya sendiri) :</label>
+                                <input type="text" id="status_kantor" placeholder="Sewa / Punya Sendiri / Belum Ada" class="w-full min-h-[44px] px-3.5 py-2.5 bg-white rounded-xl border border-gray-300 focus:ring-2 focus:ring-[#0a7c6e] outline-none">
                             </div>
-                            <div>
-                                <label class="block font-semibold text-gray-700 mb-1">14. Memiliki Unit Usaha MWC :</label>
-                                <input type="text" id="unit_usaha" placeholder="Sebutkan jika ada" class="w-full px-4 py-2 rounded-lg border">
+                            <div class="bg-slate-50/70 p-3.5 rounded-xl border border-slate-200/80">
+                                <label class="block font-semibold text-gray-700 mb-1.5 text-xs sm:text-sm">14. Memiliki Unit Usaha MWC :</label>
+                                <input type="text" id="unit_usaha" placeholder="Sebutkan jika ada" class="w-full min-h-[44px] px-3.5 py-2.5 bg-white rounded-xl border border-gray-300 focus:ring-2 focus:ring-[#0a7c6e] outline-none">
                             </div>
-                            <div>
-                                <label class="block font-semibold text-gray-700 mb-1">15. Memiliki Media dakwah online :</label>
-                                <select id="media_online" class="w-full px-4 py-2 rounded-lg border">
+                            <div class="bg-slate-50/70 p-3.5 rounded-xl border border-slate-200/80">
+                                <label class="block font-semibold text-gray-700 mb-1.5 text-xs sm:text-sm">15. Memiliki Media dakwah online :</label>
+                                <select id="media_online" class="w-full min-h-[44px] px-3.5 py-2.5 bg-white rounded-xl border border-gray-300 focus:ring-2 focus:ring-[#0a7c6e] outline-none">
                                     <option value="Tidak">Tidak</option>
                                     <option value="Ya">Ya</option>
                                 </select>
                             </div>
-                            <div>
-                                <label class="block font-semibold text-gray-700 mb-1">16. Jenis media dakwah :</label>
-                                <input type="text" id="jenis_media" placeholder="IG, Telegram, dll" class="w-full px-4 py-2 rounded-lg border">
+                            <div class="bg-slate-50/70 p-3.5 rounded-xl border border-slate-200/80">
+                                <label class="block font-semibold text-gray-700 mb-1.5 text-xs sm:text-sm">16. Jenis media dakwah :</label>
+                                <input type="text" id="jenis_media" placeholder="IG, Telegram, dll" class="w-full min-h-[44px] px-3.5 py-2.5 bg-white rounded-xl border border-gray-300 focus:ring-2 focus:ring-[#0a7c6e] outline-none">
                             </div>
-                            <div>
-                                <label class="block font-semibold text-gray-700 mb-1">17. Memiliki hardware yang memadai (laptop/PC, kamera dll) :</label>
-                                <select id="hardware" class="w-full px-4 py-2 rounded-lg border">
+                            <div class="bg-slate-50/70 p-3.5 rounded-xl border border-slate-200/80">
+                                <label class="block font-semibold text-gray-700 mb-1.5 text-xs sm:text-sm">17. Memiliki hardware yang memadai (laptop/PC, kamera dll) :</label>
+                                <select id="hardware" class="w-full min-h-[44px] px-3.5 py-2.5 bg-white rounded-xl border border-gray-300 focus:ring-2 focus:ring-[#0a7c6e] outline-none">
                                     <option value="Tidak">Tidak</option>
                                     <option value="Ya">Ya</option>
                                 </select>
                             </div>
-                            <div>
-                                <label class="block font-semibold text-gray-700 mb-1">18. Jumlah murabbiyah tarif 1 dan 2 :</label>
-                                <input type="number" id="m_tarif" min="0" value="0" class="w-full px-4 py-2 rounded-lg border">
+                            <div class="bg-slate-50/70 p-3.5 rounded-xl border border-slate-200/80">
+                                <label class="block font-semibold text-gray-700 mb-1.5 text-xs sm:text-sm">18. Jumlah murabbiyah tarif 1 dan 2 :</label>
+                                <input type="number" inputmode="numeric" id="m_tarif" min="0" value="0" class="w-full min-h-[44px] px-3.5 py-2.5 bg-white rounded-xl border border-gray-300 focus:ring-2 focus:ring-[#0a7c6e] outline-none">
                             </div>
-                            <div>
-                                <label class="block font-semibold text-gray-700 mb-1">19. Jumlah murabbiyah takwin :</label>
-                                <input type="number" id="m_takwin" min="0" value="0" class="w-full px-4 py-2 rounded-lg border">
+                            <div class="bg-slate-50/70 p-3.5 rounded-xl border border-slate-200/80">
+                                <label class="block font-semibold text-gray-700 mb-1.5 text-xs sm:text-sm">19. Jumlah murabbiyah takwin :</label>
+                                <input type="number" inputmode="numeric" id="m_takwin" min="0" value="0" class="w-full min-h-[44px] px-3.5 py-2.5 bg-white rounded-xl border border-gray-300 focus:ring-2 focus:ring-[#0a7c6e] outline-none">
                             </div>
-                            <div>
-                                <label class="block font-semibold text-gray-700 mb-1">20. Jumlah donatur :</label>
-                                <input type="number" id="donatur" min="0" value="0" class="w-full px-4 py-2 rounded-lg border">
+                            <div class="bg-slate-50/70 p-3.5 rounded-xl border border-slate-200/80">
+                                <label class="block font-semibold text-gray-700 mb-1.5 text-xs sm:text-sm">20. Jumlah donatur :</label>
+                                <input type="number" inputmode="numeric" id="donatur" min="0" value="0" class="w-full min-h-[44px] px-3.5 py-2.5 bg-white rounded-xl border border-gray-300 focus:ring-2 focus:ring-[#0a7c6e] outline-none">
                             </div>
-                            <div>
-                                <label class="block font-semibold text-gray-700 mb-1">21. Jumlah trainer Diklat Murabbiyah :</label>
-                                <input type="number" id="trainer_murabbiyah" min="0" value="0" class="w-full px-4 py-2 rounded-lg border">
+                            <div class="bg-slate-50/70 p-3.5 rounded-xl border border-slate-200/80">
+                                <label class="block font-semibold text-gray-700 mb-1.5 text-xs sm:text-sm">21. Jumlah trainer Diklat Murabbiyah :</label>
+                                <input type="number" inputmode="numeric" id="trainer_murabbiyah" min="0" value="0" class="w-full min-h-[44px] px-3.5 py-2.5 bg-white rounded-xl border border-gray-300 focus:ring-2 focus:ring-[#0a7c6e] outline-none">
                             </div>
-                            <div>
-                                <label class="block font-semibold text-gray-700 mb-1">22. Jumlah kader yg mengikuti pelatihan Dirosa :</label>
-                                <input type="number" id="kader_dirosa" min="0" value="0" class="w-full px-4 py-2 rounded-lg border">
+                            <div class="bg-slate-50/70 p-3.5 rounded-xl border border-slate-200/80">
+                                <label class="block font-semibold text-gray-700 mb-1.5 text-xs sm:text-sm">22. Jumlah kader yg mengikuti pelatihan Dirosa :</label>
+                                <input type="number" inputmode="numeric" id="kader_dirosa" min="0" value="0" class="w-full min-h-[44px] px-3.5 py-2.5 bg-white rounded-xl border border-gray-300 focus:ring-2 focus:ring-[#0a7c6e] outline-none">
                             </div>
-                            <div>
-                                <label class="block font-semibold text-gray-700 mb-1">23. Jumlah pengajar qur'an (mudarrisah) :</label>
-                                <input type="number" id="mudarrisah" min="0" value="0" class="w-full px-4 py-2 rounded-lg border">
+                            <div class="bg-slate-50/70 p-3.5 rounded-xl border border-slate-200/80">
+                                <label class="block font-semibold text-gray-700 mb-1.5 text-xs sm:text-sm">23. Jumlah pengajar qur'an (mudarrisah) :</label>
+                                <input type="number" inputmode="numeric" id="mudarrisah" min="0" value="0" class="w-full min-h-[44px] px-3.5 py-2.5 bg-white rounded-xl border border-gray-300 focus:ring-2 focus:ring-[#0a7c6e] outline-none">
                             </div>
-                            <div>
-                                <label class="block font-semibold text-gray-700 mb-1">24. Jumlah pengurus yang telah mengikuti Diklat Manajemen Pengurus :</label>
-                                <input type="number" id="diklat_manajemen" min="0" value="0" class="w-full px-4 py-2 rounded-lg border">
+                            <div class="bg-slate-50/70 p-3.5 rounded-xl border border-slate-200/80">
+                                <label class="block font-semibold text-gray-700 mb-1.5 text-xs sm:text-sm">24. Jumlah pengurus yang telah mengikuti Diklat Manajemen Pengurus :</label>
+                                <input type="number" inputmode="numeric" id="diklat_manajemen" min="0" value="0" class="w-full min-h-[44px] px-3.5 py-2.5 bg-white rounded-xl border border-gray-300 focus:ring-2 focus:ring-[#0a7c6e] outline-none">
                             </div>
-                            <div>
-                                <label class="block font-semibold text-gray-700 mb-1">25. Jumlah pengurus yang telah mengikuti Diklat Kepemimpinan :</label>
-                                <input type="number" id="diklat_kepemimpinan" min="0" value="0" class="w-full px-4 py-2 rounded-lg border">
+                            <div class="bg-slate-50/70 p-3.5 rounded-xl border border-slate-200/80">
+                                <label class="block font-semibold text-gray-700 mb-1.5 text-xs sm:text-sm">25. Jumlah pengurus yang telah mengikuti Diklat Kepemimpinan :</label>
+                                <input type="number" inputmode="numeric" id="diklat_kepemimpinan" min="0" value="0" class="w-full min-h-[44px] px-3.5 py-2.5 bg-white rounded-xl border border-gray-300 focus:ring-2 focus:ring-[#0a7c6e] outline-none">
                             </div>
-                            <div>
-                                <label class="block font-semibold text-gray-700 mb-1">26. Jumlah tim tanggap sosial (Wahdah Peduli, Tim Peny. Jenazah, dll) :</label>
-                                <input type="number" id="tim_sosial" min="0" value="0" class="w-full px-4 py-2 rounded-lg border">
+                            <div class="bg-slate-50/70 p-3.5 rounded-xl border border-slate-200/80">
+                                <label class="block font-semibold text-gray-700 mb-1.5 text-xs sm:text-sm">26. Jumlah tim tanggap sosial (Wahdah Peduli, Tim Peny. Jenazah, dll) :</label>
+                                <input type="number" inputmode="numeric" id="tim_sosial" min="0" value="0" class="w-full min-h-[44px] px-3.5 py-2.5 bg-white rounded-xl border border-gray-300 focus:ring-2 focus:ring-[#0a7c6e] outline-none">
                             </div>
                         </div>
-                        <button type="submit" id="submitBtn" class="w-full bg-[#0a7c6e] hover:bg-[#086358] text-white font-bold py-3 rounded-xl shadow-lg transition text-sm">
+                        <button type="submit" id="submitBtn" class="w-full min-h-[50px] bg-[#0a7c6e] hover:bg-[#086358] active:scale-[0.99] text-white font-extrabold py-3.5 rounded-xl shadow-lg transition text-sm">
                             <i class="fa-solid fa-paper-plane mr-2"></i> Kirim & Perbarui Data MWC
                         </button>
                     </form>
                 </div>
 
                 <!-- LOG AKTIVITAS SECTION -->
-                <div id="viewSection" class="hidden space-y-6">
-                    <div class="bg-white shadow-sm rounded-2xl p-6 border border-gray-200 flex flex-col sm:flex-row justify-between items-center gap-4">
+                <div id="viewSection" class="hidden space-y-5 sm:space-y-6">
+                    <div class="bg-white shadow-sm rounded-2xl p-4 sm:p-6 border border-gray-200 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
                         <div>
-                            <h3 class="text-lg sm:text-xl font-bold text-[#0a7c6e]">Log Aktivitas: <span id="viewMwcName" class="text-[#ff6b35]"></span></h3>
+                            <h3 class="text-base sm:text-xl font-bold text-[#0a7c6e]">Log Aktivitas: <span id="viewMwcName" class="text-[#ff6b35]"></span></h3>
                             <p class="text-xs text-gray-500 mt-0.5">Riwayat pembaruan data wilayah.</p>
                         </div>
-                        <div class="flex items-center gap-2">
-                            <button onclick="switchTab('input')" class="px-4 py-2 bg-[#0a7c6e] text-white rounded-lg text-xs font-semibold shadow"><i class="fa-solid fa-plus mr-1"></i> Form Baru</button>
-                            <button onclick="loadMatrixData(true)" class="px-4 py-2 bg-gray-100 text-gray-700 rounded-lg text-xs font-semibold shadow"><i class="fa-solid fa-rotate mr-1"></i> Muat Ulang</button>
+                        <div class="flex items-center gap-2 w-full sm:w-auto">
+                            <button onclick="switchTab('input')" class="flex-1 sm:flex-none min-h-[40px] px-4 py-2 bg-[#0a7c6e] text-white rounded-xl text-xs font-semibold shadow"><i class="fa-solid fa-plus mr-1"></i> Form Baru</button>
+                            <button onclick="loadMatrixData(true)" class="flex-1 sm:flex-none min-h-[40px] px-4 py-2 bg-gray-100 text-gray-700 rounded-xl text-xs font-semibold shadow"><i class="fa-solid fa-rotate mr-1"></i> Muat Ulang</button>
                         </div>
                     </div>
-                    <div id="historyContainer" class="space-y-6"></div>
+                    <div id="historyContainer" class="space-y-5 sm:space-y-6"></div>
                 </div>
 
             </div>
         </main>
     </div>
 
-    <!-- JAVASCRIPT UTAMA (SAVE PDF HALAMAN 1-3 TETAP ADA; HALAMAN 4-5 DIHAPUS) -->
+    <!-- JAVASCRIPT UTAMA (MOBILE OPTIMIZED + PETUNJUK LEVELISASI LENGKAP + SAVE PDF HALAMAN 1-3) -->
     <script>
         const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyfsLoph0p05qDLAut029mrEMr_Ma4J9Ztwv2OfpWP6EeGHcoKpqYoIZiCOTWSmSh68hw/exec";
         const CACHE_KEY = "mwc_ucr_palu_data_v1";
@@ -510,11 +548,7 @@
         let currentAdminPin = "";
         let cachedSpreadsheetData = [];
         let lastFetchTime = 0;
-
-        // Simpan PIN admin terverifikasi per MWC selama sesi browser aktif agar edit cepat & praktis
         let verifiedPinsByMWC = {};
-
-        // Instance Grafik Global
         let mwcBarChartInstance = null;
         let overallDonutChartInstance = null;
 
@@ -536,7 +570,23 @@
         });
 
         function toggleSidebar() {
-            document.getElementById('sidebar').classList.toggle('-translate-x-full');
+            const sidebar = document.getElementById('sidebar');
+            const backdrop = document.getElementById('sidebarBackdrop');
+            const isClosed = sidebar.classList.contains('-translate-x-full');
+            if (isClosed) {
+                sidebar.classList.remove('-translate-x-full');
+                backdrop.classList.remove('hidden');
+            } else {
+                sidebar.classList.add('-translate-x-full');
+                backdrop.classList.add('hidden');
+            }
+        }
+
+        function closeSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const backdrop = document.getElementById('sidebarBackdrop');
+            sidebar.classList.add('-translate-x-full');
+            backdrop.classList.add('hidden');
         }
 
         function updateSidebarMWCIndicators(data = cachedSpreadsheetData) {
@@ -741,7 +791,7 @@
             } else if (meta.type === "number") {
                 swalConfig.input = 'number';
                 swalConfig.inputValue = currentVal !== "" ? currentVal : "0";
-                swalConfig.inputAttributes = { min: 0, step: 1 };
+                swalConfig.inputAttributes = { min: 0, step: 1, inputmode: 'numeric' };
             } else {
                 swalConfig.input = 'text';
                 swalConfig.inputValue = currentVal;
@@ -840,7 +890,7 @@
             };
         }
 
-        // RENDER GRAFIK LEVELISASI KADER & MARHALAH (DONUT PROPORSI HANYA TA'RIF, TAKWIN, TANFIDZ)
+        // RENDER GRAFIK LEVELISASI KADER & MARHALAH
         function renderKaderMarhalahCharts(data, filterMWC = "ALL") {
             if (typeof Chart === 'undefined') {
                 setTimeout(() => renderKaderMarhalahCharts(data, filterMWC), 150);
@@ -869,8 +919,8 @@
             if (filterMWC === "ALL") {
                 document.getElementById('chartMainHeading').innerText = "Distribusi Kader Berdasarkan Marhalah per MWC & Keseluruhan";
                 document.getElementById('chartSubHeading').innerText = "Perbandingan kader Ta'rif, Takwin, Tanfidz, dan Daiyah di seluruh wilayah MWD Palu.";
-                document.getElementById('barChartTitle').innerHTML = `<i class="fa-solid fa-chart-column mr-1.5"></i> Komparasi Marhalah Antar MWC`;
-                document.getElementById('donutChartTitle').innerHTML = `<i class="fa-solid fa-chart-pie mr-1.5"></i> Proporsi Kader Marhalah`;
+                document.getElementById('barChartTitle').innerHTML = `<i class="fa-solid fa-chart-column mr-1"></i> Komparasi Marhalah Antar MWC`;
+                document.getElementById('donutChartTitle').innerHTML = `<i class="fa-solid fa-chart-pie mr-1"></i> Proporsi Kader Marhalah`;
                 document.getElementById('totalKaderBadge').innerText = `Total Marhalah: ${totals.totalMarhalah.toLocaleString('id-ID')} Kader`;
 
                 const labels = MWC_LIST.map(m => m.replace("MWC ", ""));
@@ -884,10 +934,10 @@
                     data: {
                         labels: labels,
                         datasets: [
-                            { label: "Kader Ta'rif", data: dataTarif, backgroundColor: palette.tarif, borderRadius: 5 },
-                            { label: "Kader Takwin", data: dataTakwin, backgroundColor: palette.takwin, borderRadius: 5 },
-                            { label: "Kader Tanfidz", data: dataTanfidz, backgroundColor: palette.tanfidz, borderRadius: 5 },
-                            { label: "Daiyah", data: dataDaiyah, backgroundColor: palette.daiyah, borderRadius: 5 }
+                            { label: "Ta'rif", data: dataTarif, backgroundColor: palette.tarif, borderRadius: 4 },
+                            { label: "Takwin", data: dataTakwin, backgroundColor: palette.takwin, borderRadius: 4 },
+                            { label: "Tanfidz", data: dataTanfidz, backgroundColor: palette.tanfidz, borderRadius: 4 },
+                            { label: "Daiyah", data: dataDaiyah, backgroundColor: palette.daiyah, borderRadius: 4 }
                         ]
                     },
                     options: {
@@ -895,7 +945,7 @@
                         maintainAspectRatio: false,
                         animation: false,
                         plugins: {
-                            legend: { position: 'top', labels: { font: { size: 11, weight: 'bold' }, usePointStyle: true } },
+                            legend: { position: 'top', labels: { font: { size: 10, weight: 'bold' }, usePointStyle: true, boxWidth: 8 } },
                             datalabels: {
                                 anchor: 'end',
                                 align: 'top',
@@ -907,7 +957,7 @@
                         },
                         scales: {
                             y: { beginAtZero: true, ticks: { precision: 0, font: { size: 10 } }, grid: { color: '#e2e8f0' } },
-                            x: { ticks: { font: { size: 11, weight: 'bold' } }, grid: { display: false } }
+                            x: { ticks: { font: { size: 10, weight: 'bold' } }, grid: { display: false } }
                         }
                     }
                 });
@@ -946,20 +996,20 @@
                 const m = perMWC[filterMWC] || { tarif: 0, takwin: 0, tanfidz: 0, daiyah: 0, totalMarhalah: 0 };
                 document.getElementById('chartMainHeading').innerText = `Profil Kader & Marhalah Wilayah: ${filterMWC}`;
                 document.getElementById('chartSubHeading').innerText = `Rincian jumlah kader per jenjang marhalah dan daiyah khusus wilayah ${filterMWC}.`;
-                document.getElementById('barChartTitle').innerHTML = `<i class="fa-solid fa-chart-column mr-1.5"></i> Komposisi Marhalah (${filterMWC})`;
-                document.getElementById('donutChartTitle').innerHTML = `<i class="fa-solid fa-chart-pie mr-1.5"></i> Rasio Marhalah (${filterMWC})`;
+                document.getElementById('barChartTitle').innerHTML = `<i class="fa-solid fa-chart-column mr-1"></i> Komposisi Marhalah (${filterMWC})`;
+                document.getElementById('donutChartTitle').innerHTML = `<i class="fa-solid fa-chart-pie mr-1"></i> Rasio Marhalah (${filterMWC})`;
                 document.getElementById('totalKaderBadge').innerText = `Total Marhalah ${filterMWC.replace("MWC ", "")}: ${m.totalMarhalah.toLocaleString('id-ID')} Kader`;
 
                 mwcBarChartInstance = new Chart(barCtx, {
                     type: 'bar',
                     data: {
-                        labels: ["Kader Ta'rif", "Kader Takwin", "Kader Tanfidz", "Total Daiyah"],
+                        labels: ["Ta'rif", "Takwin", "Tanfidz", "Daiyah"],
                         datasets: [{
                             label: `Jumlah Kader (${filterMWC})`,
                             data: [m.tarif, m.takwin, m.tanfidz, m.daiyah],
                             backgroundColor: [palette.tarif, palette.takwin, palette.tanfidz, palette.daiyah],
                             borderRadius: 8,
-                            barThickness: 48
+                            maxBarThickness: 48
                         }]
                     },
                     options: {
@@ -978,7 +1028,7 @@
                         },
                         scales: {
                             y: { beginAtZero: true, ticks: { precision: 0, font: { size: 10 } }, grid: { color: '#e2e8f0' } },
-                            x: { ticks: { font: { size: 11, weight: 'bold' } }, grid: { display: false } }
+                            x: { ticks: { font: { size: 10, weight: 'bold' } }, grid: { display: false } }
                         }
                     }
                 });
@@ -1118,7 +1168,7 @@
             return imgDataUrl;
         }
 
-        // MEMBUAT GAMBAR GRAFIK DONUT PROPORSI KADER (TA'RIF, TAKWIN, TANFIDZ) PER MWC KOTA PALU UNTUK HALAMAN 2 PDF
+        // MEMBUAT GAMBAR GRAFIK DONUT PROPORSI KADER (TA'RIF, TAKWIN, TANFIDZ) PER MWC KOTA PALU
         function generateProportionChartForPDF() {
             const { perMWC, totals } = extractKaderMarhalahMetrics(cachedSpreadsheetData);
             const offCanvas = document.createElement('canvas');
@@ -1178,7 +1228,7 @@
             return imgUrl;
         }
 
-        // HELPER BLOK PROPORSI KADER (TA'RIF, TAKWIN, TANFIDZ) PER MWC
+        // HELPER BLOK PROPORSI KADER (TA'RIF, TAKWIN, TANFIDZ) PER MWC (HALAMAN 2-3 PDF)
         function buildMWCProportionPage2HTML(perMWC, totals, highlightMWC = "", pageTitle = "PROPORSI KADER (TA'RIF, TAKWIN, TANFIDZ) PER MWC") {
             const propChartImg = generateProportionChartForPDF();
 
@@ -1272,7 +1322,7 @@
             document.getElementById('inputSection').classList.add('hidden');
             document.getElementById('viewSection').classList.add('hidden');
             document.getElementById('actionTabs').classList.add('hidden');
-            document.getElementById('currentTitle').innerHTML = `<i class="fa-solid fa-table-cells text-[#0a7c6e] mr-2"></i> Matrix Transparansi Data Levelisasi MWC (26 Item Lengkap)`;
+            document.getElementById('currentTitle').innerHTML = `<i class="fa-solid fa-table-cells text-[#0a7c6e] flex-shrink-0"></i><span class="truncate">Matrix Transparansi Levelisasi MWC (26 Item)</span>`;
             document.getElementById('mwcFilterDropdown').value = "ALL";
             loadMatrixData(false);
         }
@@ -1284,7 +1334,7 @@
             document.getElementById('inputSection').classList.add('hidden');
             document.getElementById('viewSection').classList.add('hidden');
             document.getElementById('actionTabs').classList.add('hidden');
-            document.getElementById('currentTitle').innerHTML = `<i class="fa-solid fa-users-rectangle text-[#0a7c6e] mr-2"></i> Menu Total Kader & Agregat Parsial`;
+            document.getElementById('currentTitle').innerHTML = `<i class="fa-solid fa-users-rectangle text-[#0a7c6e] flex-shrink-0"></i><span class="truncate">Total Kader & Agregat Parsial</span>`;
             renderAggregateData();
         }
 
@@ -1295,6 +1345,8 @@
                 input: 'password',
                 inputPlaceholder: 'Masukkan PIN Wilayah',
                 confirmButtonColor: '#0a7c6e',
+                showCancelButton: true,
+                cancelButtonText: 'Batal',
                 allowOutsideClick: false
             });
 
@@ -1306,7 +1358,8 @@
             document.getElementById('matrixSection').classList.add('hidden');
             document.getElementById('totalKaderSection').classList.add('hidden');
             document.getElementById('actionTabs').classList.remove('hidden');
-            document.getElementById('currentTitle').innerText = `Wilayah: ${mwcName}`;
+            document.getElementById('actionTabs').classList.add('flex');
+            document.getElementById('currentTitle').innerHTML = `<i class="fa-solid fa-location-dot text-[#FF5722] flex-shrink-0"></i><span class="truncate">${mwcName}</span>`;
             document.getElementById('formMwcName').innerText = mwcName;
             document.getElementById('input_nama_mwc').value = mwcName;
 
@@ -1323,17 +1376,18 @@
             if (selectedValue === "ALL") {
                 document.getElementById('labelStatPengurus').innerText = "Total Pengurus";
                 document.getElementById('labelStatDaiyah').innerText = "Total Daiyah";
-                document.getElementById('labelStatTarif').innerText = "Total Kader Ta'rif";
-                document.getElementById('labelStatTakwin').innerText = "Total Kader Takwin";
-                document.getElementById('labelStatTanfidz').innerText = "Total Kader Tanfidz";
+                document.getElementById('labelStatTarif').innerText = "Kader Ta'rif";
+                document.getElementById('labelStatTakwin').innerText = "Kader Takwin";
+                document.getElementById('labelStatTanfidz').innerText = "Kader Tanfidz";
                 renderMatrixCards(cachedSpreadsheetData);
                 renderKaderMarhalahCharts(cachedSpreadsheetData, "ALL");
             } else {
-                document.getElementById('labelStatPengurus').innerText = `Pengurus (${selectedValue})`;
-                document.getElementById('labelStatDaiyah').innerText = `Daiyah (${selectedValue})`;
-                document.getElementById('labelStatTarif').innerText = `Kader Ta'rif (${selectedValue})`;
-                document.getElementById('labelStatTakwin').innerText = `Kader Takwin (${selectedValue})`;
-                document.getElementById('labelStatTanfidz').innerText = `Kader Tanfidz (${selectedValue})`;
+                const shortMwc = selectedValue.replace("MWC ", "");
+                document.getElementById('labelStatPengurus').innerText = `Pengurus (${shortMwc})`;
+                document.getElementById('labelStatDaiyah').innerText = `Daiyah (${shortMwc})`;
+                document.getElementById('labelStatTarif').innerText = `Ta'rif (${shortMwc})`;
+                document.getElementById('labelStatTakwin').innerText = `Takwin (${shortMwc})`;
+                document.getElementById('labelStatTanfidz').innerText = `Tanfidz (${shortMwc})`;
                 let latestPerMWC = {};
                 cachedSpreadsheetData.forEach(row => {
                     let mwc = row["Nama MWC"];
@@ -1378,13 +1432,13 @@
             if(tab === 'input') {
                 document.getElementById('inputSection').classList.remove('hidden');
                 document.getElementById('viewSection').classList.add('hidden');
-                document.getElementById('tabInputBtn').className = "px-3 sm:px-4 py-2 bg-[#0a7c6e] text-white rounded-lg text-xs font-semibold shadow";
-                document.getElementById('tabViewBtn').className = "px-3 sm:px-4 py-2 bg-gray-100 text-gray-700 rounded-lg text-xs font-semibold shadow";
+                document.getElementById('tabInputBtn').className = "px-3 py-2 bg-[#0a7c6e] text-white rounded-lg text-xs font-semibold shadow min-h-[38px]";
+                document.getElementById('tabViewBtn').className = "px-3 py-2 bg-gray-100 text-gray-700 rounded-lg text-xs font-semibold shadow min-h-[38px]";
             } else {
                 document.getElementById('inputSection').classList.add('hidden');
                 document.getElementById('viewSection').classList.remove('hidden');
-                document.getElementById('tabViewBtn').className = "px-3 sm:px-4 py-2 bg-[#0a7c6e] text-white rounded-lg text-xs font-semibold shadow";
-                document.getElementById('tabInputBtn').className = "px-3 sm:px-4 py-2 bg-gray-100 text-gray-700 rounded-lg text-xs font-semibold shadow";
+                document.getElementById('tabViewBtn').className = "px-3 py-2 bg-[#0a7c6e] text-white rounded-lg text-xs font-semibold shadow min-h-[38px]";
+                document.getElementById('tabInputBtn').className = "px-3 py-2 bg-gray-100 text-gray-700 rounded-lg text-xs font-semibold shadow min-h-[38px]";
                 document.getElementById('viewMwcName').innerText = selectedMWCName;
                 loadMWCHistory();
             }
@@ -1492,15 +1546,15 @@
                         if (key !== "Timestamp" && key !== "Nama MWC" && key !== "rowIndex") {
                             const encodedKey = encodeURIComponent(key);
                             itemsHtml.push(`
-                                <div class="bg-slate-50 hover:bg-emerald-50/50 transition p-3 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between group">
-                                    <div class="flex items-start justify-between gap-2 mb-1">
-                                        <span class="text-gray-500 font-semibold text-[11px] leading-snug">${key}</span>
-                                        <button type="button" onclick="quickEditQuestion('${mwcName}', '${encodedKey}')" class="edit-question-btn flex-shrink-0 text-gray-400 hover:text-[#0a7c6e] bg-white hover:bg-emerald-100 border border-gray-200 hover:border-emerald-300 rounded-lg px-2 py-1 text-[10px] font-bold transition flex items-center gap-1 shadow-xs" title="Edit jawaban kolom ini">
+                                <div class="bg-slate-50 hover:bg-emerald-50/50 transition p-3 rounded-xl border border-slate-200 shadow-xs flex flex-col justify-between group">
+                                    <div class="flex items-start justify-between gap-2 mb-1.5">
+                                        <span class="text-gray-600 font-semibold text-xs leading-snug break-words">${key}</span>
+                                        <button type="button" onclick="quickEditQuestion('${mwcName}', '${encodedKey}')" class="edit-question-btn flex-shrink-0 min-h-[32px] min-w-[32px] text-gray-500 hover:text-[#0a7c6e] bg-white hover:bg-emerald-100 active:bg-emerald-100 border border-gray-200 hover:border-emerald-300 rounded-lg px-2.5 py-1 text-[11px] font-bold transition flex items-center justify-center gap-1 shadow-xs" title="Edit jawaban kolom ini">
                                             <i class="fa-solid fa-pen-to-square"></i>
-                                            <span class="hidden sm:inline">Edit</span>
+                                            <span>Edit</span>
                                         </button>
                                     </div>
-                                    <span class="font-black text-[#0a7c6e] text-sm">${value !== "" ? value : "-"}</span>
+                                    <span class="font-black text-[#0a7c6e] text-sm break-words">${value !== "" ? value : "-"}</span>
                                 </div>
                             `);
                         }
@@ -1510,17 +1564,17 @@
                 }
 
                 allCardsHtml.push(`
-                    <div class="mwc-vertical-card bg-white shadow-xl rounded-2xl border border-gray-200 overflow-hidden mb-6" data-mwc="${mwcName}">
+                    <div class="mwc-vertical-card bg-white shadow-xl rounded-2xl border border-gray-200 overflow-hidden mb-5 sm:mb-6" data-mwc="${mwcName}">
                         <div class="bg-gradient-to-r from-[#0a7c6e] to-[#086358] text-white p-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
                             <div>
                                 <span class="bg-[#f59e0b] text-[#086358] text-[9px] font-black px-2.5 py-0.5 rounded-full uppercase">Wilayah MWC</span>
-                                <h4 class="text-lg font-black mt-0.5">${mwcName}</h4>
+                                <h4 class="text-base sm:text-lg font-black mt-0.5">${mwcName}</h4>
                             </div>
-                            <button onclick="downloadMWCPDF('${mwcName}')" class="bg-[#f59e0b] hover:bg-[#d98b04] text-[#086358] font-bold text-xs px-3.5 py-1.5 rounded-lg shadow transition flex items-center gap-1.5 cursor-pointer">
+                            <button onclick="downloadMWCPDF('${mwcName}')" class="w-full sm:w-auto min-h-[40px] bg-[#f59e0b] hover:bg-[#d98b04] active:scale-[0.99] text-[#086358] font-extrabold text-xs px-3.5 py-2 rounded-xl shadow transition flex items-center justify-center gap-1.5 cursor-pointer">
                                 <i class="fa-solid fa-file-pdf"></i><span>Save PDF MWC</span>
                             </button>
                         </div>
-                        <div class="p-5 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                        <div class="p-3.5 sm:p-5 grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3 text-xs">
                             ${itemsHtml.join('')}
                         </div>
                     </div>
@@ -1593,7 +1647,7 @@
                     }
                     let shortName = mwcName.replace("MWC ", "");
                     mwcDetailsHtml.push(`
-                        <div class="flex justify-between items-center bg-white px-2.5 py-1 rounded border border-gray-100 text-[11px]">
+                        <div class="flex justify-between items-center bg-white px-2.5 py-1.5 rounded border border-gray-100 text-[11px]">
                             <span class="text-gray-600 font-medium">${shortName}</span>
                             <span class="font-bold text-[#0a7c6e]">${val}</span>
                         </div>
@@ -1603,9 +1657,9 @@
                 let aggregateDisplay = (isNumericField || hasValidNumber) ? numericSum.toLocaleString('id-ID') : (Object.entries(textValuesCount).map(([t, c]) => `${t} (${c})`).join(', ') || "Nihil");
 
                 cardsHtml.push(`
-                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between">
-                        <div class="flex justify-between items-start mb-3 border-b pb-2">
-                            <span class="text-gray-800 font-bold text-xs uppercase tracking-wide pr-2">${key}</span>
+                    <div class="bg-slate-50 p-3.5 sm:p-4 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                        <div class="flex justify-between items-start mb-3 border-b pb-2 gap-2">
+                            <span class="text-gray-800 font-bold text-xs uppercase tracking-wide break-words">${key}</span>
                             <div class="text-right flex-shrink-0">
                                 <span class="text-[10px] text-gray-400 block font-semibold">Total Agregat</span>
                                 <span class="font-black text-amber-600 text-xs sm:text-sm">${aggregateDisplay}</span>
@@ -1885,14 +1939,32 @@
             Swal.fire('Berhasil!', 'File Excel berhasil diunduh.', 'success');
         }
 
+        // PETUNJUK PENGISIAN APLIKASI LEVELISASI MWC (MOBILE FRIENDLY & SISTEMATIS)
         function showGuideModal() {
             Swal.fire({
-                title: '<span class="text-[#0a7c6e] font-black text-base uppercase">Petunjuk Penggunaan</span>',
-                html: `<div class="text-left text-xs text-gray-700 space-y-2">
-                    <p>1. <b>Isi Data Lengkap:</b> Pilih wilayah MWC melalui sidebar, masukkan PIN Admin sah, lengkapi formulir 26 item, lalu kirim.</p>
-                    <p>2. <b>Edit Cepat per Pertanyaan:</b> Klik tombol <b>Edit</b> pada pojok kanan atas masing-masing kotak pertanyaan di kartu MWC untuk mengoreksi data yang keliru secara langsung.</p>
+                title: '<span class="text-[#0a7c6e] font-black text-sm sm:text-base uppercase"><i class="fa-solid fa-book-open mr-1.5 text-[#FF5722]"></i>Petunjuk Pengisian Levelisasi MWC</span>',
+                width: '92%',
+                html: `<div class="text-left text-xs text-gray-700 space-y-3 max-h-[65vh] overflow-y-auto pr-1 leading-relaxed">
+                    <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3">
+                        <p class="font-extrabold text-[#0a7c6e] mb-1">1. Akses & Autentikasi Admin Wilayah</p>
+                        <p>Ketuk ikon <b>Menu (☰)</b> di pojok kiri atas layar HP, pilih wilayah tugas pada daftar <b>Pilih Wilayah MWC (Admin)</b>, lalu masukkan <b>PIN Admin</b> yang sah untuk membuka formulir pengisian.</p>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-1.5">
+                        <p class="font-extrabold text-gray-800">2. Kaidah Pengisian 26 Indikator Levelisasi</p>
+                        <p>• <b>Indikator Angka (No. 1, 2, 4–12, 18–26):</b> Isi hanya dengan bilangan bulat (<code class="bg-white px-1 rounded border">0</code>, <code class="bg-white px-1 rounded border">1</code>, <code class="bg-white px-1 rounded border">2</code>, dst.) tanpa titik, koma, atau satuan teks. Isi <code class="bg-white px-1 rounded border">0</code> jika nihil.</p>
+                        <p>• <b>Indikator Pilihan (No. 3, 15, 17):</b> Pilih <b>Ya</b> apabila fasilitas/media/perangkat tersedia dan aktif; pilih <b>Tidak</b> jika belum tersedia.</p>
+                        <p>• <b>Indikator Teks (No. 13, 14, 16):</b> Tuliskan keterangan secara ringkas dan baku (misal No. 13: <i>Punya Sendiri / Sewa / Belum Ada</i>; No. 14: <i>Nama bidang usaha</i>; No. 16: <i>Instagram, Telegram, WA Channel</i>).</p>
+                    </div>
+                    <div class="bg-amber-50 border border-amber-200 rounded-xl p-3">
+                        <p class="font-extrabold text-amber-800 mb-1">3. Penyimpanan & Sinkronisasi Pusat</p>
+                        <p>Pastikan jumlah <b>Pengurus (Aktif + Kurang Aktif)</b> serta jenjang kader (<b>Ta'rif, Takwin, Tanfidz</b>) sudah sesuai sebelum mengetuk tombol <b>Kirim & Perbarui Data MWC</b>. Tunggu hingga muncul notifikasi berhasil tersinkronisasi.</p>
+                    </div>
+                    <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-3">
+                        <p class="font-extrabold text-indigo-800 mb-1">4. Koreksi Cepat & Ekspor Laporan PDF</p>
+                        <p>Untuk memperbaiki satu butir data yang keliru, ketuk tombol <b>Edit</b> pada pojok kanan atas kotak indikator di halaman <b>Matrix Transparansi</b>. Gunakan tombol <b>Save PDF MWC</b> atau <b>Save PDF Global</b> untuk mengunduh laporan resmi.</p>
+                    </div>
                 </div>`,
-                confirmButtonText: 'Tutup',
+                confirmButtonText: 'Saya Mengerti',
                 confirmButtonColor: '#0a7c6e'
             });
         }
@@ -1917,23 +1989,23 @@
                     for (const [key, value] of Object.entries(row)) {
                         if(key !== "Timestamp" && key !== "Nama MWC" && key !== "rowIndex") {
                             gridItems.push(`
-                                <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 flex flex-col justify-between">
-                                    <span class="text-gray-500 font-semibold mb-1">${key}</span>
-                                    <span class="font-black text-[#0a7c6e] text-sm">${value !== "" ? value : "-"}</span>
+                                <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 flex flex-col justify-between">
+                                    <span class="text-gray-500 font-semibold mb-1 break-words">${key}</span>
+                                    <span class="font-black text-[#0a7c6e] text-sm break-words">${value !== "" ? value : "-"}</span>
                                 </div>
                             `);
                         }
                     }
                     historyHtml.push(`
-                        <div class="bg-white shadow-xl rounded-2xl border border-gray-200 overflow-hidden mb-6">
-                            <div class="bg-gradient-to-r from-[#0a7c6e] to-[#086358] text-white p-4 flex justify-between items-center">
+                        <div class="bg-white shadow-xl rounded-2xl border border-gray-200 overflow-hidden mb-5">
+                            <div class="bg-gradient-to-r from-[#0a7c6e] to-[#086358] text-white p-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
                                 <div>
                                     <span class="bg-[#f59e0b] text-[#086358] text-[10px] font-extrabold px-3 py-1 rounded-full uppercase">Log Baris #${row["rowIndex"] || '-'}</span>
                                     <h4 class="text-base font-bold mt-1">${row["Nama MWC"]}</h4>
                                 </div>
                                 <span class="text-[11px] text-emerald-100">${timeFormatted}</span>
                             </div>
-                            <div class="p-4 sm:p-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 text-xs">
+                            <div class="p-3.5 sm:p-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5 sm:gap-4 text-xs">
                                 ${gridItems.join('')}
                             </div>
                         </div>
@@ -2048,6 +2120,3 @@
     </script>
 </body>
 </html>
-```[cite: 1]
-
-Silakan salin kode di atas ke file `index.html` Anda dan uji tombol **Save PDF Grafik Global** maupun **Save PDF MWC** untuk memastikan halaman 4 dan 5 tidak lagi muncul[cite: 1].
